@@ -1,0 +1,44 @@
+/* 竖屏让订单、盒子、装盒区依次排列。上下两块木纹沿用同一幅店面图。 */
+@media(max-aspect-ratio:1/1){
+  main{width:min(100vw,81.96vh);width:min(100vw,81.96dvh);aspect-ratio:100/122;background-size:100% auto;background-repeat:no-repeat;background-position:center top}
+  #counter{top:24.65cqw;background-image:inherit;background-repeat:no-repeat;background-size:100% 154.6cqw;background-position:bottom}
+  .portrait{top:4.9cqw;bottom:auto}
+  #choose{top:1cqw;right:8.5cqw;font-size:2.02cqw;padding:.92cqw 1.15cqw;min-height:5.65cqw}
+  #music{top:.8cqw;right:1.05cqw;padding:1.35cqw}
+  #music svg{width:3.25cqw;height:3.25cqw}
+  #cat:after{font-size:1.87cqw}
+  #docket{top:2.54cqw;height:20.7cqw;left:24%;width:52%}
+  #buyer{font-size:2.58cqw}
+  #say{font-size:2.31cqw;letter-spacing:0}
+  .want small,.three .want small{font-size:2.2cqw}
+  #stock,#pickup,#till,#sold{top:auto;bottom:1.93cqw;left:2.5cqw;transform-origin:left bottom;transform:scale(1.64);height:39.7cqw}
+  #till,#sold{left:auto;right:2.5cqw;transform-origin:right bottom;width:24.8cqw}
+  #boxes{flex-direction:row;left:2.5cqw;width:95cqw;height:27.65cqw;top:1.4cqw;gap:1.4cqw}
+  #boxes .box{height:100%;flex:1 1 0;min-width:0;grid-template-columns:repeat(5,1fr);grid-template-rows:5.55cqw repeat(2,minmax(0,1fr));padding:.28cqw .72cqw .8cqw;gap:.39cqw}
+  #boxes .boxlabel{grid-column:1/-1;grid-row:1;flex-direction:row;font-size:2.65cqw;gap:1cqw}
+  #boxes .boxlabel .pic{width:4.97cqw}
+  #boxes .cell .pic{width:min(8.48cqw,98%)}
+  #boxes .lid{inset:5.9cqw .3cqw .3cqw;font-size:4cqw}
+  #boxes .lid span{width:10cqw;line-height:9.25cqw}
+  #boxes .cell:empty:before{width:5.9cqw;height:5.9cqw}
+  .three #boxes{gap:1.04cqw}
+  .three #boxes .box{padding-inline:.55cqw;gap:.3cqw}
+  .three #boxes .cell:empty:before{width:4.1cqw;height:4.1cqw}
+  #book{width:89cqw;padding:3.8cqw}
+  #book h2{font-size:4cqw}
+  #modes{gap:1.7cqw}
+  #modes button{font-size:3.27cqw;min-height:14cqw}
+  #modes button[data-mode=mix]{min-height:9cqw}
+  #modes small{font-size:2.42cqw}
+  #back{font-size:3cqw;min-height:7.7cqw}
+  #value{font-size:3cqw}
+  #boxes .boxlabel:has(.five:not([hidden])){padding-right:7.7cqw;gap:.5cqw}
+  #boxes .boxlabel .five{position:absolute;right:.22cqw;min-width:7.96cqw;min-height:4.82cqw;border-radius:2.2cqw;font-size:2.75cqw}
+  #boxes .boxlabel:has(.five:not([hidden])) .pic{width:4.87cqw}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:6/5){
+  #choose{min-height:5.45cqw}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
