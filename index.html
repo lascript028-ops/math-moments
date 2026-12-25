@@ -319,6 +319,19 @@ button.cell{touch-action:none}
 #homeText{color:#205e50;white-space:pre-line}
 #family button:not(.action){padding:calc(var(--u)*1.12) calc(var(--u)*1.62);background:#faddaa;color:#784127;font-size:calc(var(--u)*2);border-radius:1.2cqw;box-shadow:0 .22cqw #b78455}
 .manage,#confirmImport{display:flex;justify-content:center;gap:1.2cqw;margin:1.8cqw 0;flex-wrap:wrap}
+#marketBook{margin:0 0 1.6cqw;color:#216452;font-size:calc(var(--u)*1.92)}
+#marketBook .stops{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;margin:1cqw 0}
+#marketBook .stop{border:.18cqw dashed #c69e64;border-radius:1.8cqw;padding:.75cqw 0;color:#815231;background:#fff1ce}
+#marketBook .stop small{display:block;font-size:.86em}
+#marketBook .stamped{border:solid .18cqw #559c79;color:#216452;background:#e2f1d1}
+#marketBook .current{border:solid .18cqw #c06035;background:#ffe2a2;color:#9b4124}
+#family .shopTools{border-top:1px dashed #dbb67c;padding-top:calc(var(--u)*1.7)}
+#family #restartShop{color:#8e3f27;background:#ffead8}
+#shopChoice{font-size:calc(var(--u)*2);padding:1.6cqw 2cqw}
+#shopChoice h3{margin:0 0 1.6cqw;color:#216452}
+#choiceText{white-space:pre-line}
+#family #confirmShop{background:#256953;color:#fff;box-shadow:0 .22cqw #184331}
+#family .manage button,#family #confirmImport button{min-height:44px}
 #updateHint{position:absolute;bottom:1.5cqw;right:2cqw;z-index:14;background:#fff7dc;border:.2cqw solid #ba8557;padding:.8cqw 1.44cqw;display:flex;gap:1.2cqw;align-items:center;border-radius:1.3cqw;font-size:1.77cqw;box-shadow:0 .43cqw #804b29}
 #updateHint button{padding:1cqw;background:#2b715c;color:#fff;border-radius:1cqw}
 #updateHint #later{background:#82471f}
@@ -588,12 +601,14 @@ button.cell{touch-action:none}
     </div>
   </section>
   <section id="diary" hidden><h2>开店日历</h2>
+    <div id="marketBook" hidden></div>
     <div id="calendar"></div>
     <p id="stats"></p>
     <button class="action" id="diaryBack">回到店里</button>
   </section>
   <section id="family" hidden>
     <h2>家庭设置</h2>
+    <div id="familyTools">
     <div id="homeText"></div>
     <div class="manage">
       <button id="checkUpdate" hidden>检查更新</button>
@@ -602,7 +617,17 @@ button.cell{touch-action:none}
     </div>
     <p id="storageText" role="status"></p>
     <div id="confirmImport" hidden><button id="rejectImport">取消</button><button id="acceptImport">恢复这份进度</button></div>
+    <div class="manage shopTools">
+      <button id="swapShop" hidden>切换小店</button>
+      <button id="restartShop">重新开始</button>
+    </div>
     <button class="action" id="familyBack">回到店里</button>
+    </div>
+    <div id="shopChoice" hidden>
+      <h3 id="choiceTitle"></h3>
+      <p id="choiceText"></p>
+      <div class="manage"><button id="cancelShop">取消</button><button id="confirmShop"></button></div>
+    </div>
   </section>
   <nav id="shopNav">
     <button id="diaryButton">开店日历</button>
@@ -1758,7 +1783,9 @@ function showFront(){
   v.innerHTML=closed?'<span class="prize">'+pic(shop.day<6?cakes[shop.day+3]:'paw')+'<span>'+
     (shop.day<6?flavours[shop.day+3]+'上架 · ':'')+'获得'+p.gift+'</span></span>':
     p.list.map(([g],i)=>'<span class="'+(i<shop.log.length?'ready':i===shop.slot?'arriving':'')+'" aria-label="'+names[g]+(i<shop.log.length?'已招待':'')+'">'+pic(faces[g])+'</span>').join('');
-  const end=final?'八天都开过店啦！下次去市集吧。':(shop.day>=8?'下次 · ':'明天 · ')+next.name+'，选个招牌吧。';
+  const end=final?'选个招牌，去第一站「'+next.name+'」！':
+    shop.day>=8?((shop.day-7)%4===0?'四枚集齐！下一轮去':'下一站 · ')+next.name+'，选个招牌吧。':
+    '明天 · '+next.name+'，选个招牌吧。';
   $('#nextTip').textContent=closed?end:paused?'已接待 '+shop.log.length+' / '+p.list.length+' 次'+(pending?' · '+names[pending.guest]+'还有蛋糕在店里':' · '+flavours[shop.star]+'是招牌'):p.note;
   const start=$('#startButtons');
   start.innerHTML=closed?ShopPlan.choices(shop).map(k=>'<button data-star="'+k+'" class="pickStar" style="'+paint(k)+'">'+pic(cakes[k])+'<span>'+flavours[k]+'<small>做招牌</small></span></button>').join(''):
@@ -1778,6 +1805,19 @@ function openShop(){
 }
 function showCalendar(){
   navigateStore('diary');
+  const book=$('#marketBook');
+  book.hidden=shop.day<8&&!(shop.day===7&&shop.stage==='closing');
+  if(!book.hidden){
+    const start=8+4*Math.floor(Math.max(0,shop.day-8)/4);
+    const stamps=Math.max(0,shop.day-start+Number(shop.stage==='closing'));
+    book.innerHTML='市集第 '+(1+(start-8)/4)+' 轮 · 已集 '+stamps+' / 4 枚印章'+
+      '<div class="stops">'+Array.from({length:4},(_,i)=>{
+        const name=ShopPlan.today({...shop,day:start+i}).name;
+        const current=i===stamps;
+        const label=i<stamps?'✓ 已集章':current?(shop.stage==='active'?'营业中':'下一站'):'第 '+(i+1)+' 站';
+        return '<div class="stop '+(i<stamps?'stamped':current?'current':'')+'">'+name+'<small>'+label+'</small></div>'
+      }).join('')+'</div>'
+  }
   $('#calendar').innerHTML=ShopPlan.tasks.map((t,i)=>{
     const row=shop.history.find(r=>r.day===i);
     return '<div class="pageDay '+(row?'pastDay':i===shop.day?'today':'')+'">'+
@@ -1927,6 +1967,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=validSave;
 </script>
 <script>'use strict';
 const STORE='cake-shop-v1',BEFORE='cake-before-import-v1';
+const OTHER='cake-other-shop-v1';
 let storageOK=true,saving=false,queued=false,interrupted=false,unsavedFile=null;
 function progressData(){
   const allDesks=Object.fromEntries(desks);
@@ -1934,7 +1975,7 @@ function progressData(){
   return {version:1,shop,mode,desks:allDesks,slips,music:state.music}
 }
 function noticeStorage(){
-  const s=interrupted?'另一页有新进度。这里已暂停保存，请关闭重复窗口，再打开小店。':storageOK?'已自动保存在这台设备。换设备、清理网站数据或移除应用前，请先导出。':'设备存储不可用或进度异常。请先导出进度，避免丢失。';
+  const s=interrupted?'另一页有新进度。这里已暂停保存，请关闭重复窗口，再打开小店。':storageOK?'已自动保存在这台设备。导出只含当前小店，换设备前请分别导出。':'设备存储不可用或进度异常。请先导出进度，避免丢失。';
   $('#storageText').textContent=s;
   $('#name').classList.toggle('saveAlert',!storageOK||interrupted);
   $('#familyButton').classList.toggle('saveAlert',!storageOK||interrupted)
@@ -1992,9 +2033,67 @@ function openFamily(){
   navigateStore('family');
   noticeStorage();installText();
   $('#confirmImport').hidden=true;
+  $('#familyTools').hidden=false;
+  $('#shopChoice').hidden=true;
+  $('#confirmShop').onclick=null;
+  try{$('#swapShop').hidden=!localStorage.getItem(OTHER)}catch{$('#swapShop').hidden=true}
   unsavedFile=null;
   try{$('#rollback').hidden=!localStorage.getItem(BEFORE)}catch{$('#rollback').hidden=true}
 }
+function firstDay(){
+  const fresh=ShopPlan.fresh();
+  const {guest,q}=ShopPlan.mission(fresh,null);
+  const desk={guest,order:q,queue:[],deck:[],counts:Bakery.start(q),answer:'',sign:'',
+    historyStack:[],previous:[],pending:null,tender:null,done:false,choosing:false};
+  return {version:1,shop:fresh,desks:{shop:desk},mode:'shop',slips:[],music:state.music}
+}
+function shopSummary(s){
+  const d=s.shop;
+  return (d.day<8?'第 '+(d.day+1)+' 天':'市集 '+(d.day-7))+' · '+ShopPlan.today(d).name+'，已接待 '+d.visits+' 次'
+}
+function chooseShop(restart){
+  const fail=message=>{openFamily();$('#storageText').textContent=message};
+  if(!saving||interrupted)return fail('进度尚未同步。请先导出进度，关闭重复窗口再打开。');
+  remember();
+  if(!storageOK)return fail('当前进度保存失败，请先导出进度。');
+  let old,other,target;
+  try{
+    old=localStorage.getItem(STORE);other=localStorage.getItem(OTHER);
+    if(!old||old!==JSON.stringify(progressData()))throw Error();
+    const previousShop=other?JSON.parse(other):null;
+    if(other&&!validSave(previousShop,Bakery,ShopPlan))throw Error();
+    target=restart?firstDay():previousShop;
+    if(!validSave(target,Bakery,ShopPlan))throw Error();
+    $('#choiceTitle').textContent=restart?'从第 1 天重新开始？':'切换到另一家小店？';
+    $('#choiceText').textContent='当前小店 · '+shopSummary(progressData())+'。\n'+
+      (restart?'新店从草莓 8 个、蓝莓 5 个开始。当前小店会保留，可从「切换小店」回来。'+
+        (other?'\n已有两家店。继续会替换另一家店（'+shopSummary(previousShop)+'）。如需保留，请先切换过去导出。':''):
+        '即将打开 · '+shopSummary(target)+'。\n当前小店也会保存，随时可以切回来。')
+  }catch{return fail('无法读取小店进度。请先导出当前进度。')}
+  $('#familyTools').hidden=true;
+  $('#shopChoice').hidden=false;
+  $('#confirmShop').textContent=restart?(other?'替换另一家店并重开':'从第 1 天开始'):'确认切换';
+  $('#cancelShop').focus();
+  $('#confirmShop').onclick=()=>{
+    try{
+      if(interrupted||localStorage.getItem(STORE)!==old||localStorage.getItem(OTHER)!==other)
+        return fail('小店进度有变化，请关闭重复窗口后重新打开。');
+      target.music=state.music;
+      // 先保留本店，写入新店失败时还原备用位置。导入撤回使用独立的位置。
+      localStorage.setItem(OTHER,old);
+      try{localStorage.setItem(STORE,JSON.stringify(target))}
+      catch(error){
+        if(other===null)localStorage.removeItem(OTHER);else localStorage.setItem(OTHER,other);
+        throw error
+      }
+    }catch{return fail('无法保存两家店。当前小店未更换，请先导出进度。')}
+    $('#confirmShop').onclick=null;
+    restore(target);markMode();remember();showFront()
+  }
+}
+$('#restartShop').onclick=()=>chooseShop(true);
+$('#swapShop').onclick=()=>chooseShop(false);
+$('#cancelShop').onclick=openFamily;
 $('#familyButton').onclick=openFamily;
 $('#familyBack').onclick=showFront;
 $('#exportSave').onclick=()=>{
@@ -2045,13 +2144,13 @@ window.addEventListener('storage',e=>{
 });
 </script>
 <script>'use strict';
-const isPWA=true,gameVersion='1.0.1';
+const isPWA=true,gameVersion='1.0.2';
 const onlinePreview=location.hostname.endsWith('.github.io');
 let reg,offlineLabel='准备中',detail='',updating=false,waiting=null,lastCheck=0;
 function installText(){
   const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   const title='猫咪蛋糕店  v'+gameVersion+'  ·  '+offlineLabel;
-  const tip=onlinePreview?'手机试玩的进度只保存在本机。回家后可以先导出，再到 iPad 主屏幕应用里导入。':isPWA?(standalone?'在主屏幕中看到「可离线」后，关闭 Wi-Fi，再重新打开试一单。':'iPad 请用 Safari 分享到主屏幕。添加后，保持联网，从新图标再打开一次。'):'这是单文件版。iPad 安装请使用 Mac 提供的家庭网址。';
+  const tip=isPWA?(standalone?'显示「可离线」后就可以断网玩。更新时请先联网。':'iPad 请用 Safari 分享到主屏幕。添加后，保持联网，从新图标再打开一次。'):'这是单文件版。iPad 可从试玩网站或家庭网址安装。';
   $('#homeText').textContent=title+'\n'+(detail?(onlinePreview?detail.replaceAll('家庭 Wi-Fi','网络').replaceAll('家庭服务器','试玩网站').replaceAll('家庭版本','试玩版本').replaceAll('打开 Mac 上的家庭服务后',''):detail)+'\n':'')+tip;
   $('#netMark').textContent=isPWA?offlineLabel:'';
   $('#checkUpdate').hidden=!isPWA;
