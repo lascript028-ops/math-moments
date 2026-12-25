@@ -41,6 +41,19 @@
 #homeText{color:#205e50;white-space:pre-line}
 #family button:not(.action){padding:calc(var(--u)*1.12) calc(var(--u)*1.62);background:#faddaa;color:#784127;font-size:calc(var(--u)*2);border-radius:1.2cqw;box-shadow:0 .22cqw #b78455}
 .manage,#confirmImport{display:flex;justify-content:center;gap:1.2cqw;margin:1.8cqw 0;flex-wrap:wrap}
+#marketBook{margin:0 0 1.6cqw;color:#216452;font-size:calc(var(--u)*1.92)}
+#marketBook .stops{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;margin:1cqw 0}
+#marketBook .stop{border:.18cqw dashed #c69e64;border-radius:1.8cqw;padding:.75cqw 0;color:#815231;background:#fff1ce}
+#marketBook .stop small{display:block;font-size:.86em}
+#marketBook .stamped{border:solid .18cqw #559c79;color:#216452;background:#e2f1d1}
+#marketBook .current{border:solid .18cqw #c06035;background:#ffe2a2;color:#9b4124}
+#family .shopTools{border-top:1px dashed #dbb67c;padding-top:calc(var(--u)*1.7)}
+#family #restartShop{color:#8e3f27;background:#ffead8}
+#shopChoice{font-size:calc(var(--u)*2);padding:1.6cqw 2cqw}
+#shopChoice h3{margin:0 0 1.6cqw;color:#216452}
+#choiceText{white-space:pre-line}
+#family #confirmShop{background:#256953;color:#fff;box-shadow:0 .22cqw #184331}
+#family .manage button,#family #confirmImport button{min-height:44px}
 #updateHint{position:absolute;bottom:1.5cqw;right:2cqw;z-index:14;background:#fff7dc;border:.2cqw solid #ba8557;padding:.8cqw 1.44cqw;display:flex;gap:1.2cqw;align-items:center;border-radius:1.3cqw;font-size:1.77cqw;box-shadow:0 .43cqw #804b29}
 #updateHint button{padding:1cqw;background:#2b715c;color:#fff;border-radius:1cqw}
 #updateHint #later{background:#82471f}

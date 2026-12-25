@@ -292,12 +292,14 @@ button.cell{touch-action:none}
     </div>
   </section>
   <section id="diary" hidden><h2>开店日历</h2>
+    <div id="marketBook" hidden></div>
     <div id="calendar"></div>
     <p id="stats"></p>
     <button class="action" id="diaryBack">回到店里</button>
   </section>
   <section id="family" hidden>
     <h2>家庭设置</h2>
+    <div id="familyTools">
     <div id="homeText"></div>
     <div class="manage">
       <button id="checkUpdate" hidden>检查更新</button>
@@ -306,7 +308,17 @@ button.cell{touch-action:none}
     </div>
     <p id="storageText" role="status"></p>
     <div id="confirmImport" hidden><button id="rejectImport">取消</button><button id="acceptImport">恢复这份进度</button></div>
+    <div class="manage shopTools">
+      <button id="swapShop" hidden>切换小店</button>
+      <button id="restartShop">重新开始</button>
+    </div>
     <button class="action" id="familyBack">回到店里</button>
+    </div>
+    <div id="shopChoice" hidden>
+      <h3 id="choiceTitle"></h3>
+      <p id="choiceText"></p>
+      <div class="manage"><button id="cancelShop">取消</button><button id="confirmShop"></button></div>
+    </div>
   </section>
   <nav id="shopNav">
     <button id="diaryButton">开店日历</button>

@@ -57,6 +57,14 @@ const shape=()=>[shop.day,shop.slot,shop.stage,shop.visits,shop.delivered,order.
         assert(panel);
         if(day===0||day===7)await shot('end'+day);
         if(day===3){await tap('#diaryButton');await shot('calendar4');await tap('#diaryBack')}
+        if(day>=7){
+          await tap('#diaryButton');
+          assert.equal(await p.locator('#marketBook .stamped').count(),day-7);
+          assert.equal(await p.locator('#marketBook .stop').count(),4);
+          if(day===7)assert.match(await p.locator('#nextTip').textContent(),/露营餐车/);
+          if(day===9)await shot('market2');
+          await tap('#diaryBack')
+        }
         await reload()
       }else if(status==='active'&&!done&&!cash){
         if(day===5&&slot===0){await shot('missing3');await tap('#cat');await shot('missing3-hint');await tap('#try')}
@@ -87,6 +95,39 @@ const shape=()=>[shop.day,shop.slot,shop.stage,shop.visits,shop.delivered,order.
     }
     assert.equal(ending.length,12);assert.equal(ending[7][1],28);
     assert.equal(ending[7][2],351);assert.equal(ending[7][3],105);
+    await tap('#diaryButton');
+    assert.match(await p.locator('#marketBook').innerText(),/第 2 轮 · 已集 0/);
+    await tap('#diaryBack');
+    const gold=await p.evaluate(()=>JSON.stringify(progressData()));
+    const family=async()=>tap('#familyButton');
+    await family();await shot('family');await tap('#restartShop');await shot('confirm');
+    await tap('#cancelShop');
+    assert.equal(await p.evaluate(()=>localStorage.getItem(OTHER)),null);
+    assert.equal(await p.evaluate(()=>JSON.stringify(progressData())),gold);
+    await tap('#restartShop');await tap('#confirmShop');await reload();
+    assert.deepEqual(await p.evaluate(()=>[shop.day,shop.visits,shop.history.length,slips.length,order.given,counts]),[0,0,0,0,[8,5],[0,0]]);
+    await tap('#startDay');await tap('[data-five="0"]');
+    const half=await p.evaluate(()=>JSON.stringify(progressData()));
+    await tap('#name');await family();await tap('#swapShop');await tap('#confirmShop');
+    await reload();assert.equal(await p.evaluate(()=>JSON.stringify(progressData())),gold);
+    await p.setViewportSize({width:375,height:650});
+    await family();await shot('family-phone');await tap('#restartShop');
+    assert.match(await p.locator('#choiceText').innerText(),/替换另一家店/);
+    await shot('replace-phone');await tap('#cancelShop');
+    await tap('#swapShop');await tap('#confirmShop');await reload();
+    assert.equal(await p.evaluate(()=>JSON.stringify(progressData())),half);
+    await tap('#name');await family();await tap('#swapShop');
+    await p.evaluate(()=>{
+      const put=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(k,v){
+        if(k===STORE)throw new Error('存储空间不足');
+        put.call(this,k,v)
+      }
+    });
+    await tap('#confirmShop');
+    assert.equal(await p.evaluate(()=>localStorage.getItem(OTHER)),gold);
+    assert.equal(await p.evaluate(()=>localStorage.getItem(STORE)),half);
+    console.log('通过 两轮市集集章、取消、重开、切回金爪店、半单恢复及写入失败保护');
     for(let i=6;i<ending.length;i++)assert.equal(ending[i][2]-ending[i-1][2],ending[i][3]-ending[i-1][3]);
     assert.deepEqual(errors,[]);console.log('通过 八天开店、庆典和四种市集，共',k-1,'次操作阶段');
   }finally{await browser.close()}

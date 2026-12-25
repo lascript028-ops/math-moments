@@ -1,5 +1,6 @@
 'use strict';
 const STORE='cake-shop-v1',BEFORE='cake-before-import-v1';
+const OTHER='cake-other-shop-v1';
 let storageOK=true,saving=false,queued=false,interrupted=false,unsavedFile=null;
 function progressData(){
   const allDesks=Object.fromEntries(desks);
@@ -7,7 +8,7 @@ function progressData(){
   return {version:1,shop,mode,desks:allDesks,slips,music:state.music}
 }
 function noticeStorage(){
-  const s=interrupted?'另一页有新进度。这里已暂停保存，请关闭重复窗口，再打开小店。':storageOK?'已自动保存在这台设备。换设备、清理网站数据或移除应用前，请先导出。':'设备存储不可用或进度异常。请先导出进度，避免丢失。';
+  const s=interrupted?'另一页有新进度。这里已暂停保存，请关闭重复窗口，再打开小店。':storageOK?'已自动保存在这台设备。导出只含当前小店，换设备前请分别导出。':'设备存储不可用或进度异常。请先导出进度，避免丢失。';
   $('#storageText').textContent=s;
   $('#name').classList.toggle('saveAlert',!storageOK||interrupted);
   $('#familyButton').classList.toggle('saveAlert',!storageOK||interrupted)
@@ -65,9 +66,67 @@ function openFamily(){
   navigateStore('family');
   noticeStorage();installText();
   $('#confirmImport').hidden=true;
+  $('#familyTools').hidden=false;
+  $('#shopChoice').hidden=true;
+  $('#confirmShop').onclick=null;
+  try{$('#swapShop').hidden=!localStorage.getItem(OTHER)}catch{$('#swapShop').hidden=true}
   unsavedFile=null;
   try{$('#rollback').hidden=!localStorage.getItem(BEFORE)}catch{$('#rollback').hidden=true}
 }
+function firstDay(){
+  const fresh=ShopPlan.fresh();
+  const {guest,q}=ShopPlan.mission(fresh,null);
+  const desk={guest,order:q,queue:[],deck:[],counts:Bakery.start(q),answer:'',sign:'',
+    historyStack:[],previous:[],pending:null,tender:null,done:false,choosing:false};
+  return {version:1,shop:fresh,desks:{shop:desk},mode:'shop',slips:[],music:state.music}
+}
+function shopSummary(s){
+  const d=s.shop;
+  return (d.day<8?'第 '+(d.day+1)+' 天':'市集 '+(d.day-7))+' · '+ShopPlan.today(d).name+'，已接待 '+d.visits+' 次'
+}
+function chooseShop(restart){
+  const fail=message=>{openFamily();$('#storageText').textContent=message};
+  if(!saving||interrupted)return fail('进度尚未同步。请先导出进度，关闭重复窗口再打开。');
+  remember();
+  if(!storageOK)return fail('当前进度保存失败，请先导出进度。');
+  let old,other,target;
+  try{
+    old=localStorage.getItem(STORE);other=localStorage.getItem(OTHER);
+    if(!old||old!==JSON.stringify(progressData()))throw Error();
+    const previousShop=other?JSON.parse(other):null;
+    if(other&&!validSave(previousShop,Bakery,ShopPlan))throw Error();
+    target=restart?firstDay():previousShop;
+    if(!validSave(target,Bakery,ShopPlan))throw Error();
+    $('#choiceTitle').textContent=restart?'从第 1 天重新开始？':'切换到另一家小店？';
+    $('#choiceText').textContent='当前小店 · '+shopSummary(progressData())+'。\n'+
+      (restart?'新店从草莓 8 个、蓝莓 5 个开始。当前小店会保留，可从「切换小店」回来。'+
+        (other?'\n已有两家店。继续会替换另一家店（'+shopSummary(previousShop)+'）。如需保留，请先切换过去导出。':''):
+        '即将打开 · '+shopSummary(target)+'。\n当前小店也会保存，随时可以切回来。')
+  }catch{return fail('无法读取小店进度。请先导出当前进度。')}
+  $('#familyTools').hidden=true;
+  $('#shopChoice').hidden=false;
+  $('#confirmShop').textContent=restart?(other?'替换另一家店并重开':'从第 1 天开始'):'确认切换';
+  $('#cancelShop').focus();
+  $('#confirmShop').onclick=()=>{
+    try{
+      if(interrupted||localStorage.getItem(STORE)!==old||localStorage.getItem(OTHER)!==other)
+        return fail('小店进度有变化，请关闭重复窗口后重新打开。');
+      target.music=state.music;
+      // 先保留本店，写入新店失败时还原备用位置。导入撤回使用独立的位置。
+      localStorage.setItem(OTHER,old);
+      try{localStorage.setItem(STORE,JSON.stringify(target))}
+      catch(error){
+        if(other===null)localStorage.removeItem(OTHER);else localStorage.setItem(OTHER,other);
+        throw error
+      }
+    }catch{return fail('无法保存两家店。当前小店未更换，请先导出进度。')}
+    $('#confirmShop').onclick=null;
+    restore(target);markMode();remember();showFront()
+  }
+}
+$('#restartShop').onclick=()=>chooseShop(true);
+$('#swapShop').onclick=()=>chooseShop(false);
+$('#cancelShop').onclick=openFamily;
 $('#familyButton').onclick=openFamily;
 $('#familyBack').onclick=showFront;
 $('#exportSave').onclick=()=>{

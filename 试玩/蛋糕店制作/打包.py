@@ -7,7 +7,7 @@ import json
 import re
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 CODE = {
     'BOOK': '订单簿.js', 'BOOKSTYLE': '小票.css', 'IPAD': '平板.css', 'RULES': '订单规则.js',
     'PLAY': '柜台交互.js', 'COACH': '粥粥提示.js', 'PLAN': '开店计划.js', 'CAREER': '营业.js',

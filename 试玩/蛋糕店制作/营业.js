@@ -104,7 +104,9 @@ function showFront(){
   v.innerHTML=closed?'<span class="prize">'+pic(shop.day<6?cakes[shop.day+3]:'paw')+'<span>'+
     (shop.day<6?flavours[shop.day+3]+'上架 · ':'')+'获得'+p.gift+'</span></span>':
     p.list.map(([g],i)=>'<span class="'+(i<shop.log.length?'ready':i===shop.slot?'arriving':'')+'" aria-label="'+names[g]+(i<shop.log.length?'已招待':'')+'">'+pic(faces[g])+'</span>').join('');
-  const end=final?'八天都开过店啦！下次去市集吧。':(shop.day>=8?'下次 · ':'明天 · ')+next.name+'，选个招牌吧。';
+  const end=final?'选个招牌，去第一站「'+next.name+'」！':
+    shop.day>=8?((shop.day-7)%4===0?'四枚集齐！下一轮去':'下一站 · ')+next.name+'，选个招牌吧。':
+    '明天 · '+next.name+'，选个招牌吧。';
   $('#nextTip').textContent=closed?end:paused?'已接待 '+shop.log.length+' / '+p.list.length+' 次'+(pending?' · '+names[pending.guest]+'还有蛋糕在店里':' · '+flavours[shop.star]+'是招牌'):p.note;
   const start=$('#startButtons');
   start.innerHTML=closed?ShopPlan.choices(shop).map(k=>'<button data-star="'+k+'" class="pickStar" style="'+paint(k)+'">'+pic(cakes[k])+'<span>'+flavours[k]+'<small>做招牌</small></span></button>').join(''):
@@ -124,6 +126,19 @@ function openShop(){
 }
 function showCalendar(){
   navigateStore('diary');
+  const book=$('#marketBook');
+  book.hidden=shop.day<8&&!(shop.day===7&&shop.stage==='closing');
+  if(!book.hidden){
+    const start=8+4*Math.floor(Math.max(0,shop.day-8)/4);
+    const stamps=Math.max(0,shop.day-start+Number(shop.stage==='closing'));
+    book.innerHTML='市集第 '+(1+(start-8)/4)+' 轮 · 已集 '+stamps+' / 4 枚印章'+
+      '<div class="stops">'+Array.from({length:4},(_,i)=>{
+        const name=ShopPlan.today({...shop,day:start+i}).name;
+        const current=i===stamps;
+        const label=i<stamps?'✓ 已集章':current?(shop.stage==='active'?'营业中':'下一站'):'第 '+(i+1)+' 站';
+        return '<div class="stop '+(i<stamps?'stamped':current?'current':'')+'">'+name+'<small>'+label+'</small></div>'
+      }).join('')+'</div>'
+  }
   $('#calendar').innerHTML=ShopPlan.tasks.map((t,i)=>{
     const row=shop.history.find(r=>r.day===i);
     return '<div class="pageDay '+(row?'pastDay':i===shop.day?'today':'')+'">'+

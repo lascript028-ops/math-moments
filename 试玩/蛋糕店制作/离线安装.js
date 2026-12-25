@@ -5,7 +5,7 @@ let reg,offlineLabel='准备中',detail='',updating=false,waiting=null,lastCheck
 function installText(){
   const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   const title='猫咪蛋糕店  v'+gameVersion+'  ·  '+offlineLabel;
-  const tip=onlinePreview?'手机试玩的进度只保存在本机。回家后可以先导出，再到 iPad 主屏幕应用里导入。':isPWA?(standalone?'在主屏幕中看到「可离线」后，关闭 Wi-Fi，再重新打开试一单。':'iPad 请用 Safari 分享到主屏幕。添加后，保持联网，从新图标再打开一次。'):'这是单文件版。iPad 安装请使用 Mac 提供的家庭网址。';
+  const tip=isPWA?(standalone?'显示「可离线」后就可以断网玩。更新时请先联网。':'iPad 请用 Safari 分享到主屏幕。添加后，保持联网，从新图标再打开一次。'):'这是单文件版。iPad 可从试玩网站或家庭网址安装。';
   $('#homeText').textContent=title+'\n'+(detail?(onlinePreview?detail.replaceAll('家庭 Wi-Fi','网络').replaceAll('家庭服务器','试玩网站').replaceAll('家庭版本','试玩版本').replaceAll('打开 Mac 上的家庭服务后',''):detail)+'\n':'')+tip;
   $('#netMark').textContent=isPWA?offlineLabel:'';
   $('#checkUpdate').hidden=!isPWA;
