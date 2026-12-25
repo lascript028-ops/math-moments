@@ -117,8 +117,9 @@ const Bakery = (() => {
       if(!/^(0|[1-9][0-9]?)$/.test(answer))return {error:'blank'};
       if(q.kind==='add' && +answer!==q.total)return {error:'math'};
       if(q.kind==='missing'){
-        if(q.given[0]+Number(answer)!==q.total)return {error:'math'};
-        if(ns[1]!==Number(answer))return {error:'match',index:1};
+        const hole=q.given.indexOf(null);
+        if(sum(q.given.filter(v=>v!==null))+Number(answer)!==q.total)return {error:'math'};
+        if(ns[hole]!==Number(answer))return {error:'match',index:hole};
       }
       if(q.kind==='compare'){
         if(+answer!==q.given[0]+q.delta)return {error:'math'};
@@ -134,6 +135,7 @@ const Bakery = (() => {
     if(q.kind==='collect')return {caption:'第一次取完后',line:equation([q.total,q.take],'−',sum(q.stock))};
     if(q.kind==='compare'&&b<a)return {caption:'把少的补回去',line:equation([b,a-b],'＋',a)};
     if(q.kind==='compare')return {caption:'两种相差几个',line:equation([Math.max(a,b),Math.min(a,b)],'−',Math.abs(q.delta))};
+    if(q.kind==='missing'&&c)return {caption:'去掉前两盒',line:equation([q.total,a+b],'−',c)};
     if(c)return {caption:'先合前两盒',line:equation([a+b,c],'＋',q.total)};
     return {caption:'去掉第一盒',line:equation([q.total,a],'−',b)}
   }

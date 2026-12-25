@@ -1,0 +1,110 @@
+/* 触屏手机竖握时，上方整行留给客人的要求，下方仍可同时看到盒子、蛋糕柜和按键。 */
+@media(max-width:600px) and (orientation:portrait){
+  body{height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  main{aspect-ratio:auto;width:min(100vw,65dvh);height:min(100%,187vw);max-height:187vw;background-size:100% auto}
+  #name,.career #name{left:1.6cqw;top:1.75cqw;width:30.2cqw;min-height:11.6cqw;border-radius:2.45cqw;font-size:3.25cqw;letter-spacing:0;padding:.68cqw}
+  .career #name{grid-template-columns:1fr;gap:.08cqw}
+  #name strong{background:none;color:#994926;font-size:2.76cqw;line-height:3.3cqw}
+  .pips i{height:1.05cqw}
+  .portrait,#cat{top:.43cqw;width:14.78cqw;bottom:auto}
+  #friend{left:32.4cqw}#cat{right:36.6cqw}
+  #cat:after,#cat[aria-expanded=true]:after{content:'?';font-size:3.5cqw;width:4.9cqw;height:4.9cqw;line-height:4.4cqw;padding:0;border-radius:50%;left:90%;bottom:1.45cqw;color:white;background:#1f755f;border:.33cqw solid #fff9e7}
+  #cat[aria-expanded=true]:after{content:'×'}
+  #choose{right:13.8cqw;top:2.55cqw;min-width:20cqw;min-height:10cqw;font-size:3.35cqw;border-radius:4cqw}
+  #choose:before{font-size:2.88cqw}
+  #music{right:1.5cqw;top:2.55cqw;padding:2.1cqw}
+  #music svg{width:5.3cqw;height:5.3cqw}
+  #docket{top:15.44cqw;left:2%;width:96%;height:29.8cqw;border-width:.4cqw;border-radius:2.85cqw}
+  #docket:after{display:none}
+  #buyer,.comparison #buyer{font-size:4.1cqw;letter-spacing:0}
+  #say{font-size:3.68cqw;line-height:1.27;letter-spacing:0;text-align:center}
+  .want{font-size:5.15cqw;gap:1.2cqw}
+  .want .pic{width:12.3cqw}
+  .want small,.three .want small{font-size:3.67cqw}
+  .three .want .pic{width:11.6cqw}
+  .three #req{gap:1.52cqw}
+  .changing .original{font-size:3.08cqw}
+  #req .ticket{font-size:4.05cqw}
+  #req .ticket .pic{width:11.36cqw}
+  #req .ticket b{font-size:5.45cqw}
+  #counter{top:46.25cqw;bottom:0;background-size:100% 197cqw}
+  #boxes{height:31%;max-height:40cqw;top:1cqw;gap:1.25cqw}
+  #boxes .box{grid-template-rows:9.1cqw repeat(2,minmax(0,1fr));padding:.3cqw .75cqw .97cqw;border-radius:2.2cqw;gap:.53cqw}
+  #boxes .boxlabel{font-size:3.85cqw;letter-spacing:0}
+  #boxes .boxlabel .pic,#boxes .boxlabel:has(.five:not([hidden])) .pic{width:7.1cqw}
+  #boxes .boxlabel:has(.five:not([hidden])){padding-right:12.9cqw}
+  #boxes .boxlabel .five{font-size:3.9cqw;min-height:8cqw;min-width:12.6cqw;right:0}
+  .three #boxes .boxlabel,.three #boxes .boxlabel:has(.five:not([hidden])){font-size:3.43cqw;gap:.34cqw;padding-right:10.4cqw}
+  .three #boxes .boxlabel .five{min-width:10cqw;font-size:3.38cqw}
+  .three #boxes .boxlabel .pic{display:none}
+  .three #boxes .boxlabel:before,.three #boxes .boxlabel:after{display:none}
+  .three #boxes .boxlabel:not(:has(.five:not([hidden]))){padding-right:0}
+  #boxes .cell .pic{width:min(9.85cqw,99%)}
+  #boxes .lid,.three #boxes .lid{inset:9.8cqw .5cqw .55cqw;font-size:5cqw}
+  #boxes .lid span{width:12.4cqw;line-height:11.8cqw}
+  #stock,#pickup,#till,#sold{height:40.1%;max-height:57cqw;bottom:2cqw}
+  #stock{gap:1.18cqw .75cqw}
+  .flavour{font-size:2.05cqw}
+  .flavour b{font-size:2.08cqw}
+  .flavour.special:after{font-size:1.51cqw;line-height:2.35cqw}
+  .flavour.locked:after{font-size:1.89cqw}
+  #keys{flex:1;min-height:0;margin:.9cqw 0 1.05cqw;grid-template-rows:repeat(4,1fr)}
+  #keys button{font-size:3.24cqw;min-height:3cqw}
+  #keys .alt{font-size:2.06cqw}
+  #bottom button,.coachButtons button,#sold button{min-height:5.85cqw}
+  #coach{height:67%;border-radius:1.8cqw}
+  #coachTitle{font-size:2.43cqw}
+  #tipText{font-size:2.08cqw}
+  #value{font-size:3.19cqw}
+  #counterSlip{height:34cqw}
+  #cashDesk{height:65cqw}
+  .saleTitle{font-size:4.14cqw}
+  #moneyTray{font-size:4.05cqw;height:28cqw}
+  #moneyTray button{line-height:6.5cqw;font-size:3.9cqw}
+  #bank button{font-size:6cqw;line-height:11cqw}
+  .cashFoot button{font-size:4.48cqw;line-height:10cqw}
+  #shop{width:94cqw;--u:2cqw;max-height:92dvh;border-radius:4.2cqw}
+  #awning{height:49cqw}
+  #shopSign{font-size:3.75cqw;left:21.6%;padding:.75cqw 2.65cqw}
+  #notice{padding:3.6cqw 3.5cqw 4.3cqw;gap:2.67cqw}
+  #dayHeading{font-size:3.4cqw;padding:0 2.92cqw;border-radius:1.18cqw}
+  #headline{font-size:7.33cqw}
+  #brief{max-width:83cqw;font-size:4.05cqw}
+  #nextTip{font-size:3.73cqw}
+  #visits{gap:1.72cqw}
+  #visits>span{width:11.9cqw;height:11.9cqw}
+  #visits .prize{font-size:4.2cqw;padding:.88cqw 2.75cqw}
+  .prize .pic,.pickStar .pic{width:10.7cqw}
+  .pickStar{font-size:4.2cqw;padding:.75cqw 2cqw}
+  .pickStar small{font-size:3.22cqw}
+  #restDay{font-size:3.42cqw;min-height:10cqw}
+  #startButtons{gap:2.45cqw}
+  #startDay{font-size:5.23cqw;min-width:49cqw}
+  #shopNav button{font-size:3.79cqw;line-height:1.24}
+  #netMark:not(:empty){display:block;font-size:3.06cqw}
+  #calendar{gap:2cqw}
+  .pageDay{gap:1.5cqw;min-height:15.2cqw;font-size:3.84cqw}
+  #shop #storageText,#shop #stats,#homeText{margin:4.1cqw 0;font-size:3.95cqw}
+  #family,#diary{padding-block:5cqw}
+  .manage,#confirmImport{gap:2.5cqw;margin-block:4cqw}
+  #updateHint{font-size:3.6cqw;border-radius:2cqw}
+  #updateHint button{padding:2.6cqw 2cqw}
+  #book{--u:2.1cqw;width:95cqw;border-radius:3.52cqw;padding:3.55cqw 2.3cqw}
+  #bookTabs button{font-size:4cqw;padding:2cqw}
+  #modes button{min-height:17cqw;font-size:4.1cqw;padding:.82cqw}
+  #modes button[data-mode=mix]{min-height:12cqw}
+  #modes .pic{height:9cqw;width:9cqw}
+  #modes small{font-size:3.05cqw}
+  #back{font-size:4.24cqw;min-height:10cqw}
+  #receipts{gap:1.9cqw}
+  .calculation{font-size:3.37cqw}
+  .receipt{font-size:3.2cqw;min-height:19cqw}
+}
+@media(max-width:600px) and (min-aspect-ratio:3/5) and (orientation:portrait){
+  #awning{height:36cqw}#notice{gap:1.76cqw}
+  #boxes{height:29%}#stock,#pickup,#till,#sold{height:40.7%}
+  #bottom button,.coachButtons button,#sold button{min-height:5.04cqw}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #cat{width:17.42cqw;right:5.1cqw}
+}

@@ -12,7 +12,7 @@ const shots=process.argv[3];
   const p=await browser.newPage({viewport:{width:1080,height:810},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
   p.setDefaultTimeout(2500);
   p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
-  await p.goto(file.startsWith('http')?file:pathToFileURL(file).href);
+  await p.goto((file.startsWith('http')?file:pathToFileURL(file).href)+'#mix');
   const tap=sel=>p.locator(sel).first().tap();
   const shot=async name=>{if(shots){await p.waitForTimeout(320);await p.screenshot({path:path.join(shots,name+'.jpg'),quality:90})}};
   await tap('#choose');await shot('orders');await tap('#receiptsTab');
@@ -43,7 +43,7 @@ const shots=process.argv[3];
   await p.setViewportSize({width:768,height:1024});await shot('receipts-vertical');
   await tap('#ordersTab');await tap('[data-mode=add]');
   assert(await p.isVisible('#till'));assert.equal(await p.evaluate(()=>mode),'add');
-  await p.reload();assert.equal(await p.evaluate(()=>slips.length),0);
-  assert.deepEqual(errors,[]);console.log('通过 小票翻面、六张限制、两次取货合并、刷新清空')
+  await p.reload();assert.equal(await p.evaluate(()=>slips.length),6);
+  assert.deepEqual(errors,[]);console.log('通过 小票翻面、六张限制、两次取货合并、刷新保留')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

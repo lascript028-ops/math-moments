@@ -1,11 +1,12 @@
 'use strict';
-// 只暂存当前页面的最近六张已完成小票。分两次取货的订单合并为一张。
+// 只保存最近六张已完成小票。分两次取货的订单合并为一张。
 const slips=[];
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function keepSlip(q,ns,bill){
   if(q.kind==='pickup')return;
   let link=Bakery.related(q,ns);
   slips.unshift({
-    guest,front:bill.line,back:link.line,caption:link.caption,
+    guest,front:bill.line,back:q.pay?q.pay+' − '+q.total+' ＝ '+(q.pay-q.total):link.line,caption:q.pay?'找给客人的零钱（元）':link.caption,
     title:Bakery.menu[q.kind==='collect'?'pickup':q.kind][0]
   });
   if(slips.length>6)slips.pop()
@@ -14,8 +15,8 @@ function fillSlips(){
   const list=$('#receipts');
   list.innerHTML=slips.map((s,i)=>
     '<button class="receipt" aria-pressed="false" data-slip="'+i+'">'+
-    '<div class="ticketHead">'+pic(faces[s.guest])+'<span>'+names[s.guest]+' · '+s.title+'</span></div>'+
-    '<div class="calculation">'+s.front+'</div></button>'
+    '<div class="ticketHead">'+pic(faces[s.guest])+'<span>'+names[s.guest]+' · '+escapeText(s.title)+'</span></div>'+
+    '<div class="calculation">'+escapeText(s.front)+'</div></button>'
   ).join('');
   $('#paperNote').textContent=slips.length?'点小票翻面，看看另一道算式。':'一笔生意做完，就会留下一张小票。';
   if(!slips.length)list.innerHTML='<div class="noPaper">'+pic('paw')+'</div>'
@@ -47,6 +48,7 @@ function showBook(archive){
 $('#ordersTab').onclick=()=>showBook(false);
 $('#receiptsTab').onclick=()=>showBook(true);
 $('#choose').onclick=()=>{
+  $('#returnShop').textContent=inShop()?'我的店':'继续开店';
   cancelDrag();
   all('[data-mode]').forEach(b=>{
     const key=b.dataset.mode;

@@ -1,0 +1,117 @@
+/* 开店日记和首页 */
+#shop{--u:1cqw;padding:0;width:82cqw;max-height:94dvh;color:#6a3b27;background:#fff8e3;border:.44cqw solid #95552f;box-shadow:0 .62cqw #6d361e,0 1.9cqw 6cqw #30180c88;border-radius:2.6cqw;overscroll-behavior:contain;scrollbar-width:thin}
+#shop::backdrop{background:#30160eb3;backdrop-filter:blur(.45cqw)}
+#front{display:grid;grid-template-columns:43% 1fr;min-height:38cqw}
+#awning{position:relative;background:url('@@WINDOW@@') center/cover;box-shadow:inset -.45cqw 0 1.1cqw #80482154}
+#shopSign{position:absolute;left:50%;transform:translateX(-50%);bottom:4.35%;border-radius:4cqw;font-size:2.35cqw;border:.25cqw solid #a46537;color:#7f421d;background:linear-gradient(#fff3cc,#ffdfa6);box-shadow:0 .32cqw #713518,0 .7cqw .85cqw #774c3080,inset 0 0 0 .25cqw #fff6d8;padding:.62cqw 2.1cqw;letter-spacing:.25cqw;white-space:nowrap}
+#notice{padding:2.5cqw 2.3cqw 2.2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.18cqw;text-align:center;background:radial-gradient(ellipse at center,#fffdf4 10%,#fff6d9)}
+#dayHeading{color:#fcf7de;letter-spacing:.12cqw;font-size:1.8cqw;line-height:1.8;padding:0 1.8cqw;background:#bd563c;border-radius:.62cqw}
+#headline{font-size:4cqw;color:#6b341e;margin:0;letter-spacing:.14cqw;line-height:1.28}
+#shop p{margin:0;line-height:1.48}
+#brief{font-size:2.1cqw;max-width:38cqw;text-wrap:balance}
+#nextTip{font-size:1.88cqw;color:#216452}
+#visits{display:flex;justify-content:center;align-items:center;gap:1cqw;padding:.32cqw 0}
+#visits>span{width:6.52cqw;height:6.52cqw;border:.2cqw solid #e4b97c;background:#ffedc3;border-radius:50%;box-shadow:0 .24cqw #c69051;position:relative}
+#visits>span:not(.prize) .pic{height:100%;overflow:hidden;border-radius:50%}
+#visits .ready{background:#d5efdc}
+#visits .ready:after{content:'✓';position:absolute;right:-6%;bottom:-5%;color:white;background:#2d806a;border-radius:50%;width:2.5cqw;font-size:1.72cqw;line-height:2.5cqw}
+#visits .arriving{border-color:#ad452d;box-shadow:0 .24cqw #95391c,0 0 0 .38cqw #ffe098}
+#visits .prize{width:auto;min-width:29cqw;padding:.25cqw 1.5cqw;display:flex;align-items:center;justify-content:center;font-size:2.1cqw;border-radius:4cqw;gap:.8cqw;color:#8a481b}
+.prize .pic,.pickStar .pic{width:5.55cqw}
+#startButtons{display:flex;justify-content:center;gap:1.1cqw;align-items:center}
+#startDay,#diaryBack,#familyBack{padding:0 3.45cqw;font-size:calc(var(--u)*2.5);min-height:calc(var(--u)*5.6);border-radius:4cqw;min-width:23cqw;letter-spacing:.15cqw}
+#startDay:after{content:'›';padding-left:1cqw}
+.pickStar{display:flex;align-items:center;justify-content:center;min-width:13cqw;font-size:2.02cqw;background:linear-gradient(#fffef0,var(--tint));border:.17cqw solid var(--band);box-shadow:0 .28cqw var(--band);border-radius:1.27cqw;padding:.33cqw .62cqw;gap:.45cqw}
+.pickStar small{color:#78482e;display:block;font-size:1.48cqw}
+#restDay{font-size:1.7cqw;padding:.6cqw;color:#7f452d;text-decoration:underline;text-underline-offset:.36cqw}
+#shopNav{display:flex;justify-content:space-around;align-items:center;background:#ffe8b9;border-top:.17cqw solid #dfb97c}
+#shopNav button{position:relative;flex:1;color:#764223;font-size:calc(var(--u)*1.91);height:calc(var(--u)*5.6)}
+#shopNav button+button:before{content:'';width:.16cqw;background:#dfb97c;height:53%;left:0;position:absolute;top:24%}
+#netMark:not(:empty){margin-right:1cqw;font-size:.83em;color:#126354}
+#diary,#family{padding:2cqw 4cqw 2.75cqw;text-align:center}
+#diary h2,#family h2{font-size:calc(var(--u)*3.23);margin:0 0 1.54cqw}
+#calendar{display:grid;grid-template-columns:repeat(2,1fr);gap:1.04cqw}
+.pageDay{display:flex;gap:1.5cqw;align-items:center;padding:.65cqw 1.4cqw;background:#f6ead1;color:#845b43;border:.17cqw solid #e4c294;box-shadow:0 .23cqw #d5ad77;border-radius:1.3cqw;text-align:left;font-size:calc(var(--u)*2.09)}
+.pageDay strong{border-radius:50%;width:calc(var(--u)*4.45);line-height:calc(var(--u)*4.45);text-align:center;background:#fff9ed;color:inherit}
+.pageDay small{display:block;font-size:.76em;font-weight:600}
+.pageDay b{margin-left:auto;font-size:2.5cqw}
+.pageDay.today{color:#9b4124;border-color:#c06035;background:#ffe2a2}
+.pageDay.pastDay{color:#216754;border-color:#71a778;background:#e2f1d1;box-shadow:0 .2cqw #4a8a67}
+#shop #stats,#shop #storageText,#homeText{margin:1.55cqw 0;font-size:calc(var(--u)*1.83);line-height:1.55}
+#homeText{color:#205e50;white-space:pre-line}
+#family button:not(.action){padding:calc(var(--u)*1.12) calc(var(--u)*1.62);background:#faddaa;color:#784127;font-size:calc(var(--u)*2);border-radius:1.2cqw;box-shadow:0 .22cqw #b78455}
+.manage,#confirmImport{display:flex;justify-content:center;gap:1.2cqw;margin:1.8cqw 0;flex-wrap:wrap}
+#updateHint{position:absolute;bottom:1.5cqw;right:2cqw;z-index:14;background:#fff7dc;border:.2cqw solid #ba8557;padding:.8cqw 1.44cqw;display:flex;gap:1.2cqw;align-items:center;border-radius:1.3cqw;font-size:1.77cqw;box-shadow:0 .43cqw #804b29}
+#updateHint button{padding:1cqw;background:#2b715c;color:#fff;border-radius:1cqw}
+#updateHint #later{background:#82471f}
+.saveAlert:after{content:'!';color:#fffae1;background:#b53821;border-radius:50%;width:2.3cqw;line-height:2.3cqw;position:absolute;right:.3cqw;top:0}
+/* 营业状态始终在柜台左上角，按一下可以中途查看日历。 */
+#name{z-index:3;min-height:4.25cqw}
+.career #name{top:.7cqw;left:1.05cqw;width:21.96cqw;padding:.48cqw .78cqw .58cqw;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.31cqw .28cqw;font-size:1.72cqw;letter-spacing:0}
+#name strong{font-size:1.47cqw;border-radius:1.3cqw;background:#9f4824;color:#fffadf;line-height:2.4cqw;padding:0 .75cqw}
+.pips{display:flex;gap:.44cqw;align-items:center;justify-content:center;grid-column:1/-1;margin:.06cqw 0 0}
+.pips i{display:block;background:#ebc894;box-shadow:inset 0 .07cqw #c08444;height:.63cqw;flex:1;border-radius:.4cqw}
+.pips .here{background:#d8734f}.pips .served{background:#2d846c}
+.gold #name{background:linear-gradient(#ffe898,#ffcb64);border-color:#a76612}
+.flavour{position:relative}
+.flavour.special:after{content:'招牌';position:absolute;right:-.32cqw;top:-.41cqw;background:#b9432e;border:.11cqw solid #fff1cb;color:#fff9df;font-size:1.22cqw;line-height:2.06cqw;padding:0 .6cqw;border-radius:.5cqw;transform:rotate(5deg)}
+.flavour.locked{background:#efc491;border:.22cqw solid #ae693d;box-shadow:inset 0 .25cqw .65cqw #8d532d55,inset 0 0 0 .47cqw #fbd6a9}
+.flavour.locked .pic{width:6.8cqw;opacity:.46;filter:sepia(.55)}
+.flavour.locked span{display:none}
+.flavour.locked:after{content:attr(data-opens);color:#7b4627;font-size:1.65cqw;padding:.13cqw 1cqw;background:#ffe9be;border-radius:1.3cqw}
+.ribbonBox .lid{background:linear-gradient(90deg,transparent 45%,var(--band) 45% 55%,transparent 55%),linear-gradient(transparent 40%,var(--band) 40% 60%,transparent 60%),radial-gradient(#fff4c4 23%,transparent 24%) 0 0/1.9cqw 1.9cqw,var(--tint)}
+.gold .lid{outline:.28cqw solid #f7c548;outline-offset:-.5cqw}
+#bookTabs{gap:calc(1.15*var(--u))}
+#bookTabs button{padding:.78cqw 1.6cqw}
+/* 钱盘 */
+.takingCash>section:not(#cashier){display:none!important}
+#cashier{position:absolute;inset:1.6cqw 3.2cqw 2.35cqw;display:flex;align-items:center;justify-content:space-between;gap:3.6cqw}
+#counterSlip,#cashDesk{height:100%;border:.32cqw solid #985733;box-shadow:0 .46cqw #8c4729,inset 0 0 0 .34cqw #fff9e7;background:#fffae4;border-radius:2.13cqw;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:1.15cqw}
+#counterSlip{width:34%;font-size:3.22cqw}
+.saleTitle{font-size:2.4cqw;color:#99522c;border-bottom:.2cqw dashed #dba96d;padding-bottom:1.1cqw}
+#due{font-size:3.65cqw;background:#f4dfb6;border-radius:1cqw;color:#286351;padding:1.1cqw 1.3cqw}
+#cashDesk{width:62%;background:#ffebbb}
+#moneyTray{width:95%;height:16.6cqw;border-radius:1.58cqw;background:#25695b;box-shadow:inset 0 .36cqw .74cqw #133c35;border:.32cqw solid #a47640;color:#fffae8;font-size:2.15cqw;display:flex;align-content:center;align-items:center;flex-wrap:wrap;justify-content:center;gap:.84cqw}
+#moneyTray span{opacity:.84}
+#bank,.cashFoot{display:flex;width:95%;justify-content:space-between;gap:1cqw}
+#bank button,#moneyTray button{background:#ffead7;color:#883523;border:.45cqw double;box-shadow:0 .31cqw #864b30;border-radius:.77cqw;line-height:6.55cqw;font-size:3.74cqw;flex:1}
+#moneyTray button{font-size:2.35cqw;line-height:3.13cqw;flex:0 0 14%;border-width:.21cqw}
+#cashDesk small{font-size:.56em}
+#cashDesk [data-money="2"],#cashDesk [data-yuan="2"]{background:#d2f3dc;color:#1e6146}
+#cashDesk [data-money="5"],#cashDesk [data-yuan="5"]{background:#f0deff;color:#67386c}
+#cashDesk [data-money="10"],#cashDesk [data-yuan="10"]{background:#deedff;color:#294874}
+.cashFoot button{flex:1}.cashFoot .action{flex:2}
+@media(max-aspect-ratio:1/1){
+  #shop{width:87cqw;--u:1.43cqw;border-width:.5cqw;max-height:94dvh}
+  #front{display:block}
+  #awning{height:34cqw;background-position:center 45%}
+  #shopSign{font-size:3.14cqw;left:19%;bottom:7%}
+  #notice{gap:1.62cqw;padding:2.34cqw}
+  #dayHeading{font-size:2.36cqw}
+  #headline{font-size:5.25cqw}
+  #brief{max-width:73cqw;font-size:3cqw}
+  #nextTip{font-size:2.63cqw}
+  #visits>span{width:8cqw;height:8cqw}
+  #visits .prize{font-size:2.99cqw}
+  .prize .pic,.pickStar .pic{width:7.24cqw}
+  .pickStar{padding:.72cqw 1.55cqw;font-size:3.1cqw}
+  .pickStar small{font-size:2.22cqw}
+  #restDay{font-size:2.56cqw;min-height:6cqw}
+  #diary,#family{padding:3.6cqw 3.3cqw 4.3cqw}
+  #calendar{gap:1.7cqw}
+  .pageDay{padding:1.92cqw 1.1cqw;gap:1.15cqw}
+  #shop #stats,#shop #storageText,#homeText{margin:3cqw 0}
+  #bookTabs button{padding:1.14cqw 2cqw}
+  #cashier{flex-direction:column;justify-content:center;gap:2cqw}
+  #counterSlip{width:97%;height:26cqw;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:33% 1fr 1fr;text-align:center;font-size:4.28cqw}
+  .saleTitle{grid-column:1/-1;font-size:3.15cqw}
+  #due{grid-row:2/4;grid-column:2;font-size:5.2cqw}
+  #cashDesk{width:97%;height:56cqw}
+  #moneyTray{height:24cqw;font-size:3.3cqw}#moneyTray button{line-height:5cqw;font-size:3.54cqw}
+  #bank button{line-height:9.2cqw;font-size:5.38cqw}.cashFoot button{font-size:3.25cqw;line-height:7.4cqw}
+  #updateHint{font-size:2.75cqw}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:9/10){
+  #awning{height:24cqw}
+  #notice{gap:1.1cqw}
+}

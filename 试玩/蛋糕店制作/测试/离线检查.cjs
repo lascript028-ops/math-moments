@@ -26,11 +26,11 @@ const file=process.argv[2]||path.join(__dirname,'../../猫咪蛋糕店/index.htm
      key(String(b));send()
    });
    assert(await page.isVisible('#sold'));
-   const data=await page.evaluate(()=>({settings:Object.keys(localStorage),session:Object.keys(sessionStorage),slips:slips.length}));
-   assert.deepEqual(data,{settings:['cake-song'],session:[],slips:1});
+   const data=await page.evaluate(()=>({settings:Object.keys(localStorage).sort(),session:Object.keys(sessionStorage),slips:slips.length}));
+   assert.deepEqual(data,{settings:['cake-shop-v1','cake-song'],session:[],slips:1});
    await page.reload();
-   assert.equal(await page.evaluate(()=>slips.length),0);
+   assert.equal(await page.evaluate(()=>slips.length),1);assert(await page.evaluate(()=>done&&storageOK));
    assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
-   console.log('通过 断网启动与交单、音乐状态切换、页面内暂存和刷新清除')
+   console.log('通过 断网启动与交单、音乐状态切换、半单与小票本地保存和刷新恢复')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

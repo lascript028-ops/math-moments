@@ -9,6 +9,7 @@
   const game=one('main').getBoundingClientRect();
   const sizes=[game.width,game.height];
   const summary={};
+  if(inShop()){if(shopPanel.open)shopPanel.close();switchMode('mix')}
   for(let t=0;t<36;t++){
     if(t>0)click('#next');
     const q=order;

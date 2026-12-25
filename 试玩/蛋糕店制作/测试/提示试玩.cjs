@@ -12,7 +12,7 @@ const shots=process.argv[3];
   const p=await browser.newPage({viewport:{width:1024,height:768},isMobile:true,hasTouch:true});
   p.setDefaultTimeout(2300);
   p.on('pageerror',e=>{errors.push(e);console.error(e.message)});
-  await p.goto(pathToFileURL(file).href);
+  await p.goto(pathToFileURL(file).href+'#mix');
   const shot=async(name,t=340)=>{if(shots){await p.waitForTimeout(t);await p.screenshot({path:path.join(shots,'hint-'+name+'.jpg'),quality:92})}};
   const tap=q=>p.locator(q).first().tap();
   const hints=[

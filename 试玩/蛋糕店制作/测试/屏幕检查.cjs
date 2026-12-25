@@ -12,7 +12,7 @@ const shots=process.argv[3];
   const p=await browser.newPage({viewport:{width:768,height:1024},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   p.setDefaultTimeout(3500);
   p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(pathToFileURL(file).href);
+  await p.goto(pathToFileURL(file).href+'#mix');
   const shot=async name=>{if(shots)await p.screenshot({path:path.join(shots,'screen-'+name+'.jpg'),quality:89})};
   for(const [w,h] of [[768,1024],[820,1130],[800,968],[834,834],[1024,680],[1180,750],[1366,1024],[1440,812]]){
     await p.setViewportSize({width:w,height:h});

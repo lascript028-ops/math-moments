@@ -14,7 +14,7 @@ const shots=process.argv[3];
   p.setDefaultTimeout(3600);
   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
   p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
-  await p.goto(file.startsWith('http')?file:pathToFileURL(file).href);
+  await p.goto((file.startsWith('http')?file:pathToFileURL(file).href)+'#mix');
   const loc=q=>p.locator(q),tap=q=>loc(q).first().tap(),press=k=>p.keyboard.press(k);
   const shot=async(label,ms=380)=>{if(shots){await p.waitForTimeout(ms);await p.screenshot({path:path.join(shots,label+'.jpg'),quality:91})}};
   const example=(kind,flavors,given,total,extras={})=>p.evaluate(q=>begin(q),{kind,flavors,given,total,...extras});

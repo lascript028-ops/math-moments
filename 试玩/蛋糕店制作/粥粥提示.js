@@ -45,7 +45,8 @@ function visualHint(q,ns) {
     for(let j=0;j<b;j++)dot(10+j,10+j,1,j>=a?'appear extra':'appear');
   }else{
     const open=q.kind==='open';
-    let filled=open?ns[0]:a;
+    const triple=q.given.length===3;
+    let filled=open?ns[0]:triple?a+q.given[1]:a;
     title=open?'想想怎样分':'总数不变';
     if(open&&(!filled||filled>=q.total||q.total-filled>10)){
       before=!filled?'第一种，你打算装几个？':filled>=q.total?'别忘了给第二种留位置。':'第二盒最多装十个。';
@@ -54,10 +55,10 @@ function visualHint(q,ns) {
       action='试着分开';
       for(let j=0;j<q.total;j++)dot(j,j<split?j:j+10-split,j<split?0:1)
     }else{
-      before='一共 '+q.total+' 个，先摆 '+filled+' 个。';
+      before=triple?'先摆 '+a+' 个，再摆 '+q.given[1]+' 个。':'一共 '+q.total+' 个，先摆 '+filled+' 个。';
       action='看空位';
-      after='空位留给'+flavor(1)+'，数一数。';
-      for(let j=0;j<q.total;j++)dot(j,j,j<filled?0:1,j<filled?'':'space')
+      after='空位留给'+flavor(triple?2:1)+'，数一数。';
+      for(let j=0;j<q.total;j++)dot(j,j,j<filled?(triple&&j>=a?1:0):(triple?2:1),j<filled?'':'space')
     }
   }
   return {title,before,action,after,cells}

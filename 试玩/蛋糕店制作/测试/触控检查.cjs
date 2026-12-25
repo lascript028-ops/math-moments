@@ -11,7 +11,7 @@ const file=process.argv[2]||path.join(__dirname,'../../猫咪蛋糕店/index.htm
    const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:810,height:1080}});
    p.setDefaultTimeout(2400);
    p.on('pageerror',e=>errors.push(e.message));
-   await p.goto(pathToFileURL(file).href);
+   await p.goto(pathToFileURL(file).href+'#mix');
    const tap=s=>p.locator(s).first().tap();
    const count=()=>p.evaluate(()=>counts.slice());
    const point=async sel=>{

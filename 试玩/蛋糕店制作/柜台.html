@@ -3,6 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+@@PWAHEAD@@
 <title>猫咪蛋糕店 · 数学拾光</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
@@ -206,9 +207,11 @@ button.cell{touch-action:none}
 .three .boxlabel:has(.five:not([hidden])) .pic{width:4.23cqw}
 @@IPAD@@
 @@BOOKSTYLE@@
+@@SHOPSTYLE@@
+@@MOBILE@@
 </style>
 <main>
-<header id="name">猫咪蛋糕店</header>
+<button id="name" aria-label="我的蛋糕店和开店日历" aria-haspopup="dialog">猫咪蛋糕店</button>
 <div class="portrait" id="friend"></div>
 <button class="portrait" id="cat" aria-label="请粥粥帮忙数一数"></button>
 <div id="docket"><div id="buyer"></div><div id="req"></div><div id="say" aria-live="polite"></div></div>
@@ -248,12 +251,25 @@ button.cell{touch-action:none}
 <div id="bottom"><button id="undoFree" class="key alt" hidden>撤销</button><button class="key alt" data-k="重装" id="reset">重装</button><button id="send" class="action">打包送出</button></div>
 </section>
 <section id="sold" hidden><div id="stamp">收好啦</div><b id="sum"></b><div id="split"></div><button class="action" id="another" hidden>换种搭配</button><button class="action" id="next">下一位客人</button></section>
+<section id="cashier" hidden aria-label="零钱盘">
+  <div id="counterSlip">
+    <div class="saleTitle">每个蛋糕 1 元</div>
+    <div id="cashLine"></div>
+    <div id="cashBill"></div>
+    <div id="due"></div>
+  </div>
+  <div id="cashDesk">
+    <div id="moneyTray" aria-label="放好的零钱"></div>
+    <div id="bank"><button data-money="1" aria-label="放入1元">1<small> 元</small></button><button data-money="2" aria-label="放入2元">2<small> 元</small></button><button data-money="5" aria-label="放入5元">5<small> 元</small></button><button data-money="10" aria-label="放入10元">10<small> 元</small></button></div>
+    <div class="cashFoot"><button class="key" id="undoMoney">拿回</button><button class="action" id="payOut">交给客人</button></div>
+  </div>
+</section>
 </div>
 <button id="choose" aria-haspopup="dialog">订单簿</button>
 <button id="music"></button>
 <dialog id="book" aria-label="订单簿">
   <div id="bookTabs">
-    <button id="ordersTab" aria-controls="modes">接订单</button>
+    <button id="returnShop">开店</button><button id="ordersTab" aria-controls="modes">单练</button>
     <button id="receiptsTab" aria-controls="album">小票夹</button>
   </div>
   <div id="modes"></div>
@@ -263,6 +279,42 @@ button.cell{touch-action:none}
   </div>
   <button id="back" class="action">回到柜台</button>
 </dialog>
+<dialog id="shop" aria-label="我的蛋糕店">
+  <section id="front">
+    <div id="awning"><div id="shopSign">猫咪蛋糕店</div></div>
+    <div id="notice">
+      <div id="dayHeading"></div>
+      <h1 id="headline"></h1>
+      <p id="brief"></p>
+      <div id="visits"></div>
+      <p id="nextTip"></p>
+      <div id="startButtons"></div>
+    </div>
+  </section>
+  <section id="diary" hidden><h2>开店日历</h2>
+    <div id="calendar"></div>
+    <p id="stats"></p>
+    <button class="action" id="diaryBack">回到店里</button>
+  </section>
+  <section id="family" hidden>
+    <h2>家庭设置</h2>
+    <div id="homeText"></div>
+    <div class="manage">
+      <button id="checkUpdate" hidden>检查更新</button>
+      <button id="exportSave">导出进度</button><button id="importSave">导入进度</button><button id="rollback" hidden>撤回导入</button>
+      <input type="file" accept=".json,application/json" id="restoreFile" hidden>
+    </div>
+    <p id="storageText" role="status"></p>
+    <div id="confirmImport" hidden><button id="rejectImport">取消</button><button id="acceptImport">恢复这份进度</button></div>
+    <button class="action" id="familyBack">回到店里</button>
+  </section>
+  <nav id="shopNav">
+    <button id="diaryButton">开店日历</button>
+    <button id="freeButton">自由练习</button>
+    <button id="familyButton"><span id="netMark"></span>家庭设置</button>
+  </nav>
+</dialog>
+<div id="updateHint" hidden role="status"><span id="updateText"></span><button id="upgrade">更新</button><button id="later">稍后</button></div>
 </main>
 <script>
 'use strict';
@@ -301,7 +353,7 @@ function audio(){
 }
 document.addEventListener('visibilitychange',()=>{if(player)audio()});
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#music')===null&&(!player||player.ctx.state!=='running'))audio()});
-music.onclick=()=>{state.music=!state.music;musicIcon();audio();save();flash(state.music?'配乐已打开':'配乐已关闭')};
+music.onclick=()=>{state.music=!state.music;musicIcon();audio();save();rememberSoon();flash(state.music?'配乐已打开':'配乐已关闭')};
 const flavours=['草莓','蓝莓','巧克力','芒果','抹茶','蜜桃','曲奇','香芋','樱桃'];
 const cakes=['straw','blue','choc','mango','matcha','peach','cookie','taro','cherry'];
 const tints=['#ffdad2','#dcecff','#f0d5ac','#ffe29d','#d4eab5','#ffe1e4','#e9ded3','#ecdaf9','#ffd6cc'];
@@ -311,8 +363,13 @@ const thanks=['谢谢店长！我要带去野餐！','太好啦，生日会可�
 const names=['小兔','小熊','小鸭','小狐狸','熊猫','小羊','小松鼠'],faces=['bunny','bear','duck','fox','panda','lamb','squirrel'];
 </script>
 <script>@@RULES@@</script>
+<script>@@PLAN@@</script>
 <script>@@PLAY@@</script>
 <script>@@COACH@@</script>
 <script>@@BOOK@@</script>
-<script>musicIcon();begin();</script>
+<script>@@CAREER@@</script>
+<script>@@VALID@@</script>
+<script>@@LOCAL@@</script>
+<script>@@INSTALL@@</script>
+<script>musicIcon();startGame();</script>
 </html>

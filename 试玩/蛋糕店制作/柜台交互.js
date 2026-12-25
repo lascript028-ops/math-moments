@@ -4,9 +4,12 @@ const note=$('#book'),result=$('#result'),keys=$('#keys');
 const pic=type=>'<i class="pic '+type+'" aria-hidden="true"></i>';
 const cake=i=>pic(cakes[order.flavors[i]]);
 const flavor=i=>flavours[order.flavors[i]];
-const namesOfModes={mix:['今日来客','各种订单轮流来。'],...Bakery.menu};
+const namesOfModes={mix:['自由接单','各种订单轮流来。'],...Bakery.menu};
 let mode=location.hash.slice(1);
-if(!Object.hasOwn(namesOfModes,mode))mode='mix';
+if(!Object.hasOwn(namesOfModes,mode))mode='shop';
+const inShop=()=>mode==='shop';
+const hole=()=>order.given.lastIndexOf(null);
+let tender=null;
 let sign='',choosing=false,pending=null;
 const usesBasket=q=>q.kind==='pickup'||q.kind==='collect';
 const desks=new Map();
@@ -28,6 +31,7 @@ function nextGuest(){
   guest=queue.splice(queue.findIndex(allowed),1)[0]
 }
 function advance(){
+  if(inShop()){nextVisit();return}
   if(pending){
     // 在混合玩法中穿插两笔生意，专练取货则连续完成两次。
     if(!pending.wait||mode==='pickup'){
@@ -41,20 +45,32 @@ function advance(){
   }
   nextGuest();begin()
 }
-function switchMode(m){
-  if(m===mode||!Object.hasOwn(namesOfModes,m))return;
-  desks.set(mode,{guest,queue,deck,order,counts,answer,historyStack,previous,pending,done,sign,choosing});
-  mode=m;
-  const saved=desks.get(m);
-  if(!saved){deck=[];queue=[];pending=null;begin();return}
-  desks.delete(m);
+function currentDesk(){
+  return {guest,queue,deck,order,counts,answer,historyStack,previous,pending,done,sign,choosing,tender}
+}
+function restoreDesk(saved){
   guest=saved.guest;queue=saved.queue;deck=saved.deck;pending=saved.pending;
-  if(saved.done){advance();return}
   previous=saved.previous;
   begin(saved.order,previous.length>0);
   counts=saved.counts;answer=saved.answer;historyStack=saved.historyStack;
   sign=saved.sign;choosing=saved.choosing;draw();
+  if(saved.done){finishSale(Bakery.check(order,counts,answer,order.kind==='open'?previous.slice(0,-1):previous,sign),true);return}
+  if(saved.tender){openCash(saved.tender);return}
   if(historyStack.length||answer)speak('给你留好啦，接着刚才这单吧。')
+}
+function switchMode(m){
+  if(m===mode||!(m==='shop'||Object.hasOwn(namesOfModes,m)))return;
+  desks.set(mode,currentDesk());
+  mode=m;
+  const saved=desks.get(m);
+  desks.delete(m);
+  if(!saved){
+    deck=[];queue=[];pending=null;
+    if(inShop())startVisit();else begin()
+  }else if(saved.done&&!inShop()){
+    guest=saved.guest;queue=saved.queue;deck=saved.deck;pending=saved.pending;advance()
+  }else restoreDesk(saved);
+  rememberSoon()
 }
 function changeText(){
   return flavor(order.index)+(order.delta>0?'多要 ':'少要 ')+Math.abs(order.delta)+' 个'
@@ -62,9 +78,9 @@ function changeText(){
 function renderOrder(){
   const g=guest,kind=order.kind;
   const titles={
-    add:'想要这些蛋糕',
+    add:order.subtotal?'想知道，两盒一共几个？':'想要这些蛋糕',
     missing:'一共要 '+order.total+' 个',
-    open:'要 '+order.total+' 个，两种都要',
+    open:order.swapAgain?'想换个搭配，总数不变':'要 '+order.total+' 个，两种都要',
     pickup:'订了 '+order.total+' 个，分两次取',
     collect:'回来取剩下的蛋糕啦',
     compare:kind==='compare'?'说，'+comparisonText():'',
@@ -113,7 +129,7 @@ function renderEquation(){
   }
   const add=order.kind==='add'||order.kind==='change';
   result.innerHTML='<span>合计</span>';
-  totalInput.setAttribute('aria-label',add?'蛋糕总数':flavor(1)+'蛋糕的个数');
+  totalInput.setAttribute('aria-label',add?'蛋糕总数':flavor(order.kind==='missing'?hole():1)+'蛋糕的个数');
   if(p||c){
     result.innerHTML=p?'<span>'+(last?'原单':'还剩')+'</span>':cake(1);
     totalInput.setAttribute('aria-label',p?(last?'两次合计':'剩余蛋糕数'):flavor(1)+'蛋糕的个数')
@@ -121,7 +137,7 @@ function renderEquation(){
   if(add||p||c)result.append(totalInput);
   else {
     result.insertAdjacentHTML('beforeend','<b>'+order.total+'</b>');
-    if(order.kind==='missing')all('.term b')[1].replaceWith(totalInput)
+    if(order.kind==='missing')all('.term b')[hole()].replaceWith(totalInput)
   }
   const free=order.kind==='open';
   result.hidden=free;
@@ -131,7 +147,7 @@ function renderEquation(){
   $('#custom').hidden=!keys.hidden;
   $('#selectSign').hidden=!c;
   $('#reset').textContent=p||order.kind==='change'?'还原':'重装';
-  $('#send').textContent=p?'交给客人':'打包送出';
+  $('#send').textContent=order.amend?'确认原单':order.bill?'算总数':order.swap?'试试搭配':order.pay?'去收银':p?'交给客人':'打包送出';
   if(c)all('[data-op]').forEach(btn=>{
     btn.textContent=order.given[0]+(btn.dataset.op==='+'?' ＋ ':' − ')+Math.abs(order.delta)
   });
@@ -141,10 +157,11 @@ function renderEquation(){
       '<div class="tip">每种至少装 1 个<br>每盒最多放 10 个</div>';
     $('#suggest').innerHTML=previous.length?'<div id="switches">'+[0,1].map(i=>
       '<button data-exchange="'+i+'" aria-label="把一个'+flavor(1-i)+'换成'+flavor(i)+'">'+cake(1-i)+'→'+cake(i)+'</button>'
-      ).join('')+'</div>':'搭好后，点「打包送出」';
+      ).join('')+'</div>':(order.swap?'先配一份给客人看看':'搭好后，点「打包送出」');
   }
 }
 function begin(q=Bakery.make(nextKind()),again=false){
+  tender=null;$('#cashier').hidden=true;$('#counter').classList.remove('takingCash');
   cancelDrag();clearMark();
   done=false;answer='';historyStack=[];order=q;
   sign='';choosing=q.kind==='compare';
@@ -160,11 +177,11 @@ function begin(q=Bakery.make(nextKind()),again=false){
   $('#friend').innerHTML='<div class="arrive">'+pic(faces[guest])+'</div>';
   $('#cat').disabled=false;cat(true);
   $('#sold').hidden=true;$('#till').hidden=false;
-  all('.flavour').forEach(b=>b.disabled=false);
+  decorate();
   renderOrder();renderEquation();draw();
   speak(again?'把一个换成另一种口味，试试看！':{
-    add:'点左边的蛋糕，装进盒子吧！',
-    missing:'算出'+flavor(1)+'有几个，填好再装盒。',
+    add:q.subtotal?'装好啦，这两盒一共几个？':'点左边的蛋糕，装进盒子吧！',
+    missing:'算出'+flavor(hole())+'有几个，填好再装盒。',
     open:'每种至少装一个，点蛋糕来搭配吧。',
     pickup:'点盒里的蛋糕放进篮里，还剩几个？',
     collect:'把剩下的装进篮里，两次共取几个？',
@@ -196,6 +213,7 @@ function renderBasket(){
   basket.innerHTML=items.join('')+'<div class="cell"></div>'.repeat(Bakery.BOX-items.length)
 }
 function draw(added=-1,amount=1){
+  rememberSoon();
   if(usesBasket(order))renderBasket();
   if(order.kind==='compare'){
     $('#sign').textContent=sign===''?'?':sign==='+'?'＋':'−';
@@ -235,6 +253,7 @@ function draw(added=-1,amount=1){
   all('[data-exchange]').forEach((btn,i)=>btn.disabled=counts[1-i]<=1||counts[i]>=Bakery.BOX)
 }
 function updateReset(){
+  rememberSoon();
   const initial=Bakery.start(order);
   $('#reset').disabled=!answer&&!sign&&!counts.some((n,i)=>n!==initial[i])
 }
@@ -254,7 +273,8 @@ function moveCake(i,back=false){
   else speak('篮里是先拿走的，算算盒里还剩几个。')
 }
 function edit(k,i,dest,amount=1){
-  if(done||note.open)return;
+  if(done||note.open||tender||shopPanel.open)return;
+  if(inShop()&&k!==null&&k>=ShopPlan.limit(shop))return;
   clearMark();
   const add=i===undefined;
   if(usesBasket(order)){if(!add)moveCake(i);return}
@@ -274,13 +294,14 @@ function edit(k,i,dest,amount=1){
   else if(order.kind==='open')speak('一共要 '+order.total+' 个，搭好就送出吧。');
   else if(order.kind==='compare')speak(choosing?'先选用加法还是减法。':'看看两盒的数量，和客人说的一样吗？');
   else if(order.kind==='change')speak('改好后，填上现在的总数。');
-  else if(order.kind==='missing')speak(answer?'按你填的数装好，再打包。':'记得填上'+flavor(1)+'的个数哦。');
+  else if(order.kind==='missing')speak(answer?'按你填的数装好，再打包。':'记得填上'+flavor(hole())+'的个数哦。');
   else if(n===target)speak(flavor(i)+'装好啦！看，算式里多了一个数。');
   else if(Bakery.sum(counts)===1)speak('装多了？点盒里的蛋糕就能取出。');
   else speak('需要帮忙数一数，就点我。')
 }
 function hint(){
   if(done||drag)return;
+  if(tender){cashHint();return}
   if(!coach.hidden){hideCoach();speak('接下来交给你啦！');return}
   cat(true);clearMark();
   if(order.kind==='collect'){
@@ -327,7 +348,7 @@ function sayError(r){
     const prompts={collect:'取对了！上次和这次合起来呢？',change:'两盒都改好啦，再算一次总数。',add:'蛋糕都装对了！再算一算吧。',pickup:'先拿的对啦，算算还剩几个。',compare:'算式选对了，再算一算吧。',missing:'加起来要有 '+order.total+' 个，再算算吧。'};
     speak(prompts[order.kind],true);
     answer='';totalInput.value=''
-  }else if(r.error==='blank')speak(order.kind==='pickup'?'请填上还剩几个。':(['add','change','collect'].includes(order.kind))?'在等号后填上总数吧。':'请在问号处填上'+flavor(1)+'的个数。');
+  }else if(r.error==='blank')speak(order.kind==='pickup'?'请填上还剩几个。':(['add','change','collect'].includes(order.kind))?'在等号后填上总数吧。':'请在问号处填上'+flavor(order.kind==='missing'?hole():1)+'的个数。');
   else if(r.error==='match')speak('算对啦！再把'+flavor(i)+'盒装成你填的数。');
   else if(r.error==='empty')speak('别忘了，'+flavor(i)+'也要装哦。',true);
   else if(r.error==='sum')speak((r.more?'装多啦！':'还不够！')+'两盒加起来要 '+order.total+' 个。',true);
@@ -336,17 +357,29 @@ function sayError(r){
   cat(true)
 }
 function send(){
-  if(done||note.open||drag)return;
-  totalInput.blur();clearMark();
+  if(done||note.open||drag||shopPanel.open||tender)return;
+  rememberSoon();totalInput.blur();clearMark();
   const receipt=Bakery.check(order,counts,answer,previous,sign);
   if(receipt.error){sayError(receipt);return}
-  keepSlip(order,counts,receipt);
+  if(inShop()){
+    const next=ShopPlan.follow(order,counts);
+    if(next){secondStep(next);return}
+    if(order.pay){openCash([]);return}
+  }
+  finishSale(receipt)
+}
+function finishSale(receipt,resuming=false){
+  if(!resuming){
+    keepSlip(order,counts,receipt);
+    if(order.kind==='open')previous.push(counts.slice());
+    if(inShop())ShopPlan.record(shop,order,guest,counts)
+  }
+  tender=null;$('#cashier').hidden=true;$('#counter').classList.remove('takingCash');
   done=true;cat(true);$('#cat').disabled=true;
   all('.five').forEach(b=>b.hidden=true);
   all('.flavour,[data-pos],[data-return]').forEach(b=>b.disabled=true);
   $('#till').hidden=true;$('#sold').hidden=false;
-  if(order.kind==='open')previous.push(counts.slice());
-  $('#another').hidden=order.kind!=='open'||previous.length===Bakery.choices(order).length;
+  $('#another').hidden=inShop()||order.kind!=='open'||previous.length===Bakery.choices(order).length;
   $('#next').textContent='下一位客人';
   $('#buyer').textContent=names[guest]+'接过蛋糕';
   $('#docket').classList.add('thanks');
@@ -354,9 +387,9 @@ function send(){
   all('.want span').forEach((el,i)=>el.innerHTML=counts[i]+'<small>个</small>');
   speak(order.kind==='open'?($('#another').hidden?'每种搭配你都找到了！':'谢谢！这个搭配我很喜欢！'):thanks[guest]);
   $('#sum').textContent=receipt.line;
-  $('#split').textContent=order.kind==='missing'?order.total+' − '+counts[0]+' ＝ '+counts[1]:receipt.label;
+  $('#split').textContent=order.kind==='missing'?order.total+' − '+Bakery.sum(counts.slice(0,-1))+' ＝ '+counts.at(-1):receipt.label;
   if(order.kind==='pickup'){
-    pending={guest,ticket:Bakery.reserve(order,counts),wait:2};
+    if(!resuming)pending={guest,ticket:Bakery.reserve(order,counts),wait:2};
     if(mode==='pickup')$('#next').textContent='再来取货';
     $('#buyer').textContent=names[guest]+'取走了 '+order.take+' 个';
     const remaining=counts.map((n,i)=>n?cake(i):'').join('');
@@ -372,6 +405,8 @@ function send(){
     $('#bagHelp').textContent='已交给'+names[guest];
     speak('谢谢你帮我留好，一个都没少！')
   }
+  if(inShop())saleMessage();
+  rememberSoon();
   tray.forEach((el,i)=>{
     const label=counts[i]?'<span>'+counts[i]+'</span>':'已取完';
     el.classList.toggle('empty',!counts[i]);
@@ -379,7 +414,7 @@ function send(){
   })
 }
 function key(v){
-  if(done||note.open||drag)return;
+  if(done||note.open||drag||shopPanel.open||tender)return;
   hideCoach();
   if(v==='撤销'){
     if(historyStack.length){
@@ -403,7 +438,7 @@ $('#reset').onclick=()=>{
   saveStep();counts=Bakery.start(order);answer='';sign='';choosing=order.kind==='compare';clearMark();draw();speak('已经还原，点撤销能恢复。')
 };
 function chooseSign(op){
-  if(order.kind!=='compare'||done||drag)return;
+  if(order.kind!=='compare'||done||drag||tender)return;
   sign=op;choosing=false;answer='';draw();clearMark();
   speak('填好问号，再按算出的数量装盒。')
 }
@@ -490,8 +525,9 @@ function cancelDrag(){
   all('.drop,.backdrop').forEach(t=>t.classList.remove('drop','backdrop'))
 }
 window.addEventListener('hashchange',()=>{
-  const requested=location.hash.slice(1)||'mix';
-  cancelDrag();if(note.open)note.close();switchMode(requested)
+  const requested=location.hash.slice(1)||'shop';
+  cancelDrag();if(note.open)note.close();if(shopPanel.open)shopPanel.close();switchMode(requested);
+  if(inShop()&&shop.stage!=='active')openShop()
 });
 window.addEventListener('blur',cancelDrag);
 window.addEventListener('resize',cancelDrag);
@@ -507,7 +543,8 @@ totalInput.addEventListener('input',()=>{
 let viaTab=false;
 window.addEventListener('pointerdown',()=>viaTab=false);
 window.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||note.open)return;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||note.open||shopPanel.open)return;
+  if(tender){if(e.key==='Enter'&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();payOut()}return}
   if(e.key==='Escape'&&!coach.hidden){hideCoach();return}
   if(e.key==='Tab'){viaTab=true;return}
   if(done)return;
