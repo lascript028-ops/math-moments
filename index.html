@@ -1,0 +1,2159 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fff3d4">
+<meta name="apple-mobile-web-app-title" content="猫咪蛋糕店">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" sizes="192x192" href="./icon-192.png">
+<title>猫咪蛋糕店 · 数学拾光</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{margin:0;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden;background:#77503a;color:#673e29;font:bold 18px/1.3 "Yuanti SC","PingFang SC","Microsoft Yahei",sans-serif}
+body:before{content:'';position:fixed;inset:-30px;filter:blur(20px) brightness(.7)}
+body:before,main{background-image:url('./counter.webp');background-size:cover;background-position:center}
+main{width:min(100vw,150vh);width:min(100vw,150dvh);aspect-ratio:3/2;position:relative;container-type:inline-size;overflow:hidden;box-shadow:0 0 2.5vw #431f2166}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:none;border:none;padding:0}
+button:focus-visible{outline:.32cqw solid #007d86;outline-offset:.1cqw}
+button:disabled{cursor:default}
+button:active:not(:disabled){transform:translateY(.21cqw)}
+.pic{background-image:url('./kitten.webp');background-size:200% 200%;display:block;aspect-ratio:1;width:100%;pointer-events:none}
+.choc,.bunny,.bear,.duck{background-image:url('./cakes.webp')}
+.paw,.bear{background-position:100% 0}
+.straw,.duck{background-position:0 100%}
+.blue,.choc{background-position:100% 100%}
+.portrait{position:absolute;bottom:63.3%;width:19.6cqw;filter:drop-shadow(0 .26cqw .18cqw #6b361a25)}
+#friend{left:4.6%}
+#cat{right:4.5%;width:19cqw}
+.arrive{animation:arrive .48s cubic-bezier(.25,1.5,.5,1)}
+@keyframes arrive{from{transform:translateY(12cqw);opacity:0}to{transform:none;opacity:1}}
+#music{position:absolute;top:1.5cqw;right:1.4cqw;padding:1.1cqw;background:#fff7dd;border-radius:50%;box-shadow:0 .3cqw .15cqw #864927;border:.2cqw solid #a36339;z-index:5}
+#music svg{width:2.5cqw;height:2.5cqw;display:block}
+#name{position:absolute;top:1.35cqw;left:1.8cqw;font-size:1.9cqw;letter-spacing:.14cqw;color:#70361c;padding:.56cqw 1.42cqw;background:#fff2cd;border:.22cqw solid #a9623b;border-radius:2cqw;box-shadow:0 .27cqw #9d5338}
+#docket{position:absolute;top:3.3cqw;left:25%;width:50%;height:19.8cqw;background:#fffbe7;box-shadow:0 .37cqw #d29555,0 .65cqw 1.6cqw #5435145e,inset 0 0 1cqw #fcdd95aa;border-radius:2.45cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;border:.31cqw solid #9b5a34}
+#docket:after{content:'';position:absolute;right:-1.35cqw;bottom:4.3cqw;background:#fffbe7;border:solid #9b5a34;border-width:.29cqw .29cqw 0 0;width:2.1cqw;height:2.1cqw;transform:rotate(45deg)}
+#docket.thanks:after{left:-1.35cqw;transform:rotate(-135deg)}
+#buyer{font-size:2.34cqw;letter-spacing:.1cqw;color:#825031}
+#req{display:flex;align-items:center;justify-content:center;gap:1.8cqw;line-height:1}
+.want{display:flex;align-items:center;gap:.7cqw;font-size:3.35cqw;border-radius:1.3cqw;padding:.14cqw .9cqw}
+.want .pic{width:7.45cqw}
+.want small{font-size:2.05cqw}
+.three #req{gap:.6cqw}
+.three .want{display:grid;grid-template-columns:auto 1fr;gap:.35cqw .5cqw;padding:.35cqw .58cqw;text-align:center}
+.three .want .pic{grid-row:1/3;width:6.75cqw}
+.three .want small{font-size:1.93cqw}
+.three .want span{white-space:nowrap}
+#say{line-height:1.45;font-size:2.12cqw;letter-spacing:.04cqw;color:#166353}
+#say.fix{color:#b0442e}
+#counter{position:absolute;inset:37% 0 0;background:linear-gradient(#a04b1c25,transparent 5%)}
+#stock,#boxes,#till{position:absolute;top:1.05cqw;height:39.7cqw;display:flex;flex-direction:column;justify-content:space-between}
+#stock{width:31.45%;left:1.7%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1cqw .72cqw}
+#boxes{left:34.6%;width:37.4%;align-items:stretch}
+#till{right:1.7%;width:24.8%}
+.mango,.matcha,.peach,.cookie,.taro,.cherry{background-image:url('./flavors.webp');background-size:300% 200%}
+.matcha{background-position:50% 0}.peach{background-position:100% 0}.cookie{background-position:0 100%}.taro{background-position:50% 100%}.cherry{background-position:100% 100%}
+.flavour{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.15cqw;border:.22cqw solid #ad6c39;border-radius:1.48cqw;font-size:1.82cqw;background:linear-gradient(#fffefa,var(--tint));box-shadow:0 .28cqw #a75d32,0 .55cqw .64cqw #51200e40,inset 0 0 0 .3cqw #fff9e9;touch-action:none}
+.flavour .pic{width:8.5cqw;filter:drop-shadow(0 .18cqw .14cqw #75381c45)}
+.flavour span{display:flex;gap:.35cqw;align-items:center}
+.flavour b{color:white;border-radius:50%;background:var(--band);font-size:1.85cqw;line-height:2.08cqw;width:2.08cqw}
+.box{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:4cqw repeat(2,1fr);width:100%;height:19.1cqw;padding:.14cqw .69cqw .69cqw;border:.23cqw solid #96572f;border-radius:1.6cqw;background:linear-gradient(var(--tint),#ffedc8);box-shadow:inset 0 0 0 .28cqw #fffced,0 .34cqw #a96235,0 .72cqw .9cqw #9140195c;gap:.3cqw}
+.boxlabel{grid-column:1/-1;display:flex;gap:.65cqw;align-items:center;justify-content:center;font-size:1.96cqw;letter-spacing:.1cqw}
+.boxlabel:before,.boxlabel:after{content:'';width:16%;height:.2cqw;border-radius:1cqw;background:var(--band);opacity:.55}
+.boxlabel .pic{width:3.42cqw}
+.cell{display:grid;place-items:center;border-radius:.98cqw;background:#fff9e8;box-shadow:inset 0 .21cqw .3cqw #c280456b;min-width:0;min-height:0}
+.cell:empty:before{content:'';height:4.8cqw;width:4.8cqw;border:.15cqw dashed #e5c194;border-radius:50%}
+.cell .pic{width:6.05cqw;filter:drop-shadow(0 .16cqw .17cqw #52201035)}
+.three .box{height:12.55cqw;grid-template-columns:7.75cqw repeat(5,1fr);grid-template-rows:1fr 1fr;padding:.53cqw .62cqw .53cqw .24cqw}
+.three .boxlabel{grid-column:1;grid-row:1/3;flex-direction:column;gap:.3cqw;font-size:1.75cqw;letter-spacing:0}
+.three .boxlabel:before,.three .boxlabel:after{display:none}
+.three .boxlabel .pic{width:5.75cqw}
+.three .cell:empty:before{width:3.62cqw;height:3.62cqw}
+.three .cell .pic{width:4.95cqw}
+.drop{box-shadow:0 0 0 .31cqw #2e9379,inset 0 0 0 .21cqw #2e9379}
+.flying{position:fixed;z-index:8;pointer-events:none;filter:drop-shadow(0 6px 6px #52201065)}
+.cell.added .pic{animation:settle .25s ease-out}
+@keyframes settle{0%{transform:translateY(-1.3cqw) scale(1.12)}75%{transform:scale(.93)}}
+.check{outline:.31cqw solid #e67a33;background:#ffe2a6}
+#till{background:#fff9e6;border:.23cqw solid #a4653c;box-shadow:0 .44cqw #955532,0 .7cqw .9cqw #6d341c50;border-radius:1.8cqw;padding:1.2cqw 1.35cqw;text-align:center;font-size:2.16cqw}
+#amount,#terms,.term,#result{display:flex;align-items:center;justify-content:space-between}
+#amount{font-size:2.48cqw;line-height:4.55cqw;font-variant-numeric:tabular-nums}
+#terms{flex:1;min-width:0;align-items:flex-end}
+.term,#result{flex-direction:column;gap:.36cqw}
+.term .pic,#result span{width:4.1cqw;height:4.1cqw}
+.term b{width:4.1cqw;height:4.55cqw;border-radius:.8cqw;border:.15cqw dashed #c99762;background:#fff2d6;font-size:2.85cqw;line-height:4.28cqw}
+.three .term b{width:3.75cqw}
+.three .term .pic{width:3.75cqw}
+.term.ready b{background:var(--tint);border:solid .16cqw var(--band);animation:settle .25s ease-out}
+#amount em{font-style:normal;font-size:2.1cqw;align-self:flex-end;flex:1;display:flex;justify-content:center;min-width:0}
+#result{width:4.75cqw;flex-shrink:0}
+#result span{font-size:1.82cqw;line-height:4.1cqw;width:100%;color:#247864}
+#amount input:disabled{background:#eee7d7;opacity:1}
+#amount input:enabled{outline:.18cqw solid #449980}
+#bottom{display:grid;grid-template-columns:1fr 2.12fr;gap:.76cqw}
+#till button:disabled{opacity:.58}
+#value:focus{outline:.27cqw solid #28836e}
+#value{min-width:0;width:100%;font:inherit;padding:0;border:0;text-align:center;-webkit-appearance:none;appearance:none;user-select:text;-webkit-user-select:text;font-size:max(16px,2.9cqw);color:#225843;line-height:4.45cqw;height:4.55cqw;background:#e8efd9;border-radius:.86cqw;box-shadow:inset 0 .2cqw .3cqw #7f915666;font-variant-numeric:tabular-nums}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.85cqw .76cqw}
+.key,.action{font-size:2.4cqw;line-height:4.43cqw;min-height:4.43cqw;border-radius:1cqw;background:#ffe7b6;box-shadow:0 .25cqw #c88d53,inset 0 .16cqw #fffffacc;border:.12cqw solid #dfb37b}
+.key.alt{font-size:1.75cqw;background:#ffe0ca}
+.action{background:linear-gradient(#3e9582,#1e705c);color:white;border-color:#155745;box-shadow:0 .33cqw #155745,inset 0 .18cqw #ffffff67;font-size:2.25cqw;min-height:5.15cqw}
+#sold{position:absolute;inset:1cqw 1.7cqw 1.4cqw 73.5%;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1.65cqw;padding:1.3cqw;text-align:center;background:#fff8dc;border-radius:2cqw;border:.26cqw solid #a4653c;box-shadow:0 .38cqw #985932;font-size:2.23cqw}
+#sold b{font-size:2.55cqw;letter-spacing:.04cqw;color:#247864}
+.three #sold b{font-size:2.26cqw;letter-spacing:0}
+#sold .action{background:#cf583f;box-shadow:0 .34cqw #9a3f2e;border-color:#963627}
+#stamp{border:.35cqw double #cb573f;align-self:center;border-radius:50%;width:9cqw;line-height:8.3cqw;color:#c7503b;transform:rotate(-11deg);font-size:2.5cqw}
+[hidden]{display:none!important}
+.lid{position:absolute;inset:4.23cqw .32cqw .32cqw;border-radius:1.5cqw;background:linear-gradient(90deg,transparent 43%,var(--band) 43% 57%,transparent 57%),linear-gradient(transparent 40%,var(--band) 40% 60%,transparent 60%),repeating-linear-gradient(120deg,#ffddae 0 1.5cqw,#ffebc8 1.5cqw 3cqw);display:grid;place-items:center;font-size:4cqw;color:#9d5630;animation:wrap .52s both;box-shadow:inset 0 0 0 .44cqw #fff2d5}
+.lid span{text-align:center;background:#fff4cf;border:.35cqw solid #e6ab56;border-radius:50%;width:8.7cqw;line-height:8cqw}
+.three .lid{inset:.32cqw .32cqw .32cqw 8.24cqw;font-size:3.25cqw}
+.three .lid span{width:7.2cqw;line-height:6.5cqw}
+@keyframes wrap{from{opacity:0;transform:translateY(-1.6cqw) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#amount .term input{width:4.6cqw}
+#amount #result b{font-size:2.82cqw;color:#185f50;width:100%;background:#deeed8;border-radius:.86cqw}
+#custom{height:20.75cqw;border:.16cqw dashed #d6a675;border-radius:1.1cqw;background:linear-gradient(180deg,#f9e2be70,#fff5d8);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;font-size:1.92cqw}
+#pairs{color:#764632;text-align:center;line-height:1.55;font-size:2.15cqw}
+#pairs .pic{width:5.1cqw;display:inline-block;vertical-align:middle}
+#suggest{color:#226c5c;font-size:1.76cqw;white-space:pre-line}
+.ribbon{background:#ac5237;color:#fff9eb;clip-path:polygon(0% 0%,100% 0%,92% 50%,100% 100%,0% 100%,8% 50%);padding:.42cqw 3cqw;letter-spacing:.18cqw}
+#choose{position:absolute;right:7.2cqw;top:1.7cqw;font-size:1.9cqw;background:#fff6d8;color:#704024;border:.2cqw solid #ab6639;border-radius:2cqw;box-shadow:0 .28cqw #945333;padding:.65cqw 1.38cqw}
+#choose:before{content:'☰';margin-right:.46cqw;font-size:1.55cqw}
+#book{padding:2.4cqw 3cqw;border:.38cqw solid #9b5a34;border-radius:2.6cqw;background:#fffae7;color:inherit;text-align:center;box-shadow:0 .45cqw #cc864e,0 1.2cqw 4cqw #42200d66;max-height:94dvh;width:62cqw}
+#book::backdrop{background:#33140687}
+#book h2{font-size:2.95cqw;margin:0 0 1.6cqw}
+#modes{display:grid;grid-template-columns:1fr 1fr;gap:1.15cqw}
+#modes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.58cqw;background:#fff1ce;min-height:9.3cqw;border:.2cqw solid #e5b478;border-radius:1.34cqw;padding:.75cqw .65cqw;font-size:2.24cqw;color:#7a4125;box-shadow:0 .23cqw #d5a362}
+#modes button[aria-pressed=true]{background:#e2f4dd;color:#135e52;border-color:#4c957b;box-shadow:0 .23cqw #367862}
+#modes small{font-size:1.66cqw}
+#back{padding-inline:4cqw;margin-top:2cqw}
+#another{background:#f8e6b9!important;color:#804823!important;border-color:#dcab62!important;box-shadow:0 .27cqw #c88d53!important}
+#say{max-width:97%;text-align:center;text-wrap:balance}
+#till:has(#undoFree:not([hidden])) #bottom{grid-template-columns:1fr 1fr 2.05fr;gap:.42cqw}
+#till:has(#undoFree:not([hidden])) #send{font-size:2.02cqw}
+#terms.customTerms{justify-content:center}
+.customTerms .term{width:7cqw}
+.customTerms .term b{width:6.2cqw}
+#terms.customTerms em{flex:0 0 3.5cqw}
+#pairs .tip{font-size:1.91cqw;line-height:1.7}
+.past{display:grid;grid-template-columns:repeat(3,1fr);gap:.25cqw .45cqw;font-size:1.67cqw}
+.past span{min-width:5.9cqw;border-radius:1cqw;background:#f2deb7}
+#switches{display:flex;gap:.62cqw}
+#switches button{background:#fffdf4;border:.12cqw solid #bb8c5c;border-radius:1cqw;min-height:4.9cqw;min-width:9.45cqw;display:flex;align-items:center;justify-content:center;box-shadow:0 .2cqw #c79d6c}
+#switches .pic{width:3.43cqw}
+#pickup{position:absolute;left:1.7cqw;top:1cqw;width:31.45%;height:39.7cqw;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}
+#handle{position:absolute;inset:1.25cqw 5.3cqw 12cqw;border:1.4cqw solid #b26a32;border-radius:12cqw;box-shadow:inset 0 .26cqw #804223,0 -.16cqw #703a1a,0 0 0 .25cqw #fac680}
+#bagTop{position:relative;font-size:2.44cqw;background:linear-gradient(#bc7534,#8d4826);border-radius:1.5cqw 1.5cqw .3cqw .3cqw;border:.24cqw solid #87431f;color:#fffbee;padding:.7cqw;box-shadow:inset 0 .25cqw .3cqw #ffe1a555}
+#bagTop:before,#bagTop:after{position:absolute;top:1.26cqw;width:1.3cqw;height:1.3cqw;content:'';border-radius:50%;border:.13cqw solid #864920;background:linear-gradient(#fff5c0,#d39847);box-shadow:0 .12cqw #7a3f1a}
+#bagTop:before{left:5cqw}#bagTop:after{right:5cqw}
+#bagBody{position:relative;border:.25cqw solid #9d5733;border-top:none;margin:0 .35cqw .28cqw;padding:1.25cqw 1.05cqw;border-radius:0 0 2.5cqw 2.5cqw;background:linear-gradient(90deg,#e0945917 50%,transparent 50%),linear-gradient(#d9803422 50%,transparent 50%),#fff0d0;background-size:2.65cqw 2.65cqw;box-shadow:0 .43cqw #964c23,0 .85cqw .85cqw #65381c55;display:grid;gap:1.25cqw;justify-items:center}
+#bagTitle{background:#fffaf1;border:.18cqw dashed #ca8a5e;border-radius:.85cqw;padding:.6cqw 1.84cqw;color:#904024;font-size:2.22cqw}
+#bagHelp{font-size:1.87cqw;min-height:2.6cqw}
+#basket{display:grid;grid-template-columns:repeat(5,1fr);gap:.24cqw;width:100%;padding:.48cqw;border-radius:1cqw;background:#d49457;box-shadow:inset 0 .2cqw .2cqw #7c4d24a1}
+#basket .cell{height:5.72cqw}
+#basket .cell:empty:before{width:3.1cqw;height:3.1cqw}
+#basket .pic{width:4.95cqw}
+#selectSign{height:20.75cqw;display:flex;flex-direction:column;justify-content:space-evenly;font-size:1.98cqw}
+#selectSign button{min-height:6.25cqw;font-size:2.77cqw}
+.term small{font-size:1.81cqw;line-height:4.1cqw}
+#result .pic{width:4.1cqw}
+#sign{align-self:flex-end;height:4.5cqw;width:4.15cqw;color:#7f461d;line-height:4cqw;background:#ffe4ac;border:.16cqw solid #d59955;border-radius:.88cqw;font-size:2.82cqw}
+#terms.tight{gap:.2cqw}
+#terms.tight .term b{width:4.25cqw}
+.comparison #buyer{font-size:2.19cqw}
+#req .ticket{display:flex;align-items:center;gap:.8cqw;font-size:2.36cqw}
+#req .ticket .pic{width:6.2cqw}
+#req .ticket b{color:#a34232;font-size:3.15cqw}
+.box.empty .lid{background:#fff2d9;color:#8b633f;font-size:2cqw}
+#basket.drop{outline:.35cqw solid #2e9379}
+#pickup .cell[disabled]{opacity:1}
+#coach{height:21.12cqw;display:flex;align-items:center;justify-content:space-around;flex-direction:column;background:#ffedc577;border-radius:1cqw;border:.13cqw dashed #c38a51}
+#coachTitle{font-size:1.98cqw;color:#7c391c}
+#tipText{font-size:1.7cqw;max-width:21cqw;color:#1e6a58;line-height:1.22;text-wrap:balance}
+#dots{width:20.74cqw;position:relative}
+.dot{display:block;position:absolute;width:1.85cqw;height:1.85cqw;border-radius:50%;border:.17cqw solid var(--band);background:var(--tint);box-shadow:inset 0 -.32cqw #81332419;transition:transform .52s ease-in-out,opacity .39s ease-in-out}
+.dot.outline,.dot.space{background:transparent;box-shadow:none;border-style:dashed}
+.dot.outline{opacity:.56}
+.dot.appear,.step .dot.outline{opacity:0}
+.step .dot{transform:translate(var(--tx),var(--ty))}
+.step .out{background:#ede0c8;border-color:#ae8e6e}
+.step .out:after{content:'';position:absolute;inset:.66cqw -.35cqw auto;background:#b0472a;transform:rotate(-45deg);height:.19cqw;border-radius:.3cqw}
+.step .appear{opacity:1}
+.step .space,.step .extra{outline:.19cqw solid #248475;outline-offset:.05cqw}
+.coachButtons{display:grid;width:96%;grid-template-columns:1.12fr 1fr;gap:.53cqw}
+.coachButtons button{font-size:1.84cqw;line-height:4.45cqw;min-height:4.48cqw}
+#cat:after{position:absolute;content:"点我帮忙";bottom:.3cqw;left:50%;transform:translateX(-50%);font-size:1.52cqw;white-space:nowrap;background:#fff7dc;color:#286351;border:.16cqw solid #9f5c2e;padding:.32cqw .95cqw;border-radius:2cqw;box-shadow:0 .2cqw #8b4b37bb}
+#cat[aria-expanded=true]:after{content:"收起提示"}
+#cat:disabled:after{display:none}
+.cell.guide{outline:.25cqw dashed #3e8263;outline-offset:-.28cqw}
+.cell.excess{outline:.25cqw dashed #b34624;outline-offset:-.28cqw}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}}
+.changing .term b{width:3.75cqw}
+.changing .term .pic{width:3.75cqw}
+.changing #sold b{font-size:2.26cqw;letter-spacing:0}
+.changing .original{color:#986341;border:.14cqw solid #b47a4b;border-radius:.5cqw;line-height:1.3;padding:.18cqw .25cqw;font-size:1.7cqw;writing-mode:vertical-rl}
+.changing #req{gap:.52cqw}
+.changing .want{padding-inline:.3cqw}
+.changing .want .pic{width:6.7cqw}
+#modes button[data-mode=mix]{grid-column:1/-1;min-height:6.6cqw;flex-direction:row;gap:1.4cqw}
+.fox,.panda,.lamb,.squirrel{background-image:url('./friends.webp')}
+.panda{background-position:100% 0}.lamb{background-position:0 100%}.squirrel{background-position:100% 100%}
+.arrive:has(.fox,.panda,.lamb,.squirrel){transform-origin:bottom;scale:.92}
+#stock.backdrop{outline:.32cqw solid #26785e;outline-offset:.32cqw;border-radius:1.35cqw}
+button.cell{touch-action:none}
+.five{min-width:5.72cqw;line-height:3.08cqw;font-size:1.95cqw;letter-spacing:0;border:.15cqw solid #b57e45;border-radius:1.5cqw;background:#fff9e4;color:#723f23;box-shadow:0 .18cqw #bc8f56}
+.five:disabled{opacity:.43;box-shadow:none}
+.boxlabel:has(.five:not([hidden])):before,.boxlabel:has(.five:not([hidden])):after{display:none}
+.boxlabel:has(.five:not([hidden])){position:relative}
+.boxlabel .five{position:absolute;right:.3cqw}
+.three .boxlabel .five{position:static;min-height:3.81cqw;margin-top:.18cqw}
+.three .boxlabel:has(.five:not([hidden])) .pic{width:4.23cqw}
+/* 竖屏让订单、盒子、装盒区依次排列。上下两块木纹沿用同一幅店面图。 */
+@media(max-aspect-ratio:1/1){
+  main{width:min(100vw,81.96vh);width:min(100vw,81.96dvh);aspect-ratio:100/122;background-size:100% auto;background-repeat:no-repeat;background-position:center top}
+  #counter{top:24.65cqw;background-image:inherit;background-repeat:no-repeat;background-size:100% 154.6cqw;background-position:bottom}
+  .portrait{top:4.9cqw;bottom:auto}
+  #choose{top:1cqw;right:8.5cqw;font-size:2.02cqw;padding:.92cqw 1.15cqw;min-height:5.65cqw}
+  #music{top:.8cqw;right:1.05cqw;padding:1.35cqw}
+  #music svg{width:3.25cqw;height:3.25cqw}
+  #cat:after{font-size:1.87cqw}
+  #docket{top:2.54cqw;height:20.7cqw;left:24%;width:52%}
+  #buyer{font-size:2.58cqw}
+  #say{font-size:2.31cqw;letter-spacing:0}
+  .want small,.three .want small{font-size:2.2cqw}
+  #stock,#pickup,#till,#sold{top:auto;bottom:1.93cqw;left:2.5cqw;transform-origin:left bottom;transform:scale(1.64);height:39.7cqw}
+  #till,#sold{left:auto;right:2.5cqw;transform-origin:right bottom;width:24.8cqw}
+  #boxes{flex-direction:row;left:2.5cqw;width:95cqw;height:27.65cqw;top:1.4cqw;gap:1.4cqw}
+  #boxes .box{height:100%;flex:1 1 0;min-width:0;grid-template-columns:repeat(5,1fr);grid-template-rows:5.55cqw repeat(2,minmax(0,1fr));padding:.28cqw .72cqw .8cqw;gap:.39cqw}
+  #boxes .boxlabel{grid-column:1/-1;grid-row:1;flex-direction:row;font-size:2.65cqw;gap:1cqw}
+  #boxes .boxlabel .pic{width:4.97cqw}
+  #boxes .cell .pic{width:min(8.48cqw,98%)}
+  #boxes .lid{inset:5.9cqw .3cqw .3cqw;font-size:4cqw}
+  #boxes .lid span{width:10cqw;line-height:9.25cqw}
+  #boxes .cell:empty:before{width:5.9cqw;height:5.9cqw}
+  .three #boxes{gap:1.04cqw}
+  .three #boxes .box{padding-inline:.55cqw;gap:.3cqw}
+  .three #boxes .cell:empty:before{width:4.1cqw;height:4.1cqw}
+  #book{width:89cqw;padding:3.8cqw}
+  #book h2{font-size:4cqw}
+  #modes{gap:1.7cqw}
+  #modes button{font-size:3.27cqw;min-height:14cqw}
+  #modes button[data-mode=mix]{min-height:9cqw}
+  #modes small{font-size:2.42cqw}
+  #back{font-size:3cqw;min-height:7.7cqw}
+  #value{font-size:3cqw}
+  #boxes .boxlabel:has(.five:not([hidden])){padding-right:7.7cqw;gap:.5cqw}
+  #boxes .boxlabel .five{position:absolute;right:.22cqw;min-width:7.96cqw;min-height:4.82cqw;border-radius:2.2cqw;font-size:2.75cqw}
+  #boxes .boxlabel:has(.five:not([hidden])) .pic{width:4.87cqw}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:6/5){
+  #choose{min-height:5.45cqw}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+#book{--u:1cqw}
+#bookTabs{display:flex;justify-content:center;gap:calc(1.8*var(--u));font-size:calc(2.36*var(--u));margin-bottom:calc(1.45*var(--u))}
+#bookTabs button{padding:calc(.72*var(--u)) calc(2.25*var(--u));background:#f1dfb9;border-radius:calc(1.5*var(--u));color:#825032}
+#bookTabs [aria-pressed=true]{background:#a8442c;color:#fff9dd}
+#modes button{position:relative;flex-direction:row;gap:calc(.95*var(--u));padding-inline:calc(1.5*var(--u));justify-content:flex-start}
+#modes button[data-mode=mix]{justify-content:center;padding:.2cqw}
+#modes .pic{width:calc(5.9*var(--u));height:calc(5.9*var(--u));flex-shrink:0}
+#modes button span{flex:1;line-height:1.35}
+#modes [data-mode=mix] span{display:flex;flex:0 0 auto;align-items:center;gap:1.5cqw}
+#modes small{display:block;color:#845336;letter-spacing:.02em;font-size:calc(1.74*var(--u))}
+#modes .parked:after{content:'续';position:absolute;top:calc(.5*var(--u));right:calc(.65*var(--u));background:#bb5935;border-radius:100%;font-size:calc(1.35*var(--u));line-height:calc(2.15*var(--u));width:calc(2.15*var(--u));color:white}
+#receipts{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(1.15*var(--u));min-height:calc(32*var(--u));align-content:start}
+.receipt{font-size:calc(1.71*var(--u));padding:calc(.43*var(--u)) calc(1.2*var(--u));position:relative;border:.14cqw solid #dfbb82;background:#fffcf2;box-shadow:0 .25cqw #d7ad7366;border-radius:.82cqw;min-height:calc(9.5*var(--u))}
+.ticketHead{display:flex;align-items:center;justify-content:center;gap:.9cqw;padding-bottom:.3cqw;border-bottom:.15cqw dashed #ddbc8b}
+.ticketHead .pic{width:calc(4.15*var(--u))}
+.calculation{font-size:calc(2.1*var(--u));font-variant-numeric:tabular-nums;color:#286657;line-height:1.7}
+.receipt[aria-pressed=true]{background:#e2f4dd;border-color:#4c957b}
+#paperNote{margin:1cqw 0 0;font-size:calc(1.92*var(--u));color:#8d4f2f}
+.noPaper{grid-column:span 2;width:calc(23*var(--u));margin:3cqw auto}
+@media(max-aspect-ratio:1/1){#book{--u:1.45cqw}}
+
+/* 开店日记和首页 */
+#shop{--u:1cqw;padding:0;width:82cqw;max-height:94dvh;color:#6a3b27;background:#fff8e3;border:.44cqw solid #95552f;box-shadow:0 .62cqw #6d361e,0 1.9cqw 6cqw #30180c88;border-radius:2.6cqw;overscroll-behavior:contain;scrollbar-width:thin}
+#shop::backdrop{background:#30160eb3;backdrop-filter:blur(.45cqw)}
+#front{display:grid;grid-template-columns:43% 1fr;min-height:38cqw}
+#awning{position:relative;background:url('./window.webp') center/cover;box-shadow:inset -.45cqw 0 1.1cqw #80482154}
+#shopSign{position:absolute;left:50%;transform:translateX(-50%);bottom:4.35%;border-radius:4cqw;font-size:2.35cqw;border:.25cqw solid #a46537;color:#7f421d;background:linear-gradient(#fff3cc,#ffdfa6);box-shadow:0 .32cqw #713518,0 .7cqw .85cqw #774c3080,inset 0 0 0 .25cqw #fff6d8;padding:.62cqw 2.1cqw;letter-spacing:.25cqw;white-space:nowrap}
+#notice{padding:2.5cqw 2.3cqw 2.2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.18cqw;text-align:center;background:radial-gradient(ellipse at center,#fffdf4 10%,#fff6d9)}
+#dayHeading{color:#fcf7de;letter-spacing:.12cqw;font-size:1.8cqw;line-height:1.8;padding:0 1.8cqw;background:#bd563c;border-radius:.62cqw}
+#headline{font-size:4cqw;color:#6b341e;margin:0;letter-spacing:.14cqw;line-height:1.28}
+#shop p{margin:0;line-height:1.48}
+#brief{font-size:2.1cqw;max-width:38cqw;text-wrap:balance}
+#nextTip{font-size:1.88cqw;color:#216452}
+#visits{display:flex;justify-content:center;align-items:center;gap:1cqw;padding:.32cqw 0}
+#visits>span{width:6.52cqw;height:6.52cqw;border:.2cqw solid #e4b97c;background:#ffedc3;border-radius:50%;box-shadow:0 .24cqw #c69051;position:relative}
+#visits>span:not(.prize) .pic{height:100%;overflow:hidden;border-radius:50%}
+#visits .ready{background:#d5efdc}
+#visits .ready:after{content:'✓';position:absolute;right:-6%;bottom:-5%;color:white;background:#2d806a;border-radius:50%;width:2.5cqw;font-size:1.72cqw;line-height:2.5cqw}
+#visits .arriving{border-color:#ad452d;box-shadow:0 .24cqw #95391c,0 0 0 .38cqw #ffe098}
+#visits .prize{width:auto;min-width:29cqw;padding:.25cqw 1.5cqw;display:flex;align-items:center;justify-content:center;font-size:2.1cqw;border-radius:4cqw;gap:.8cqw;color:#8a481b}
+.prize .pic,.pickStar .pic{width:5.55cqw}
+#startButtons{display:flex;justify-content:center;gap:1.1cqw;align-items:center}
+#startDay,#diaryBack,#familyBack{padding:0 3.45cqw;font-size:calc(var(--u)*2.5);min-height:calc(var(--u)*5.6);border-radius:4cqw;min-width:23cqw;letter-spacing:.15cqw}
+#startDay:after{content:'›';padding-left:1cqw}
+.pickStar{display:flex;align-items:center;justify-content:center;min-width:13cqw;font-size:2.02cqw;background:linear-gradient(#fffef0,var(--tint));border:.17cqw solid var(--band);box-shadow:0 .28cqw var(--band);border-radius:1.27cqw;padding:.33cqw .62cqw;gap:.45cqw}
+.pickStar small{color:#78482e;display:block;font-size:1.48cqw}
+#restDay{font-size:1.7cqw;padding:.6cqw;color:#7f452d;text-decoration:underline;text-underline-offset:.36cqw}
+#shopNav{display:flex;justify-content:space-around;align-items:center;background:#ffe8b9;border-top:.17cqw solid #dfb97c}
+#shopNav button{position:relative;flex:1;color:#764223;font-size:calc(var(--u)*1.91);height:calc(var(--u)*5.6)}
+#shopNav button+button:before{content:'';width:.16cqw;background:#dfb97c;height:53%;left:0;position:absolute;top:24%}
+#netMark:not(:empty){margin-right:1cqw;font-size:.83em;color:#126354}
+#diary,#family{padding:2cqw 4cqw 2.75cqw;text-align:center}
+#diary h2,#family h2{font-size:calc(var(--u)*3.23);margin:0 0 1.54cqw}
+#calendar{display:grid;grid-template-columns:repeat(2,1fr);gap:1.04cqw}
+.pageDay{display:flex;gap:1.5cqw;align-items:center;padding:.65cqw 1.4cqw;background:#f6ead1;color:#845b43;border:.17cqw solid #e4c294;box-shadow:0 .23cqw #d5ad77;border-radius:1.3cqw;text-align:left;font-size:calc(var(--u)*2.09)}
+.pageDay strong{border-radius:50%;width:calc(var(--u)*4.45);line-height:calc(var(--u)*4.45);text-align:center;background:#fff9ed;color:inherit}
+.pageDay small{display:block;font-size:.76em;font-weight:600}
+.pageDay b{margin-left:auto;font-size:2.5cqw}
+.pageDay.today{color:#9b4124;border-color:#c06035;background:#ffe2a2}
+.pageDay.pastDay{color:#216754;border-color:#71a778;background:#e2f1d1;box-shadow:0 .2cqw #4a8a67}
+#shop #stats,#shop #storageText,#homeText{margin:1.55cqw 0;font-size:calc(var(--u)*1.83);line-height:1.55}
+#homeText{color:#205e50;white-space:pre-line}
+#family button:not(.action){padding:calc(var(--u)*1.12) calc(var(--u)*1.62);background:#faddaa;color:#784127;font-size:calc(var(--u)*2);border-radius:1.2cqw;box-shadow:0 .22cqw #b78455}
+.manage,#confirmImport{display:flex;justify-content:center;gap:1.2cqw;margin:1.8cqw 0;flex-wrap:wrap}
+#updateHint{position:absolute;bottom:1.5cqw;right:2cqw;z-index:14;background:#fff7dc;border:.2cqw solid #ba8557;padding:.8cqw 1.44cqw;display:flex;gap:1.2cqw;align-items:center;border-radius:1.3cqw;font-size:1.77cqw;box-shadow:0 .43cqw #804b29}
+#updateHint button{padding:1cqw;background:#2b715c;color:#fff;border-radius:1cqw}
+#updateHint #later{background:#82471f}
+.saveAlert:after{content:'!';color:#fffae1;background:#b53821;border-radius:50%;width:2.3cqw;line-height:2.3cqw;position:absolute;right:.3cqw;top:0}
+/* 营业状态始终在柜台左上角，按一下可以中途查看日历。 */
+#name{z-index:3;min-height:4.25cqw}
+.career #name{top:.7cqw;left:1.05cqw;width:21.96cqw;padding:.48cqw .78cqw .58cqw;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.31cqw .28cqw;font-size:1.72cqw;letter-spacing:0}
+#name strong{font-size:1.47cqw;border-radius:1.3cqw;background:#9f4824;color:#fffadf;line-height:2.4cqw;padding:0 .75cqw}
+.pips{display:flex;gap:.44cqw;align-items:center;justify-content:center;grid-column:1/-1;margin:.06cqw 0 0}
+.pips i{display:block;background:#ebc894;box-shadow:inset 0 .07cqw #c08444;height:.63cqw;flex:1;border-radius:.4cqw}
+.pips .here{background:#d8734f}.pips .served{background:#2d846c}
+.gold #name{background:linear-gradient(#ffe898,#ffcb64);border-color:#a76612}
+.flavour{position:relative}
+.flavour.special:after{content:'招牌';position:absolute;right:-.32cqw;top:-.41cqw;background:#b9432e;border:.11cqw solid #fff1cb;color:#fff9df;font-size:1.22cqw;line-height:2.06cqw;padding:0 .6cqw;border-radius:.5cqw;transform:rotate(5deg)}
+.flavour.locked{background:#efc491;border:.22cqw solid #ae693d;box-shadow:inset 0 .25cqw .65cqw #8d532d55,inset 0 0 0 .47cqw #fbd6a9}
+.flavour.locked .pic{width:6.8cqw;opacity:.46;filter:sepia(.55)}
+.flavour.locked span{display:none}
+.flavour.locked:after{content:attr(data-opens);color:#7b4627;font-size:1.65cqw;padding:.13cqw 1cqw;background:#ffe9be;border-radius:1.3cqw}
+.ribbonBox .lid{background:linear-gradient(90deg,transparent 45%,var(--band) 45% 55%,transparent 55%),linear-gradient(transparent 40%,var(--band) 40% 60%,transparent 60%),radial-gradient(#fff4c4 23%,transparent 24%) 0 0/1.9cqw 1.9cqw,var(--tint)}
+.gold .lid{outline:.28cqw solid #f7c548;outline-offset:-.5cqw}
+#bookTabs{gap:calc(1.15*var(--u))}
+#bookTabs button{padding:.78cqw 1.6cqw}
+/* 钱盘 */
+.takingCash>section:not(#cashier){display:none!important}
+#cashier{position:absolute;inset:1.6cqw 3.2cqw 2.35cqw;display:flex;align-items:center;justify-content:space-between;gap:3.6cqw}
+#counterSlip,#cashDesk{height:100%;border:.32cqw solid #985733;box-shadow:0 .46cqw #8c4729,inset 0 0 0 .34cqw #fff9e7;background:#fffae4;border-radius:2.13cqw;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:1.15cqw}
+#counterSlip{width:34%;font-size:3.22cqw}
+.saleTitle{font-size:2.4cqw;color:#99522c;border-bottom:.2cqw dashed #dba96d;padding-bottom:1.1cqw}
+#due{font-size:3.65cqw;background:#f4dfb6;border-radius:1cqw;color:#286351;padding:1.1cqw 1.3cqw}
+#cashDesk{width:62%;background:#ffebbb}
+#moneyTray{width:95%;height:16.6cqw;border-radius:1.58cqw;background:#25695b;box-shadow:inset 0 .36cqw .74cqw #133c35;border:.32cqw solid #a47640;color:#fffae8;font-size:2.15cqw;display:flex;align-content:center;align-items:center;flex-wrap:wrap;justify-content:center;gap:.84cqw}
+#moneyTray span{opacity:.84}
+#bank,.cashFoot{display:flex;width:95%;justify-content:space-between;gap:1cqw}
+#bank button,#moneyTray button{background:#ffead7;color:#883523;border:.45cqw double;box-shadow:0 .31cqw #864b30;border-radius:.77cqw;line-height:6.55cqw;font-size:3.74cqw;flex:1}
+#moneyTray button{font-size:2.35cqw;line-height:3.13cqw;flex:0 0 14%;border-width:.21cqw}
+#cashDesk small{font-size:.56em}
+#cashDesk [data-money="2"],#cashDesk [data-yuan="2"]{background:#d2f3dc;color:#1e6146}
+#cashDesk [data-money="5"],#cashDesk [data-yuan="5"]{background:#f0deff;color:#67386c}
+#cashDesk [data-money="10"],#cashDesk [data-yuan="10"]{background:#deedff;color:#294874}
+.cashFoot button{flex:1}.cashFoot .action{flex:2}
+@media(max-aspect-ratio:1/1){
+  #shop{width:87cqw;--u:1.43cqw;border-width:.5cqw;max-height:94dvh}
+  #front{display:block}
+  #awning{height:34cqw;background-position:center 45%}
+  #shopSign{font-size:3.14cqw;left:19%;bottom:7%}
+  #notice{gap:1.62cqw;padding:2.34cqw}
+  #dayHeading{font-size:2.36cqw}
+  #headline{font-size:5.25cqw}
+  #brief{max-width:73cqw;font-size:3cqw}
+  #nextTip{font-size:2.63cqw}
+  #visits>span{width:8cqw;height:8cqw}
+  #visits .prize{font-size:2.99cqw}
+  .prize .pic,.pickStar .pic{width:7.24cqw}
+  .pickStar{padding:.72cqw 1.55cqw;font-size:3.1cqw}
+  .pickStar small{font-size:2.22cqw}
+  #restDay{font-size:2.56cqw;min-height:6cqw}
+  #diary,#family{padding:3.6cqw 3.3cqw 4.3cqw}
+  #calendar{gap:1.7cqw}
+  .pageDay{padding:1.92cqw 1.1cqw;gap:1.15cqw}
+  #shop #stats,#shop #storageText,#homeText{margin:3cqw 0}
+  #bookTabs button{padding:1.14cqw 2cqw}
+  #cashier{flex-direction:column;justify-content:center;gap:2cqw}
+  #counterSlip{width:97%;height:26cqw;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:33% 1fr 1fr;text-align:center;font-size:4.28cqw}
+  .saleTitle{grid-column:1/-1;font-size:3.15cqw}
+  #due{grid-row:2/4;grid-column:2;font-size:5.2cqw}
+  #cashDesk{width:97%;height:56cqw}
+  #moneyTray{height:24cqw;font-size:3.3cqw}#moneyTray button{line-height:5cqw;font-size:3.54cqw}
+  #bank button{line-height:9.2cqw;font-size:5.38cqw}.cashFoot button{font-size:3.25cqw;line-height:7.4cqw}
+  #updateHint{font-size:2.75cqw}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:9/10){
+  #awning{height:24cqw}
+  #notice{gap:1.1cqw}
+}
+
+/* 触屏手机竖握时，上方整行留给客人的要求，下方仍可同时看到盒子、蛋糕柜和按键。 */
+@media(max-width:600px) and (orientation:portrait){
+  body{height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  main{aspect-ratio:auto;width:min(100vw,65dvh);height:min(100%,187vw);max-height:187vw;background-size:100% auto}
+  #name,.career #name{left:1.6cqw;top:1.75cqw;width:30.2cqw;min-height:11.6cqw;border-radius:2.45cqw;font-size:3.25cqw;letter-spacing:0;padding:.68cqw}
+  .career #name{grid-template-columns:1fr;gap:.08cqw}
+  #name strong{background:none;color:#994926;font-size:2.76cqw;line-height:3.3cqw}
+  .pips i{height:1.05cqw}
+  .portrait,#cat{top:.43cqw;width:14.78cqw;bottom:auto}
+  #friend{left:32.4cqw}#cat{right:36.6cqw}
+  #cat:after,#cat[aria-expanded=true]:after{content:'?';font-size:3.5cqw;width:4.9cqw;height:4.9cqw;line-height:4.4cqw;padding:0;border-radius:50%;left:90%;bottom:1.45cqw;color:white;background:#1f755f;border:.33cqw solid #fff9e7}
+  #cat[aria-expanded=true]:after{content:'×'}
+  #choose{right:13.8cqw;top:2.55cqw;min-width:20cqw;min-height:10cqw;font-size:3.35cqw;border-radius:4cqw}
+  #choose:before{font-size:2.88cqw}
+  #music{right:1.5cqw;top:2.55cqw;padding:2.1cqw}
+  #music svg{width:5.3cqw;height:5.3cqw}
+  #docket{top:15.44cqw;left:2%;width:96%;height:29.8cqw;border-width:.4cqw;border-radius:2.85cqw}
+  #docket:after{display:none}
+  #buyer,.comparison #buyer{font-size:4.1cqw;letter-spacing:0}
+  #say{font-size:3.68cqw;line-height:1.27;letter-spacing:0;text-align:center}
+  .want{font-size:5.15cqw;gap:1.2cqw}
+  .want .pic{width:12.3cqw}
+  .want small,.three .want small{font-size:3.67cqw}
+  .three .want .pic{width:11.6cqw}
+  .three #req{gap:1.52cqw}
+  .changing .original{font-size:3.08cqw}
+  #req .ticket{font-size:4.05cqw}
+  #req .ticket .pic{width:11.36cqw}
+  #req .ticket b{font-size:5.45cqw}
+  #counter{top:46.25cqw;bottom:0;background-size:100% 197cqw}
+  #boxes{height:31%;max-height:40cqw;top:1cqw;gap:1.25cqw}
+  #boxes .box{grid-template-rows:9.1cqw repeat(2,minmax(0,1fr));padding:.3cqw .75cqw .97cqw;border-radius:2.2cqw;gap:.53cqw}
+  #boxes .boxlabel{font-size:3.85cqw;letter-spacing:0}
+  #boxes .boxlabel .pic,#boxes .boxlabel:has(.five:not([hidden])) .pic{width:7.1cqw}
+  #boxes .boxlabel:has(.five:not([hidden])){padding-right:12.9cqw}
+  #boxes .boxlabel .five{font-size:3.9cqw;min-height:8cqw;min-width:12.6cqw;right:0}
+  .three #boxes .boxlabel,.three #boxes .boxlabel:has(.five:not([hidden])){font-size:3.43cqw;gap:.34cqw;padding-right:10.4cqw}
+  .three #boxes .boxlabel .five{min-width:10cqw;font-size:3.38cqw}
+  .three #boxes .boxlabel .pic{display:none}
+  .three #boxes .boxlabel:before,.three #boxes .boxlabel:after{display:none}
+  .three #boxes .boxlabel:not(:has(.five:not([hidden]))){padding-right:0}
+  #boxes .cell .pic{width:min(9.85cqw,99%)}
+  #boxes .lid,.three #boxes .lid{inset:9.8cqw .5cqw .55cqw;font-size:5cqw}
+  #boxes .lid span{width:12.4cqw;line-height:11.8cqw}
+  #stock,#pickup,#till,#sold{height:40.1%;max-height:57cqw;bottom:2cqw}
+  #stock{gap:1.18cqw .75cqw}
+  .flavour{font-size:2.05cqw}
+  .flavour b{font-size:2.08cqw}
+  .flavour.special:after{font-size:1.51cqw;line-height:2.35cqw}
+  .flavour.locked:after{font-size:1.89cqw}
+  #keys{flex:1;min-height:0;margin:.9cqw 0 1.05cqw;grid-template-rows:repeat(4,1fr)}
+  #keys button{font-size:3.24cqw;min-height:3cqw}
+  #keys .alt{font-size:2.06cqw}
+  #bottom button,.coachButtons button,#sold button{min-height:5.85cqw}
+  #coach{height:67%;border-radius:1.8cqw}
+  #coachTitle{font-size:2.43cqw}
+  #tipText{font-size:2.08cqw}
+  #value{font-size:3.19cqw}
+  #counterSlip{height:34cqw}
+  #cashDesk{height:65cqw}
+  .saleTitle{font-size:4.14cqw}
+  #moneyTray{font-size:4.05cqw;height:28cqw}
+  #moneyTray button{line-height:6.5cqw;font-size:3.9cqw}
+  #bank button{font-size:6cqw;line-height:11cqw}
+  .cashFoot button{font-size:4.48cqw;line-height:10cqw}
+  #shop{width:94cqw;--u:2cqw;max-height:92dvh;border-radius:4.2cqw}
+  #awning{height:49cqw}
+  #shopSign{font-size:3.75cqw;left:21.6%;padding:.75cqw 2.65cqw}
+  #notice{padding:3.6cqw 3.5cqw 4.3cqw;gap:2.67cqw}
+  #dayHeading{font-size:3.4cqw;padding:0 2.92cqw;border-radius:1.18cqw}
+  #headline{font-size:7.33cqw}
+  #brief{max-width:83cqw;font-size:4.05cqw}
+  #nextTip{font-size:3.73cqw}
+  #visits{gap:1.72cqw}
+  #visits>span{width:11.9cqw;height:11.9cqw}
+  #visits .prize{font-size:4.2cqw;padding:.88cqw 2.75cqw}
+  .prize .pic,.pickStar .pic{width:10.7cqw}
+  .pickStar{font-size:4.2cqw;padding:.75cqw 2cqw}
+  .pickStar small{font-size:3.22cqw}
+  #restDay{font-size:3.42cqw;min-height:10cqw}
+  #startButtons{gap:2.45cqw}
+  #startDay{font-size:5.23cqw;min-width:49cqw}
+  #shopNav button{font-size:3.79cqw;line-height:1.24}
+  #netMark:not(:empty){display:block;font-size:3.06cqw}
+  #calendar{gap:2cqw}
+  .pageDay{gap:1.5cqw;min-height:15.2cqw;font-size:3.84cqw}
+  #shop #storageText,#shop #stats,#homeText{margin:4.1cqw 0;font-size:3.95cqw}
+  #family,#diary{padding-block:5cqw}
+  .manage,#confirmImport{gap:2.5cqw;margin-block:4cqw}
+  #updateHint{font-size:3.6cqw;border-radius:2cqw}
+  #updateHint button{padding:2.6cqw 2cqw}
+  #book{--u:2.1cqw;width:95cqw;border-radius:3.52cqw;padding:3.55cqw 2.3cqw}
+  #bookTabs button{font-size:4cqw;padding:2cqw}
+  #modes button{min-height:17cqw;font-size:4.1cqw;padding:.82cqw}
+  #modes button[data-mode=mix]{min-height:12cqw}
+  #modes .pic{height:9cqw;width:9cqw}
+  #modes small{font-size:3.05cqw}
+  #back{font-size:4.24cqw;min-height:10cqw}
+  #receipts{gap:1.9cqw}
+  .calculation{font-size:3.37cqw}
+  .receipt{font-size:3.2cqw;min-height:19cqw}
+}
+@media(max-width:600px) and (min-aspect-ratio:3/5) and (orientation:portrait){
+  #awning{height:36cqw}#notice{gap:1.76cqw}
+  #boxes{height:29%}#stock,#pickup,#till,#sold{height:40.7%}
+  #bottom button,.coachButtons button,#sold button{min-height:5.04cqw}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #cat{width:17.42cqw;right:5.1cqw}
+}
+
+</style>
+<main>
+<button id="name" aria-label="我的蛋糕店和开店日历" aria-haspopup="dialog">猫咪蛋糕店</button>
+<div class="portrait" id="friend"></div>
+<button class="portrait" id="cat" aria-label="请粥粥帮忙数一数"></button>
+<div id="docket"><div id="buyer"></div><div id="req"></div><div id="say" aria-live="polite"></div></div>
+<div id="counter">
+<section id="stock" aria-label="蛋糕柜"></section>
+<section id="pickup" hidden aria-label="取货篮">
+  <div id="handle"></div>
+  <div id="bagTop"><span>取货篮</span></div>
+  <div id="bagBody">
+    <div id="bagTitle"></div>
+    <div id="basket"></div>
+    <div id="bagHelp">点篮里的蛋糕，可以放回去</div>
+  </div>
+</section>
+<section id="boxes" aria-label="每种口味各装一盒"></section>
+<section id="till">
+<div id="amount">
+<div id="terms" aria-live="polite"></div>
+<label id="result"><span>合计</span><input id="value" aria-label="蛋糕总数" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="?" size="2" pattern="[0-9]*" disabled></label>
+</div>
+<div id="keys"></div>
+<div id="selectSign" hidden>
+  <div>用加法还是减法？</div>
+  <button data-op="+" class="key"></button>
+  <button data-op="-" class="key"></button>
+</div>
+<div id="custom" hidden>
+  <div class="ribbon">搭配卡</div><div id="pairs"></div>
+  <div id="suggest"></div>
+</div>
+<div id="coach" hidden>
+  <div id="coachTitle"></div>
+  <div id="dots" aria-hidden="true"></div>
+  <div id="tipText" aria-live="polite"></div>
+  <div class="coachButtons"><button id="demo" class="key alt"></button><button id="try" class="action">我来算</button></div>
+</div>
+<div id="bottom"><button id="undoFree" class="key alt" hidden>撤销</button><button class="key alt" data-k="重装" id="reset">重装</button><button id="send" class="action">打包送出</button></div>
+</section>
+<section id="sold" hidden><div id="stamp">收好啦</div><b id="sum"></b><div id="split"></div><button class="action" id="another" hidden>换种搭配</button><button class="action" id="next">下一位客人</button></section>
+<section id="cashier" hidden aria-label="零钱盘">
+  <div id="counterSlip">
+    <div class="saleTitle">每个蛋糕 1 元</div>
+    <div id="cashLine"></div>
+    <div id="cashBill"></div>
+    <div id="due"></div>
+  </div>
+  <div id="cashDesk">
+    <div id="moneyTray" aria-label="放好的零钱"></div>
+    <div id="bank"><button data-money="1" aria-label="放入1元">1<small> 元</small></button><button data-money="2" aria-label="放入2元">2<small> 元</small></button><button data-money="5" aria-label="放入5元">5<small> 元</small></button><button data-money="10" aria-label="放入10元">10<small> 元</small></button></div>
+    <div class="cashFoot"><button class="key" id="undoMoney">拿回</button><button class="action" id="payOut">交给客人</button></div>
+  </div>
+</section>
+</div>
+<button id="choose" aria-haspopup="dialog">订单簿</button>
+<button id="music"></button>
+<dialog id="book" aria-label="订单簿">
+  <div id="bookTabs">
+    <button id="returnShop">开店</button><button id="ordersTab" aria-controls="modes">单练</button>
+    <button id="receiptsTab" aria-controls="album">小票夹</button>
+  </div>
+  <div id="modes"></div>
+  <div id="album" hidden>
+    <div id="receipts"></div>
+    <p id="paperNote"></p>
+  </div>
+  <button id="back" class="action">回到柜台</button>
+</dialog>
+<dialog id="shop" aria-label="我的蛋糕店">
+  <section id="front">
+    <div id="awning"><div id="shopSign">猫咪蛋糕店</div></div>
+    <div id="notice">
+      <div id="dayHeading"></div>
+      <h1 id="headline"></h1>
+      <p id="brief"></p>
+      <div id="visits"></div>
+      <p id="nextTip"></p>
+      <div id="startButtons"></div>
+    </div>
+  </section>
+  <section id="diary" hidden><h2>开店日历</h2>
+    <div id="calendar"></div>
+    <p id="stats"></p>
+    <button class="action" id="diaryBack">回到店里</button>
+  </section>
+  <section id="family" hidden>
+    <h2>家庭设置</h2>
+    <div id="homeText"></div>
+    <div class="manage">
+      <button id="checkUpdate" hidden>检查更新</button>
+      <button id="exportSave">导出进度</button><button id="importSave">导入进度</button><button id="rollback" hidden>撤回导入</button>
+      <input type="file" accept=".json,application/json" id="restoreFile" hidden>
+    </div>
+    <p id="storageText" role="status"></p>
+    <div id="confirmImport" hidden><button id="rejectImport">取消</button><button id="acceptImport">恢复这份进度</button></div>
+    <button class="action" id="familyBack">回到店里</button>
+  </section>
+  <nav id="shopNav">
+    <button id="diaryButton">开店日历</button>
+    <button id="freeButton">自由练习</button>
+    <button id="familyButton"><span id="netMark"></span>家庭设置</button>
+  </nav>
+</dialog>
+<div id="updateHint" hidden role="status"><span id="updateText"></span><button id="upgrade">更新</button><button id="later">稍后</button></div>
+</main>
+<script>
+'use strict';
+const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q)),music=$('#music');
+const state={music:true};let player;
+try{state.music=localStorage.getItem('cake-song')!=='off'}catch{}
+function save(){try{localStorage.setItem('cake-song',state.music?'on':'off')}catch{}}
+function flash(text){speak(text)}
+function musicIcon(){
+ music.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M8 18V6L21 3V15"/><ellipse cx="5" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="18" cy="15" rx="3" ry="2.5" fill="currentColor"/>'+(state.music?'':'<path d="M2 2L22 22" stroke="#cb513b" stroke-width="3"/>')+'</svg>';
+ music.setAttribute('aria-label',state.music?'关闭配乐':'打开配乐');music.setAttribute('aria-pressed',state.music)
+}
+function audio(){
+ if(!state.music||document.hidden){player?.ctx.suspend().catch(()=>{});return}
+ try{
+ if(!player){
+ const ctx=new (window.AudioContext||window.webkitAudioContext)(),vol=ctx.createGain();vol.gain.value=.68;vol.connect(ctx.destination);
+ const notes=[76,79,81,0,79,76,72,0,74,76,79,0,74,0,72,0,69,72,76,0,81,79,76,0,74,72,69,0,67,0,0,0,72,74,76,79,81,0,76,0,77,76,74,0,72,0,0,0,69,72,74,0,76,74,71,0,72,0,0,0,0,0,0,0];
+ function tone(n,t,amp){
+ let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=440*Math.pow(2,(n-69)/12);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+1.86);
+ o.connect(g);g.connect(vol);o.start(t);o.stop(t+1.88)
+ }
+ let i=0,t=ctx.currentTime+.03;
+ function schedule(){if(t<ctx.currentTime)t=ctx.currentTime;
+ while(t<ctx.currentTime+.32){
+ let chord=[48,55,53,55,48,53,55,48][Math.floor(i/8)];
+ if(i%2===0)tone(chord+[0,7,12,7][i%8/2],t,.041);
+ if(notes[i]){tone(notes[i],t,.07);tone(notes[i]+12,t,.011)}
+ t+=.37;i=(i+1)%notes.length}}
+ player={ctx,vol};schedule();setInterval(()=>{if(ctx.state==='running')schedule()},100)
+ }
+ let {vol,ctx}=player;vol.gain.setTargetAtTime(.45,ctx.currentTime,.22);
+ if(ctx.state!=='running')ctx.resume().catch(()=>{})
+ }catch{}
+}
+document.addEventListener('visibilitychange',()=>{if(player)audio()});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#music')===null&&(!player||player.ctx.state!=='running'))audio()});
+music.onclick=()=>{state.music=!state.music;musicIcon();audio();save();rememberSoon();flash(state.music?'配乐已打开':'配乐已关闭')};
+const flavours=['草莓','蓝莓','巧克力','芒果','抹茶','蜜桃','曲奇','香芋','樱桃'];
+const cakes=['straw','blue','choc','mango','matcha','peach','cookie','taro','cherry'];
+const tints=['#ffdad2','#dcecff','#f0d5ac','#ffe29d','#d4eab5','#ffe1e4','#e9ded3','#ecdaf9','#ffd6cc'];
+const bands=['#c44a45','#5275aa','#945635','#b76b0b','#538349','#c85d76','#756255','#8054ac','#b13447'];
+const paint=k=>'--band:'+bands[k]+';--tint:'+tints[k];
+const thanks=['谢谢店长！我要带去野餐！','太好啦，生日会可以开始啦！','带到小池塘，和朋友们一起吃！','我要带着蛋糕去露营！','谢谢，今天是奶奶的生日！','草地音乐会有点心啦！','树屋茶会可以开始啦！'];
+const names=['小兔','小熊','小鸭','小狐狸','熊猫','小羊','小松鼠'],faces=['bunny','bear','duck','fox','panda','lamb','squirrel'];
+</script>
+<script>'use strict';
+// 一种口味一个十格盒。空白处由玩家填写，不从装盒数量反推出答案。
+const Bakery = (() => {
+  const LIMIT = 20, BOX = 10;
+  const range = n => Array.from({length:n}, (_,i) => i);
+  const sum = ns => ns.reduce((a,b) => a+b,0);
+  const pick = (list,rng) => list[Math.floor(rng()*list.length)];
+  function sample(list,n,rng) {
+    const pool = list.slice();
+    return range(n).map(() => pool.splice(Math.floor(rng()*pool.length),1)[0]);
+  }
+  const pairs = [], triples = [], missing = [];
+  for(let a=1;a<=BOX;a++) for(let b=1;b<=BOX;b++){
+    pairs.push([a,b]);
+    if(a+b>10 && a<10 && b<10) missing.push([a,b]);
+    for(let c=1;c<=BOX && a+b+c<=LIMIT;c++) triples.push([a,b,c]);
+  }
+  const menu = {
+    add:['照单装盒','装好每盒，再算一共有几个。'],
+    missing:['还差几个','知道总数，算出另一种有几个。'],
+    open:['自由搭配','两种都要，各装几个由你定。'],
+    pickup:['分批取货','先拿一部分，稍后再取完。'],
+    compare:['比一比','看谁多、谁少，算出另一盒。'],
+    change:['临时改单','改一盒，再算现在一共几个。']
+  };
+  const kinds=Object.keys(menu);
+  // 两个备选算式的得数都能装进一盒，不能靠容量排除其中一个。
+  const compare=pairs.filter(([a,b])=>{
+    const d=Math.abs(a-b);
+    return d>0 && a-d>=1 && a+d<=BOX
+  });
+  const changes=[];
+  for(const [a,b] of pairs){
+    if(Math.min(a,b)<2 || Math.max(a,b)>9)continue;
+    for(const delta of [-5,-4,-3,-2,-1,1,2,3,4,5]){
+      // 保留两个口味，两个时刻都不超过二十个。
+      if(a+delta>=1&&a+delta<=BOX&&Math.max(a+b,a+b+delta)>10)changes.push([a,b,delta])
+    }
+  }
+  function round(rng=Math.random){
+    const extras=sample(['missing','open','pickup','compare','change'],5,rng);
+    return ['add',...extras.slice(0,2),'add',...extras.slice(2)]
+  }
+  function make(kind,rng=Math.random) {
+    let ns;
+    if(kind==='open'){
+      return {kind,flavors:sample(range(9),2,rng),given:[null,null],total:9+Math.floor(rng()*8)};
+    }
+    if(kind==='pickup'){
+      const [take,left]=pick(missing,rng);
+      const total=take+left;
+      // 备货按口味分两盒，客人可任选口味，不限定唯一的取法。
+      const stock=pick(pairs.filter(([a,b])=>a+b===total && Math.min(a,b)>=3),rng);
+      return {kind,flavors:sample(range(9),2,rng),given:[null,null],total,take,stock:stock.slice()};
+    }
+    if(kind==='compare'){
+      const [a,b]=pick(compare,rng);
+      return {kind,flavors:sample(range(9),2,rng),given:[a,null],total:a+b,delta:b-a};
+    }
+    if(kind==='change'){
+      const [a,b,delta]=pick(changes,rng),index=rng()<.5?0:1;
+      return {kind,flavors:sample(range(9),2,rng),given:[null,null],
+              stock:index?[b,a]:[a,b],delta,index,total:a+b+delta};
+    }
+    if(kind==='add') ns=pick(rng()<.5?pairs:triples,rng);
+    else if(kind==='missing') ns=pick(missing,rng);
+    else throw new Error('无此订单');
+    const total=sum(ns);
+    return {kind,flavors:sample(range(9),ns.length,rng),
+            given:kind==='missing'?[ns[0],null]:ns.slice(),total};
+  }
+  const start = q => q.stock?q.stock.slice():q.given.map(()=>0);
+  const isPacked = (q,ns) => q.given.every((v,i)=>ns[i]===v);
+  const inputEnabled = (q,ns) => q.kind==='add'?isPacked(q,ns):q.kind==='collect'?sum(ns)===0:q.kind!=='open';
+  // 回头客沿用第一次交付的实际余量。不会重新随机分配口味。
+  function reserve(q,ns){
+    if(q.kind!=='pickup'||check(q,ns,String(sum(ns))).error)throw Error('取货数量尚未核对');
+    return {kind:'collect',flavors:q.flavors.slice(),given:[null,null],stock:ns.slice(),
+            take:q.take,total:q.total};
+  }
+  const equation = (ns,op,total) => ns.join(' '+op+' ')+' ＝ '+total;
+  // 检查独立于画面和按钮状态，不能凭合计正确就放行。
+  function check(q,ns,answer,previous=[],sign='') {
+    if(ns.length!==q.given.length || ns.some(n=>!Number.isInteger(n)||n<0||n>BOX))return {error:'invalid'};
+    const wrong=q.given.findIndex((v,i)=>v!==null && ns[i]!==v);
+    if(wrong>=0) return {error:'box',index:wrong};
+    if(q.kind==='pickup'){
+      if(ns.some((v,i)=>v>q.stock[i]))return {error:'invalid'};
+      const taken=q.total-sum(ns);
+      if(taken!==q.take)return {error:'basket',more:taken>q.take};
+      if(!answer)return {error:'blank'};
+      if(String(sum(ns))!==answer)return {error:'math'};
+      return {line:equation([q.total,taken],'−',sum(ns)),label:equation([taken,sum(ns)],'＋',q.total)}
+    }
+    if(q.kind==='collect'){
+      if(sum(ns)!==0)return {error:'remain'};
+      if(!answer)return {error:'blank'};
+      if(String(q.total)!==answer)return {error:'math'};
+      return {line:equation([q.take,sum(q.stock)],'＋',q.total),
+              label:equation([q.total,q.take],'−',sum(q.stock))}
+    }
+    if(q.kind==='change'){
+      const other=1-q.index;
+      if(ns[other]!==q.stock[other])return {error:'keep',index:other};
+      if(ns[q.index]!==q.stock[q.index]+q.delta)return {error:'change',index:q.index};
+      if(!answer)return {error:'blank'};
+      if(answer!==String(q.total))return {error:'math'};
+      return {line:q.stock.join(' ＋ ')+(q.delta>0?' ＋ ':' − ')+Math.abs(q.delta)+' ＝ '+q.total,
+              label:equation(ns,'＋',q.total)}
+    }
+    if(q.kind==='open'){
+      if(ns.includes(0))return {error:'empty',index:ns.indexOf(0)};
+      if(sum(ns)!==q.total)return {error:'sum',more:sum(ns)>q.total};
+      if(previous.some(old=>old.every((v,i)=>v===ns[i])))return {error:'again'};
+    }else{
+      if(q.kind==='compare' && sign!==(q.delta>0?'+':'-'))return {error:'sign'};
+      if(!/^(0|[1-9][0-9]?)$/.test(answer))return {error:'blank'};
+      if(q.kind==='add' && +answer!==q.total)return {error:'math'};
+      if(q.kind==='missing'){
+        const hole=q.given.indexOf(null);
+        if(sum(q.given.filter(v=>v!==null))+Number(answer)!==q.total)return {error:'math'};
+        if(ns[hole]!==Number(answer))return {error:'match',index:hole};
+      }
+      if(q.kind==='compare'){
+        if(+answer!==q.given[0]+q.delta)return {error:'math'};
+        if(ns[1]!==Number(answer))return {error:'match',index:1};
+        return {line:equation([ns[0],Math.abs(q.delta)],q.delta>0?'＋':'−',ns[1]),label:equation(ns,'＋',q.total)}
+      }
+    }
+    return {line:equation(ns,'＋',q.total),label:(ns.length===3?'三':'两')+'盒共 '+q.total+' 个'};
+  }
+  function related(q,ns){
+    const [a,b,c]=ns;
+    if(q.kind==='change')return {caption:'换成新单看',line:equation(ns,'＋',q.total)};
+    if(q.kind==='collect')return {caption:'第一次取完后',line:equation([q.total,q.take],'−',sum(q.stock))};
+    if(q.kind==='compare'&&b<a)return {caption:'把少的补回去',line:equation([b,a-b],'＋',a)};
+    if(q.kind==='compare')return {caption:'两种相差几个',line:equation([Math.max(a,b),Math.min(a,b)],'−',Math.abs(q.delta))};
+    if(q.kind==='missing'&&c)return {caption:'去掉前两盒',line:equation([q.total,a+b],'−',c)};
+    if(c)return {caption:'先合前两盒',line:equation([a+b,c],'＋',q.total)};
+    return {caption:'去掉第一盒',line:equation([q.total,a],'−',b)}
+  }
+  function choices(q){
+    return pairs.filter(ns=>sum(ns)===q.total).map(ns=>ns.slice())
+  }
+  return {BOX,LIMIT,kinds,menu,make,start,sum,choices,isPacked,inputEnabled,check,round,sample,reserve,related};
+})();
+if(typeof module!=='undefined' && module.exports)module.exports=Bakery;
+</script>
+<script>'use strict';
+// 每一行是一趟到店。客人和数学关系有固定的顺序，口味随店长的选择改变。
+const ShopPlan=(()=>{
+  const tasks=[
+    {name:'小店开张',goal:'小兔和小熊要去野餐，帮它们装好点心。',note:'先装两盒，再试三盒。',gift:'预订本',scene:'野餐',list:[
+      [0,'add',8,5],[1,'add',7,3,6]]},
+    {name:'花园茶会',goal:'有客人只记得总数，帮她把蛋糕配齐。',note:'从总数里找少的一盒。',gift:'双拼礼盒',scene:'茶会',list:[
+      [5,'missing',8,5],[6,'missing',6,9],[0,'swap',12]]},
+    {name:'双拼礼盒',goal:'给两位好朋友分蛋糕，有人想多吃一点。',note:'先比多少，最后一单还要算总数。',gift:'改单夹',scene:'分享会',list:[
+      [2,'compare',5,2],[3,'compare',6,-3],[4,'bill',6,3]]},
+    {name:'生日派对',goal:'客人临时换了人数，记得只改那一盒。',note:'加几个，拿走几个，再核对新单。',gift:'留货篮',scene:'生日会',list:[
+      [4,'change',6,5,0,3],[6,'change',8,7,1,-4],[1,'amend',7,6,0,-3]]},
+    {name:'分两趟拿',goal:'给小鸭留好蛋糕。等它回来，别拿错啦！',note:'先算还剩几个，回来再合起来。',gift:'三味订单',scene:'池塘聚会',list:[
+      [2,'pickup',7,6,8],[0,'missing',9,7],[2,'collect'],[5,'bill',6,-2]]},
+    {name:'三味花篮',goal:'三种口味拼成一篮，最后一盒请你算。',note:'把知道的两盒凑起来，再想还差几个。',gift:'零钱盘',scene:'春游',list:[
+      [6,'missing',6,4,5],[3,'missing',8,5,4],[1,'amend',6,8,1,2],[0,'missing',7,6,6]]},
+    {name:'今天我收银',goal:'每个蛋糕 1 元，交货时把零钱找给客人。',note:'先算该收多少，再用零钱拼出要找的钱。',gift:'庆典请柬',scene:'小集市',list:[
+      [3,'payAdd',4,3],[2,'payAdd',8,5],[5,'payChange',9,7,0,-2],[4,'payBill',6,2]]},
+    {name:'星光庆典',goal:'粥粥的庆典开场啦！留好订单，收对钱。',note:'留货、改订单、配三盒，最后收银。',gift:'金爪招牌',scene:'星光庆典',list:[
+      [0,'pickup',9,7,9],[1,'payAmend',7,8,1,-3],[5,'payMissing',5,8,4],[6,'payBill',7,-2],[0,'payCollect']]}
+  ];
+  const special=['露营餐车','池塘晚会','树屋派对','花园市集'];
+  function fresh(seed=Math.floor(Math.random()*100000)){
+    return {day:0,slot:0,seed,star:0,stage:'opening',log:[],history:[],visits:0,delivered:0,sales:0}
+  }
+  // 庆典后，按市集轮换数学主题。每次保留一个完整的取货或改单双步骤。
+  function market(s){
+    const k=s.day-8,i=(s.seed+Math.floor(k/4))%4,guest=(n)=>(n+k)%7;
+    const later=[
+      [[0,'payBill',5+i,2],[3,'payAmend',7,6+i,0,-2],[4,'paySwap',13+i],[2,'payMissing',5,7,3+i]],
+      [[2,'pickup',7+i,6,8],[0,'payMissing',6,4+i,5],[5,'payBill',6,-2],[2,'payCollect']],
+      [[6,'paySwap',11+i],[3,'payChange',9,5,0,-3],[1,'payAmend',6,5+i,1,2],[5,'payMissing',8,5,4]],
+      [[4,'pickup',9,6+i,9],[0,'payAmend',5,7+i,1,-3],[3,'payBill',7,-2],[4,'payCollect']]
+    ];
+    const n=k%4;
+    const list=later[n].map(([g,...rest])=>[guest(g),...rest]);
+    const plans=['算好双拼盒，配好三味篮。','有人会回来取货，第二趟一起付钱。','客人想换口味，还会临时改订单。','给客人留货，改好礼盒，再找零钱。'];
+    return {name:special[n],scene:special[n],goal:plans[n],note:'四次接待，最后核对今天的收入。',gift:'市集印章',list}
+  }
+  const today=s=>tasks[s.day]||market(s);
+  const limit=s=>Math.min(9,s.day+3);
+  function choices(s){
+    const next=Math.min(8,s.day+3);
+    if(s.day<6)return [next,(s.day+1)%3];
+    const a=(s.seed+s.day*2)%9;
+    return [a,(a+4)%9]
+  }
+  function mission(s,reserved){
+    const [guest,type,...numbers]=today(s).list[s.slot];
+    const paid=type.startsWith('pay');
+    const kind=paid?type[3].toLowerCase()+type.slice(4):type;
+    const [a,b,c,d]=numbers;
+    let q;
+    if(kind==='collect'){
+      if(!reserved||reserved.guest!==guest)throw Error('还没有留货');
+      q={...reserved.ticket};
+    }else{
+      const base={given:[a,b],total:a+b};
+      if(kind==='add')q={kind,given:numbers,total:numbers.reduce((x,y)=>x+y,0)};
+      if(kind==='missing')q={kind,given:numbers.map((v,i)=>i===numbers.length-1?null:v),total:numbers.reduce((x,y)=>x+y,0)};
+      if(kind==='swap')q={kind:'open',given:[null,null],total:a,swap:true};
+      if(kind==='compare'||kind==='bill')q={kind:'compare',given:[a,null],delta:b,total:a*2+b,bill:kind==='bill'};
+      if(kind==='change')q={kind,index:c,delta:d,stock:[a,b],given:[null,null],total:a+b+d};
+      if(kind==='amend')q={kind:'add',...base,amend:[c,d]};
+      if(kind==='pickup')q={kind,stock:[a,b],total:a+b,take:c,given:[null,null]};
+      const cap=limit(s);
+      // 第一天从草莓、蓝莓开始。第一单包含亲自选的招牌，以后轮流尝新。
+      const start=s.slot===0?s.star:(s.seed+s.day+s.slot*2)%cap;
+      const options=Array.from({length:cap},(_,i)=>(start+i)%cap);
+      if(s.day>0&&s.day<=6&&s.slot===1&&start!==cap-1)options.splice(1,0,options.splice(options.indexOf(cap-1),1)[0]);
+      q.flavors=options.slice(0,q.given.length)
+    }
+    if(paid)q.pay=q.total<10?10:20;
+    return {guest,q}
+  }
+  function follow(q,ns){
+    const flavors=q.flavors.slice(),pay=q.pay?{pay:q.pay}:{};
+    if(q.amend){
+      const [index,delta]=q.amend;
+      const total=q.total+delta;
+      return {kind:'change',given:[null,null],stock:ns.slice(),index,delta,flavors,total,...pay}
+    }
+    if(q.bill)return {kind:'add',given:ns.slice(),flavors,total:q.total,subtotal:true,...pay};
+    if(q.swap)return {kind:'open',given:[null,null],flavors,total:q.total,swapAgain:true,...pay};
+    return null
+  }
+  const last=s=>s.slot+1===today(s).list.length;
+  function record(s,q,guest,ns){
+    const amount=q.kind==='pickup'?q.take:q.kind==='collect'?q.total-q.take:q.total;
+    const cash=q.pay?q.total:0;
+    s.log.push({guest,kind:q.kind,count:amount,cash});
+    s.delivered+=amount;
+    s.visits++;
+    s.sales+=cash
+  }
+  const totals=s=>s.log.reduce((acc,r)=>({count:acc.count+r.count,cash:acc.cash+r.cash}),{count:0,cash:0});
+  function close(s){
+    if(s.stage!=='active'||s.log.length!==today(s).list.length||!last(s))return false;
+    s.history.push({day:s.day,star:s.star,...totals(s)});
+    if(s.history.length>16)s.history.splice(8,1);
+    s.stage='closing';return true
+  }
+  function next(s,star){
+    if(s.stage!=='closing'||!choices(s).includes(star))return false;
+    s.slot=0;s.day++;s.star=star;s.log=[];s.stage='opening';return true
+  }
+  return {tasks,today,fresh,mission,limit,choices,follow,last,record,totals,close,next}
+})();
+if(typeof module!=='undefined' && module.exports)module.exports=ShopPlan;
+</script>
+<script>'use strict';
+const totalInput=$('#value'),speech=$('#say'),boxes=$('#boxes'),terms=$('#terms');
+const note=$('#book'),result=$('#result'),keys=$('#keys');
+const pic=type=>'<i class="pic '+type+'" aria-hidden="true"></i>';
+const cake=i=>pic(cakes[order.flavors[i]]);
+const flavor=i=>flavours[order.flavors[i]];
+const namesOfModes={mix:['自由接单','各种订单轮流来。'],...Bakery.menu};
+let mode=location.hash.slice(1);
+if(!Object.hasOwn(namesOfModes,mode))mode='shop';
+const inShop=()=>mode==='shop';
+const hole=()=>order.given.lastIndexOf(null);
+let tender=null;
+let sign='',choosing=false,pending=null;
+const usesBasket=q=>q.kind==='pickup'||q.kind==='collect';
+const desks=new Map();
+let tray=[],order,counts,previous,historyStack,answer,done,drag=null,guest=Math.floor(Math.random()*names.length),queue=[],deck=[];
+function speak(s,fix=false){speech.textContent=s;speech.className=fix?'fix':''}
+function cat(paw=false){$('#cat').innerHTML=pic(paw?'paw':'rest')}
+function clearMark(){
+  hideCoach();
+  all('.check,.guide,.excess').forEach(b=>b.classList.remove('check','guide','excess'))
+}
+function nextKind(){
+  if(mode!=='mix')return mode;
+  if(!deck.length)deck=Bakery.round();
+  return deck.shift()
+}
+function nextGuest(){
+  const allowed=i=>i!==guest&&i!==pending?.guest;
+  if(!queue.some(allowed))queue=Bakery.sample(names.map((_,i)=>i),names.length,Math.random);
+  guest=queue.splice(queue.findIndex(allowed),1)[0]
+}
+function advance(){
+  if(inShop()){nextVisit();return}
+  if(pending){
+    // 在混合玩法中穿插两笔生意，专练取货则连续完成两次。
+    if(!pending.wait||mode==='pickup'){
+      guest=pending.guest;
+      const q=pending.ticket;
+      pending=null;begin(q);return
+    }
+    if(!deck.length)deck=Bakery.round();
+    if(deck[0]==='pickup')deck.push(deck.shift());
+    pending.wait--
+  }
+  nextGuest();begin()
+}
+function currentDesk(){
+  return {guest,queue,deck,order,counts,answer,historyStack,previous,pending,done,sign,choosing,tender}
+}
+function restoreDesk(saved){
+  guest=saved.guest;queue=saved.queue;deck=saved.deck;pending=saved.pending;
+  previous=saved.previous;
+  begin(saved.order,previous.length>0);
+  counts=saved.counts;answer=saved.answer;historyStack=saved.historyStack;
+  sign=saved.sign;choosing=saved.choosing;draw();
+  if(saved.done){finishSale(Bakery.check(order,counts,answer,order.kind==='open'?previous.slice(0,-1):previous,sign),true);return}
+  if(saved.tender){openCash(saved.tender);return}
+  if(historyStack.length||answer)speak('给你留好啦，接着刚才这单吧。')
+}
+function switchMode(m){
+  if(m===mode||!(m==='shop'||Object.hasOwn(namesOfModes,m)))return;
+  desks.set(mode,currentDesk());
+  mode=m;
+  const saved=desks.get(m);
+  desks.delete(m);
+  if(!saved){
+    deck=[];queue=[];pending=null;
+    if(inShop())startVisit();else begin()
+  }else if(saved.done&&!inShop()){
+    guest=saved.guest;queue=saved.queue;deck=saved.deck;pending=saved.pending;advance()
+  }else restoreDesk(saved);
+  rememberSoon()
+}
+function changeText(){
+  return flavor(order.index)+(order.delta>0?'多要 ':'少要 ')+Math.abs(order.delta)+' 个'
+}
+function renderOrder(){
+  const g=guest,kind=order.kind;
+  const titles={
+    add:order.subtotal?'想知道，两盒一共几个？':'想要这些蛋糕',
+    missing:'一共要 '+order.total+' 个',
+    open:order.swapAgain?'想换个搭配，总数不变':'要 '+order.total+' 个，两种都要',
+    pickup:'订了 '+order.total+' 个，分两次取',
+    collect:'回来取剩下的蛋糕啦',
+    compare:kind==='compare'?'说，'+comparisonText():'',
+    change:kind==='change'?'改了主意，'+changeText():''
+  };
+  $('#buyer').textContent=names[g]+titles[kind];
+  $('#req').innerHTML=order.given.map((n,i)=>{
+    const label=kind==='change'?order.stock[i]:n===null?(kind==='open'?'':'?'):n;
+    return '<span class="want" data-want="'+i+'">'+cake(i)+'<small>'+flavor(i)+'</small><span>'+label+(kind==='open'?'':'<small>个</small>')+'</span></span>'
+  }).join('');
+  if(kind==='pickup'){
+    $('#req').innerHTML='<div class="ticket">'+cake(0)+cake(1)+'先拿 <b>'+order.take+'</b> 个，口味不限</div>'
+  }
+  if(kind==='change'){
+    $('#req').insertAdjacentHTML('afterbegin','<small class="original">原单</small>')
+  }
+  if(kind==='collect'){
+    $('#req').innerHTML='<div class="ticket">'+order.stock.map((n,i)=>n?cake(i):'').join('')+'上次取了 <b>'+order.take+'</b> 个</div>'
+  }
+  $('#docket').classList.remove('thanks');
+}
+function comparisonText(){
+  return flavor(1)+'比'+flavor(0)+(order.delta>0?'多 ':'少 ')+Math.abs(order.delta)+' 个'
+}
+function renderEquation(){
+  const p=usesBasket(order),last=order.kind==='collect',c=order.kind==='compare';
+  terms.innerHTML=order.flavors.map((k,i)=>
+    '<div class="term" style="'+paint(k)+'">'+cake(i)+'<b></b></div><em>'+(i===order.flavors.length-1?'＝':'＋')+'</em>'
+  ).join('');
+  terms.classList.toggle('tight',c);
+  if(c||p){
+    const icons=all('.term .pic');
+    // 数量差和取货数都不专属于某一种口味。
+    all('.term').forEach((term,i)=>{
+      if(p||i===1)term.style.cssText='--tint:#fff0cc;--band:#b58545'
+    });
+    if(p)icons[0].outerHTML='<small>'+(last?'上次':'原有')+'</small>';
+    icons[1].outerHTML='<small>'+(p?(last?'这次':'取走'):'相差')+'</small>';
+    const op=terms.querySelector('em');
+    if(p)op.textContent=last?'＋':'−';
+    else op.outerHTML='<button id="sign" aria-label="选择加号或减号">?</button>'
+  }
+  if(order.kind==='change'){
+    const sign=order.delta>0?'＋':'−';
+    terms.lastElementChild.insertAdjacentHTML('beforebegin','<em>'+sign+'</em><div class="term" style="'+paint(order.flavors[order.index])+'">'+cake(order.index)+'<b></b></div>')
+  }
+  const add=order.kind==='add'||order.kind==='change';
+  result.innerHTML='<span>合计</span>';
+  totalInput.setAttribute('aria-label',add?'蛋糕总数':flavor(order.kind==='missing'?hole():1)+'蛋糕的个数');
+  if(p||c){
+    result.innerHTML=p?'<span>'+(last?'原单':'还剩')+'</span>':cake(1);
+    totalInput.setAttribute('aria-label',p?(last?'两次合计':'剩余蛋糕数'):flavor(1)+'蛋糕的个数')
+  }
+  if(add||p||c)result.append(totalInput);
+  else {
+    result.insertAdjacentHTML('beforeend','<b>'+order.total+'</b>');
+    if(order.kind==='missing')all('.term b')[hole()].replaceWith(totalInput)
+  }
+  const free=order.kind==='open';
+  result.hidden=free;
+  terms.classList.toggle('customTerms',free);
+  if(free)terms.lastElementChild.remove();
+  keys.hidden=free;
+  $('#custom').hidden=!keys.hidden;
+  $('#selectSign').hidden=!c;
+  $('#reset').textContent=p||order.kind==='change'?'还原':'重装';
+  $('#send').textContent=order.amend?'确认原单':order.bill?'算总数':order.swap?'试试搭配':order.pay?'去收银':p?'交给客人':'打包送出';
+  if(c)all('[data-op]').forEach(btn=>{
+    btn.textContent=order.given[0]+(btn.dataset.op==='+'?' ＋ ':' − ')+Math.abs(order.delta)
+  });
+  if(free){
+    $('.ribbon').textContent='一共要 '+order.total+' 个';
+    $('#pairs').innerHTML=previous.length?'<div class="past">'+previous.map(ns=>'<span>'+ns.join('＋')+'</span>').join('')+'</div>':
+      '<div class="tip">每种至少装 1 个<br>每盒最多放 10 个</div>';
+    $('#suggest').innerHTML=previous.length?'<div id="switches">'+[0,1].map(i=>
+      '<button data-exchange="'+i+'" aria-label="把一个'+flavor(1-i)+'换成'+flavor(i)+'">'+cake(1-i)+'→'+cake(i)+'</button>'
+      ).join('')+'</div>':(order.swap?'先配一份给客人看看':'搭好后，点「打包送出」');
+  }
+}
+function begin(q=Bakery.make(nextKind()),again=false){
+  tender=null;$('#cashier').hidden=true;$('#counter').classList.remove('takingCash');
+  cancelDrag();clearMark();
+  done=false;answer='';historyStack=[];order=q;
+  sign='';choosing=q.kind==='compare';
+  $('main').classList.toggle('comparison',choosing);
+  $('main').classList.toggle('changing',q.kind==='change');
+  $('#pickup').hidden=!usesBasket(q);
+  $('#stock').hidden=!$('#pickup').hidden;
+  if(!again)previous=[];
+  counts=again?previous[previous.length-1].slice():Bakery.start(order);
+  $('main').classList.toggle('three',order.flavors.length===3);
+  boxes.innerHTML=order.flavors.map(()=>'<div class="box"></div>').join('');
+  tray=all('.box');
+  $('#friend').innerHTML='<div class="arrive">'+pic(faces[guest])+'</div>';
+  $('#cat').disabled=false;cat(true);
+  $('#sold').hidden=true;$('#till').hidden=false;
+  decorate();
+  renderOrder();renderEquation();draw();
+  speak(again?'把一个换成另一种口味，试试看！':{
+    add:q.subtotal?'装好啦，这两盒一共几个？':'点左边的蛋糕，装进盒子吧！',
+    missing:'算出'+flavor(hole())+'有几个，填好再装盒。',
+    open:'每种至少装一个，点蛋糕来搭配吧。',
+    pickup:'点盒里的蛋糕放进篮里，还剩几个？',
+    collect:'把剩下的装进篮里，两次共取几个？',
+    compare:'先在右边选算式，再填数、装盒。',
+    change:order.delta>0?'点左边加蛋糕，再算新的总数。':'点盒里的蛋糕取出来，再算总数。'
+  }[order.kind]);
+}
+function renderBox(el,i,added){
+  const k=order.flavors[i];
+  el.style.cssText=paint(k);
+  el.dataset.flavor=k;
+  el.setAttribute('role','group');
+  el.setAttribute('aria-label',flavours[k]+'蛋糕盒');
+  const group=usesBasket(order)?'':'<button class="five" data-five="'+i+'" aria-label="加五个'+flavor(i)+'蛋糕" '+(counts[i]>5?'disabled':'')+'>＋5</button>';
+  let html='<div class="boxlabel">'+cake(i)+'<span>'+flavours[k]+'盒</span>'+group+'</div>';
+  for(let j=0;j<Bakery.BOX;j++){
+    html+=j>=counts[i]?'<div class="cell"></div>':
+      '<button class="cell '+(added&&j>=counts[i]-added?'added':'')+'" data-pos="'+i+'" aria-label="取出第'+(j+1)+'个'+flavours[k]+'蛋糕">'+cake(i)+'</button>';
+  }
+  el.innerHTML=html
+}
+function renderBasket(){
+  const basket=$('#basket'),items=[];
+  order.stock.forEach((n,i)=>{
+    for(let j=counts[i];j<n;j++)items.push('<button class="cell" data-return="'+i+'" aria-label="放回一个'+flavor(i)+'">'+cake(i)+'</button>')
+  });
+  $('#bagTitle').textContent=order.kind==='collect'?'取完剩下的':'先取 '+order.take+' 个';
+  $('#bagHelp').textContent='点篮里的蛋糕，可以放回去';
+  basket.innerHTML=items.join('')+'<div class="cell"></div>'.repeat(Bakery.BOX-items.length)
+}
+function draw(added=-1,amount=1){
+  rememberSoon();
+  if(usesBasket(order))renderBasket();
+  if(order.kind==='compare'){
+    $('#sign').textContent=sign===''?'?':sign==='+'?'＋':'−';
+    $('#selectSign').hidden=!choosing;
+    keys.hidden=choosing
+  }
+  tray.forEach((el,i)=>renderBox(el,i,i===added?amount:0));
+  all('.term').forEach((term,i)=>{
+    const b=term.querySelector('b');
+    if(!b)return;
+    let n=order.given[i],name=flavor(i);
+    switch(order.kind){
+      case 'add':if(n!==counts[i])n=null;break;
+      case 'open':n=counts[i]||null;break;
+      case 'collect':n=i?(Bakery.sum(counts)?null:Bakery.sum(order.stock)):order.take;name=i?'这次':'上次';break;
+      case 'pickup':n=i?order.take:order.total;name=i?'先取':'原有';break;
+      case 'change':
+        n=i<2?order.stock[i]:Math.abs(order.delta);
+        name=i<2?'原有'+flavor(i):(order.delta>0?'多要':'少要')+flavor(order.index);
+        break;
+      case 'compare':if(i){n=Math.abs(order.delta);name='相差'}break
+    }
+    term.classList.toggle('ready',n!==null);
+    term.setAttribute('aria-label',name+(n===null?'未装好':n+'个'));
+    const value=n===null?'':String(n);
+    if(b.textContent!==value)b.textContent=value
+  });
+  totalInput.disabled=choosing||!Bakery.inputEnabled(order,counts);
+  if(totalInput.disabled)answer='';
+  totalInput.value=answer;
+  all('#keys button:not(#undo)').forEach(b=>b.disabled=totalInput.disabled);
+  $('#send').disabled=choosing||(['add','collect'].includes(order.kind)&&totalInput.disabled);
+  updateReset();
+  $('#undo').disabled=!historyStack.length;
+  $('#undoFree').hidden=order.kind!=='open';
+  $('#undoFree').disabled=!historyStack.length;
+  all('[data-exchange]').forEach((btn,i)=>btn.disabled=counts[1-i]<=1||counts[i]>=Bakery.BOX)
+}
+function updateReset(){
+  rememberSoon();
+  const initial=Bakery.start(order);
+  $('#reset').disabled=!answer&&!sign&&!counts.some((n,i)=>n!==initial[i])
+}
+function saveStep(){
+  historyStack.push({counts:counts.slice(),answer,sign,choosing});
+  if(historyStack.length>60)historyStack.shift()
+}
+function moveCake(i,back=false){
+  if(!usesBasket(order)||done||note.open||drag)return;
+  const taken=Bakery.sum(order.stock)-Bakery.sum(counts);
+  if(back&&counts[i]>=order.stock[i]||!back&&!counts[i])return;
+  if(!back&&taken>=Bakery.BOX){speak('篮子满啦，点一下可以放回去。');return}
+  saveStep();
+  counts[i]+=back?1:-1;
+  clearMark();draw(back?i:-1);cat();
+  if(order.kind==='collect')speak(Bakery.sum(counts)?'两盒都要取完哦。':'都取完啦，两次一共拿了几个？');
+  else speak('篮里是先拿走的，算算盒里还剩几个。')
+}
+function edit(k,i,dest,amount=1){
+  if(done||note.open||tender||shopPanel.open)return;
+  if(inShop()&&k!==null&&k>=ShopPlan.limit(shop))return;
+  clearMark();
+  const add=i===undefined;
+  if(usesBasket(order)){if(!add)moveCake(i);return}
+  if(add){
+    i=order.flavors.indexOf(k);
+    if(i<0){speak('这单没要'+flavours[k]+'，再看看订单。',true);cat(true);return}
+    if(dest&&dest!==tray[i]){tray[i].classList.add('check');speak('请把'+flavours[k]+'放进'+flavours[k]+'盒。',true);cat(true);return}
+    if(counts[i]+amount>Bakery.BOX){speak('每盒最多装 10 个，点一下可以取出。',true);return}
+  }else if(!counts[i])return;
+  saveStep();
+  counts[i]+=add?amount:-1;
+  draw(add?i:-1,amount);cat();
+  const n=counts[i],target=order.given[i];
+  if(order.kind==='add'&&!totalInput.disabled){speak('都装好啦！在等号后面填上总数吧。');cat(true)}
+  else if(target!==null&&n>target)speak(flavor(i)+'装多啦，点盒里的蛋糕取出。',true);
+  else if(amount===5)speak('这次装了 5 个，看看还要几个。');
+  else if(order.kind==='open')speak('一共要 '+order.total+' 个，搭好就送出吧。');
+  else if(order.kind==='compare')speak(choosing?'先选用加法还是减法。':'看看两盒的数量，和客人说的一样吗？');
+  else if(order.kind==='change')speak('改好后，填上现在的总数。');
+  else if(order.kind==='missing')speak(answer?'按你填的数装好，再打包。':'记得填上'+flavor(hole())+'的个数哦。');
+  else if(n===target)speak(flavor(i)+'装好啦！看，算式里多了一个数。');
+  else if(Bakery.sum(counts)===1)speak('装多了？点盒里的蛋糕就能取出。');
+  else speak('需要帮忙数一数，就点我。')
+}
+function hint(){
+  if(done||drag)return;
+  if(tender){cashHint();return}
+  if(!coach.hidden){hideCoach();speak('接下来交给你啦！');return}
+  cat(true);clearMark();
+  if(order.kind==='collect'){
+    if(Bakery.sum(counts)){
+      tray.forEach((el,i)=>el.classList.toggle('check',counts[i]>0));
+      speak('点盒里剩下的蛋糕，把它们都放进篮子。')
+    }else showCoach();
+    return
+  }
+  if(order.kind==='pickup'){
+    const t=order.total-Bakery.sum(counts);
+    if(t!==order.take){$('#basket').classList.add('check');speak('篮里有 '+t+' 个，客人先取 '+order.take+' 个。')}
+    else showCoach();
+    return
+  }
+  if(order.kind==='add'){
+    const i=order.given.findIndex((v,j)=>counts[j]!==v);
+    if(i>=0){
+      const diff=order.given[i]-counts[i];
+      tray[i].querySelectorAll('.cell').forEach((cell,j)=>{
+        if(j>=Math.min(counts[i],order.given[i])&&j<Math.max(counts[i],order.given[i]))cell.classList.add(diff>0?'guide':'excess')
+      });
+      speak(flavor(i)+'装了 '+counts[i]+' 个，'+(diff>0?'还差 ':'多了 ')+Math.abs(diff)+' 个。');
+      return
+    }
+  }
+  showCoach()
+}
+function sayError(r){
+  const i=r.index;
+  if(i!==undefined)tray[i].classList.add('check');
+  if(r.error==='remain')speak('再找找，盒里还有蛋糕没取。');
+  else if(r.error==='keep')speak(flavor(i)+'盒不用改，放回原来的数量。',true);
+  else if(r.error==='change')speak('原来有 '+order.stock[i]+' 个，'+changeText()+'。',true);
+  else if(r.error==='basket'){
+    $('#basket').classList.add('check');
+    speak(r.more?'取多了，点篮里的蛋糕放回去。':'篮里的还不够，再从盒里取吧。',true)
+  }else if(r.error==='sign'){
+    sign='';choosing=true;draw();
+    speak('再想一想，'+flavor(1)+'要更多还是更少？',true)
+  }
+  else if(r.error==='box')speak(flavor(i)+(counts[i]>order.given[i]?'装多了，数一数吧。':'还不够，再数数吧。'),true);
+  else if(r.error==='math'){
+    const prompts={collect:'取对了！上次和这次合起来呢？',change:'两盒都改好啦，再算一次总数。',add:'蛋糕都装对了！再算一算吧。',pickup:'先拿的对啦，算算还剩几个。',compare:'算式选对了，再算一算吧。',missing:'加起来要有 '+order.total+' 个，再算算吧。'};
+    speak(prompts[order.kind],true);
+    answer='';totalInput.value=''
+  }else if(r.error==='blank')speak(order.kind==='pickup'?'请填上还剩几个。':(['add','change','collect'].includes(order.kind))?'在等号后填上总数吧。':'请在问号处填上'+flavor(order.kind==='missing'?hole():1)+'的个数。');
+  else if(r.error==='match')speak('算对啦！再把'+flavor(i)+'盒装成你填的数。');
+  else if(r.error==='empty')speak('别忘了，'+flavor(i)+'也要装哦。',true);
+  else if(r.error==='sum')speak((r.more?'装多啦！':'还不够！')+'两盒加起来要 '+order.total+' 个。',true);
+  else if(r.error==='again')speak('这两盒和上次一样，换个分法吧。');
+  else speak('再看看订单吧。',true);
+  cat(true)
+}
+function send(){
+  if(done||note.open||drag||shopPanel.open||tender)return;
+  rememberSoon();totalInput.blur();clearMark();
+  const receipt=Bakery.check(order,counts,answer,previous,sign);
+  if(receipt.error){sayError(receipt);return}
+  if(inShop()){
+    const next=ShopPlan.follow(order,counts);
+    if(next){secondStep(next);return}
+    if(order.pay){openCash([]);return}
+  }
+  finishSale(receipt)
+}
+function finishSale(receipt,resuming=false){
+  if(!resuming){
+    keepSlip(order,counts,receipt);
+    if(order.kind==='open')previous.push(counts.slice());
+    if(inShop())ShopPlan.record(shop,order,guest,counts)
+  }
+  tender=null;$('#cashier').hidden=true;$('#counter').classList.remove('takingCash');
+  done=true;cat(true);$('#cat').disabled=true;
+  all('.five').forEach(b=>b.hidden=true);
+  all('.flavour,[data-pos],[data-return]').forEach(b=>b.disabled=true);
+  $('#till').hidden=true;$('#sold').hidden=false;
+  $('#another').hidden=inShop()||order.kind!=='open'||previous.length===Bakery.choices(order).length;
+  $('#next').textContent='下一位客人';
+  $('#buyer').textContent=names[guest]+'接过蛋糕';
+  $('#docket').classList.add('thanks');
+  if(order.kind==='change')$('.original').textContent='新单';
+  all('.want span').forEach((el,i)=>el.innerHTML=counts[i]+'<small>个</small>');
+  speak(order.kind==='open'?($('#another').hidden?'每种搭配你都找到了！':'谢谢！这个搭配我很喜欢！'):thanks[guest]);
+  $('#sum').textContent=receipt.line;
+  $('#split').textContent=order.kind==='missing'?order.total+' − '+Bakery.sum(counts.slice(0,-1))+' ＝ '+counts.at(-1):receipt.label;
+  if(order.kind==='pickup'){
+    if(!resuming)pending={guest,ticket:Bakery.reserve(order,counts),wait:2};
+    if(mode==='pickup')$('#next').textContent='再来取货';
+    $('#buyer').textContent=names[guest]+'取走了 '+order.take+' 个';
+    const remaining=counts.map((n,i)=>n?cake(i):'').join('');
+    $('#req').innerHTML='<div class="ticket">'+remaining+'店里还留着 <b>'+Bakery.sum(counts)+'</b> 个</div>';
+    $('#split').textContent='还留着 '+Bakery.sum(counts)+' 个';
+    $('#bagTitle').textContent='已取 '+order.take+' 个';
+    $('#bagHelp').textContent='已交给'+names[guest];
+    speak('谢谢！剩下的我晚点来拿。')
+  }else if(order.kind==='collect'){
+    $('#buyer').textContent=names[guest]+'取完蛋糕啦';
+    $('#req').innerHTML='<div class="ticket">两次一共取了 <b>'+order.total+'</b> 个</div>';
+    $('#bagTitle').textContent='这次取 '+Bakery.sum(order.stock)+' 个';
+    $('#bagHelp').textContent='已交给'+names[guest];
+    speak('谢谢你帮我留好，一个都没少！')
+  }
+  if(inShop())saleMessage();
+  rememberSoon();
+  tray.forEach((el,i)=>{
+    const label=counts[i]?'<span>'+counts[i]+'</span>':'已取完';
+    el.classList.toggle('empty',!counts[i]);
+    el.insertAdjacentHTML('beforeend','<div class="lid" style="animation-delay:'+(.18*i)+'s">'+label+'</div>')
+  })
+}
+function key(v){
+  if(done||note.open||drag||shopPanel.open||tender)return;
+  hideCoach();
+  if(v==='撤销'){
+    if(historyStack.length){
+      const last=historyStack.pop();counts=last.counts;answer=last.answer;sign=last.sign;choosing=last.choosing;
+      clearMark();draw();speak('已撤销，接着装吧。')
+    }
+    return
+  }
+  if(totalInput.disabled)return;
+  if(v==='退')answer=answer.slice(0,-1);
+  else if(answer.length>=2||answer==='0')answer=v;
+  else answer+=v;
+  totalInput.value=answer;
+  updateReset()
+}
+$('#stock').innerHTML=flavours.map((f,k)=>'<button class="flavour" style="'+paint(k)+'" data-add="'+k+'" aria-label="装一个'+f+'蛋糕">'+pic(cakes[k])+'<span>'+f+'<b>＋</b></span></button>').join('');
+keys.innerHTML=[1,2,3,4,5,6,7,8,9,'撤销',0,'退'].map(x=>'<button class="key '+(x==='撤销'?'alt':'')+'" data-k="'+x+'" '+(x==='撤销'?'id="undo"':x==='退'?'id="erase" aria-label="退格"':'')+'>'+(x==='退'?'⌫':x)+'</button>').join('');
+keys.onclick=e=>{if(e.target.dataset.k)key(e.target.dataset.k)};
+$('#reset').onclick=()=>{
+  if(done||drag)return;
+  saveStep();counts=Bakery.start(order);answer='';sign='';choosing=order.kind==='compare';clearMark();draw();speak('已经还原，点撤销能恢复。')
+};
+function chooseSign(op){
+  if(order.kind!=='compare'||done||drag||tender)return;
+  sign=op;choosing=false;answer='';draw();clearMark();
+  speak('填好问号，再按算出的数量装盒。')
+}
+$('#selectSign').onclick=e=>{if(e.target.dataset.op)chooseSign(e.target.dataset.op)};
+terms.onclick=e=>{
+  if(!done&&e.target.id==='sign'){hideCoach();choosing=true;draw();speak('要换个算式吗？')}
+};
+$('#basket').onclick=e=>{
+  const cell=e.target.closest('[data-return]');
+  if(cell&&e.detail===0)moveCake(+cell.dataset.return,true)
+};
+$('#suggest').onclick=e=>{
+  const btn=e.target.closest('[data-exchange]');
+  if(!btn||done||drag||order.kind!=='open')return;
+  const i=Number(btn.dataset.exchange);
+  if(counts[1-i]<=1||counts[i]>=Bakery.BOX)return;
+  saveStep();counts[1-i]--;counts[i]++;
+  clearMark();draw(i);
+  speak('换了一个口味，总数变了吗？')
+};
+$('#undoFree').onclick=()=>key('撤销');
+$('#send').onclick=send;
+$('#next').onclick=()=>{if(done)advance()};
+$('#another').onclick=()=>{if(done&&order.kind==='open')begin(order,true)};
+$('#cat').onclick=hint;
+boxes.onclick=e=>{
+  if(drag)return;
+  const group=e.target.closest('[data-five]');
+  if(group){edit(order.flavors[+group.dataset.five],undefined,null,5);return}
+  const cell=e.target.closest('[data-pos]');
+  if(cell&&e.detail===0)edit(null,+cell.dataset.pos)
+};
+// 点击与拖放共用一次提交。捕捉指针后以手指抬起的位置确定目的地。
+$('#stock').onclick=e=>{
+  const el=e.target.closest('[data-add]');
+  if(el&&e.detail===0&&!drag)edit(+el.dataset.add)
+};
+const board=$('main');
+board.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('[data-add],[data-pos],[data-return]');
+  if(!el||el.disabled||done||drag||!e.isPrimary||e.button!==0||note.open)return;
+  const from=el.hasAttribute('data-add')?'stock':el.hasAttribute('data-pos')?'box':'bag';
+  const i=from==='stock'?order.flavors.indexOf(+el.dataset.add):+(el.dataset.pos??el.dataset.return);
+  const k=from==='stock'?+el.dataset.add:order.flavors[i];
+  el.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,k,i,from}
+});
+function dropAt(e){
+  return document.elementFromPoint(e.clientX,e.clientY)?.closest('.box,#pickup,#stock')
+}
+board.addEventListener('pointermove',e=>{
+  const d=drag;
+  if(!d||d.id!==e.pointerId)return;
+  if(!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<12)return;
+  if(!d.ghost){
+    const g=document.createElement('div');
+    g.className='flying';g.innerHTML=pic(cakes[d.k]);
+    g.style.width=tray[0].getBoundingClientRect().width*.2+'px';board.append(g);d.ghost=g
+  }
+  const w=d.ghost.offsetWidth;
+  d.ghost.style.left=e.clientX-w/2+'px';d.ghost.style.top=e.clientY-w*.75+'px';
+  const dest=dropAt(e);
+  tray.forEach(t=>t.classList.toggle('drop',d.from!=='box'&&dest===t&&t===tray[d.i]));
+  $('#basket').classList.toggle('drop',d.from==='box'&&dest===$('#pickup'));
+  $('#stock').classList.toggle('backdrop',d.from==='box'&&dest===$('#stock'))
+});
+board.addEventListener('pointerup',e=>{
+  const d=drag;
+  if(!d||d.id!==e.pointerId)return;
+  const dest=dropAt(e),tap=!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<14;
+  cancelDrag();
+  if(d.from==='stock'){
+    if(tap||tray.includes(dest))edit(d.k,undefined,tap?null:dest)
+  }else if(d.from==='bag'){
+    if(tap||dest===tray[d.i])moveCake(d.i,true);
+    else if(tray.includes(dest))speak('请放回'+flavor(d.i)+'盒。')
+  }else if(tap||dest===$(usesBasket(order)?'#pickup':'#stock'))edit(null,d.i)
+});
+for(const type of ['pointercancel','lostpointercapture']){
+  board.addEventListener(type,e=>{if(drag?.id===e.pointerId)cancelDrag()})
+}
+function cancelDrag(){
+  drag?.ghost?.remove();drag=null;
+  all('.drop,.backdrop').forEach(t=>t.classList.remove('drop','backdrop'))
+}
+window.addEventListener('hashchange',()=>{
+  const requested=location.hash.slice(1)||'shop';
+  cancelDrag();if(note.open)note.close();if(shopPanel.open)shopPanel.close();switchMode(requested);
+  if(inShop()&&shop.stage!=='active')openShop()
+});
+window.addEventListener('blur',cancelDrag);
+window.addEventListener('resize',cancelDrag);
+totalInput.addEventListener('focus',()=>hideCoach());
+totalInput.addEventListener('input',()=>{
+  if(done||totalInput.disabled)return;
+  hideCoach();
+  answer=totalInput.value.normalize('NFKC').replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,2);
+  if(totalInput.value!==answer)totalInput.value=answer;
+  if(speech.classList.contains('fix')&&answer)speak('再检查一下，填好就能交单。');
+  updateReset()
+});
+let viaTab=false;
+window.addEventListener('pointerdown',()=>viaTab=false);
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||note.open||shopPanel.open)return;
+  if(tender){if(e.key==='Enter'&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();payOut()}return}
+  if(e.key==='Escape'&&!coach.hidden){hideCoach();return}
+  if(e.key==='Tab'){viaTab=true;return}
+  if(done)return;
+  if(order.kind==='compare'&&['+','-'].includes(e.key)){
+    e.preventDefault();chooseSign(e.key);return
+  }
+  if(e.key==='Enter'){
+    if(viaTab&&e.target.tagName==='BUTTON')return;
+    e.preventDefault();
+    if(!e.repeat)send();
+    return
+  }
+  if(e.target===totalInput)return;
+  if(/^[0-9]$/.test(e.key)||e.key==='Backspace'||e.key==='Delete'){
+    e.preventDefault();viaTab=false;
+    if(!e.repeat)key(e.key.length===1?e.key:'退')
+  }
+});
+</script>
+<script>'use strict';
+// 只在旁边示意，不动顾客的盒子。每张图一排十格，五格留一个小间隔。
+function visualHint(q,ns) {
+  if(q.kind==='collect'){
+    q={kind:'add',given:[q.take,Bakery.sum(q.stock)],total:q.total}
+  }
+  const [a]=q.given;
+  const cells=[];
+  const dot=(from,to,color,mark='')=>cells.push({from,to,color,mark});
+  let title,before,action,after;
+  if(q.kind==='add'){
+    const bridge=q.total>=10&&a<10;
+    title=bridge?'先凑一排十个':'合在一起看';
+    before=bridge?'第一排还差几个满十？':a===10?'第一排已经有十个。':'两排合起来有几个？';
+    action=bridge?'凑成十':'排一排';
+    after=q.total>10?'一排是十个，再加几个？':'一共有几个？';
+    q.given.forEach((n,i)=>{
+      for(let j=0;j<n;j++)dot(10*i+j,cells.length,i)
+    });
+    for(let j=a;j<10;j++)dot(j,j,null,'outline');
+  }else if(q.kind==='change'){
+    title='只改一盒';
+    before='先看原来的两盒。';
+    action=q.delta>0?'添上去':'拿出来';
+    after='现在两盒一共几个？';
+    q.stock.forEach((n,i)=>{
+      const remain=i===q.index?n+q.delta:n;
+      for(let j=0;j<Math.max(n,remain);j++){
+        dot(i*10+j,i*10+j,i,j>=n?'appear extra':j>=remain?'out':'')
+      }
+    })
+  }else if(q.kind==='pickup'){
+    title='从十里面拿';
+    before='先把十个摆成一排。';
+    action='拿走 '+q.take+' 个';
+    after='上面剩几个？再加下面的。';
+    for(let j=0;j<q.total;j++)dot(j,j,-1,j<q.take?'out':'')
+  }else if(q.kind==='compare'){
+    title='把两排对齐';
+    const b=a+q.delta;
+    before=flavor(1)+'这排会更长还是更短？';
+    action='对齐看看';
+    after=q.delta>0?'看下面多出来的部分。':'看上面多出来的部分。';
+    for(let j=0;j<a;j++)dot(j,j,0,j>=b?'extra':'');
+    for(let j=0;j<b;j++)dot(10+j,10+j,1,j>=a?'appear extra':'appear');
+  }else{
+    const open=q.kind==='open';
+    const triple=q.given.length===3;
+    let filled=open?ns[0]:triple?a+q.given[1]:a;
+    title=open?'想想怎样分':'总数不变';
+    if(open&&(!filled||filled>=q.total||q.total-filled>10)){
+      before=!filled?'第一种，你打算装几个？':filled>=q.total?'别忘了给第二种留位置。':'第二盒最多装十个。';
+      const split=Math.ceil(q.total/2);
+      after='分成两排，还能怎么分？';
+      action='试着分开';
+      for(let j=0;j<q.total;j++)dot(j,j<split?j:j+10-split,j<split?0:1)
+    }else{
+      before=triple?'先摆 '+a+' 个，再摆 '+q.given[1]+' 个。':'一共 '+q.total+' 个，先摆 '+filled+' 个。';
+      action='看空位';
+      after='空位留给'+flavor(triple?2:1)+'，数一数。';
+      for(let j=0;j<q.total;j++)dot(j,j,j<filled?(triple&&j>=a?1:0):(triple?2:1),j<filled?'':'space')
+    }
+  }
+  return {title,before,action,after,cells}
+}
+const coach=$('#coach');
+function hideCoach(){
+  if(coach.hidden)return;
+  coach.hidden=true;
+  keys.hidden=order.kind==='open'||choosing;
+  $('#custom').hidden=order.kind!=='open';
+  $('#selectSign').hidden=!choosing;
+  $('#cat').setAttribute('aria-expanded','false')
+}
+function showCoach(){
+  const guide=visualHint(order,counts);
+  keys.hidden=true;$('#custom').hidden=true;$('#selectSign').hidden=true;
+  coach.hidden=false;
+  coach.classList.remove('step');
+  $('#cat').setAttribute('aria-expanded','true');
+  $('#coachTitle').textContent=guide.title;
+  $('#demo').textContent=guide.action;
+  $('#demo').disabled=false;
+  $('#tipText').textContent=guide.before;
+  $('#dots').innerHTML=guide.cells.map(({from,to,color,mark})=>{
+    const tint=order.kind==='collect'&&color===1?'--tint:#bddfd8;--band:#20695c':order.kind==='collect'||color===null||color<0?'--tint:#ffdd84;--band:#9a4f17':paint(order.flavors[color]);
+    const x=n=>(n%10)*2.04+((n%10)>=5 ? .39 : 0);
+    const y=n=>Math.floor(n/10)*2.38;
+    return '<i class="dot '+mark+'" style="'+tint+';left:'+x(from)+'cqw;top:'+y(from)+'cqw;--tx:'+(x(to)-x(from))+'cqw;--ty:'+(y(to)-y(from))+'cqw"></i>'
+  }).join('');
+  const rows=1+Math.floor(Math.max(...guide.cells.map(x=>Math.max(x.from,x.to)))/10);
+  $('#dots').style.height=(2.38*rows-.42)+'cqw';
+  $('#demo').onclick=()=>{
+    const stepping=coach.classList.toggle('step');
+    $('#tipText').textContent=stepping?guide.after:guide.before;
+    $('#demo').textContent=stepping?'再看一次':guide.action
+  };
+  speak('看右边的小圆点，盒里的蛋糕不会动。')
+}
+$('#try').onclick=()=>{hideCoach();speak('好，接下来交给你啦！')};
+</script>
+<script>'use strict';
+// 只保存最近六张已完成小票。分两次取货的订单合并为一张。
+const slips=[];
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function keepSlip(q,ns,bill){
+  if(q.kind==='pickup')return;
+  let link=Bakery.related(q,ns);
+  slips.unshift({
+    guest,front:bill.line,back:q.pay?q.pay+' − '+q.total+' ＝ '+(q.pay-q.total):link.line,caption:q.pay?'找给客人的零钱（元）':link.caption,
+    title:Bakery.menu[q.kind==='collect'?'pickup':q.kind][0]
+  });
+  if(slips.length>6)slips.pop()
+}
+function fillSlips(){
+  const list=$('#receipts');
+  list.innerHTML=slips.map((s,i)=>
+    '<button class="receipt" aria-pressed="false" data-slip="'+i+'">'+
+    '<div class="ticketHead">'+pic(faces[s.guest])+'<span>'+names[s.guest]+' · '+escapeText(s.title)+'</span></div>'+
+    '<div class="calculation">'+escapeText(s.front)+'</div></button>'
+  ).join('');
+  $('#paperNote').textContent=slips.length?'点小票翻面，看看另一道算式。':'一笔生意做完，就会留下一张小票。';
+  if(!slips.length)list.innerHTML='<div class="noPaper">'+pic('paw')+'</div>'
+}
+$('#receipts').onclick=e=>{
+  const b=e.target.closest('[data-slip]');
+  if(!b)return;
+  const slip=slips[+b.dataset.slip],fold=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',fold);
+  b.querySelector('.ticketHead span').textContent=fold?slip.caption:names[slip.guest]+' · '+slip.title;
+  b.querySelector('.calculation').textContent=fold?slip.back:slip.front;
+  b.animate?.([{transform:'scaleX(.89)'},{transform:'scaleX(1)'}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:185})
+};
+const examples={add:'8 ＋ 5 ＋ 3 ＝ ?',missing:'8 ＋ ? ＝ 13',open:'□ ＋ □ ＝ 15',
+  pickup:'13 − 8 ＝ ?',compare:'比 6 多 3 个',change:'8 ＋ 5 − 3 ＝ ?'};
+const symbols={add:'straw',missing:'blue',open:'matcha',pickup:'mango',compare:'taro',change:'cherry'};
+$('#modes').innerHTML=Object.entries(namesOfModes).map(([k,[name,desc]])=>{
+  const img=k==='mix'?pic('paw'):pic(symbols[k]);
+  return '<button data-mode="'+k+'" aria-label="'+name+'，'+desc+'">'+img+
+    '<span>'+name+'<small>'+(examples[k]||desc)+'</small></span></button>'
+}).join('');
+function showBook(archive){
+  if(archive)fillSlips();
+  $('#modes').hidden=archive;
+  $('#album').hidden=!archive;
+  $('#ordersTab').setAttribute('aria-pressed',!archive);
+  $('#receiptsTab').setAttribute('aria-pressed',archive)
+}
+$('#ordersTab').onclick=()=>showBook(false);
+$('#receiptsTab').onclick=()=>showBook(true);
+$('#choose').onclick=()=>{
+  $('#returnShop').textContent=inShop()?'我的店':'继续开店';
+  cancelDrag();
+  all('[data-mode]').forEach(b=>{
+    const key=b.dataset.mode;
+    const stored=desks.get(key);
+    b.setAttribute('aria-pressed',key===mode);
+    b.classList.toggle('parked',!!stored&&(!stored.done&&(stored.historyStack.length||stored.answer||stored.sign)||stored.pending))
+  });
+  showBook(false);
+  note.showModal()
+};
+$('#back').onclick=()=>note.close();
+$('#modes').onclick=e=>{
+  const m=e.target.closest('button')?.dataset.mode;
+  if(!m)return;
+  note.close();switchMode(m);
+  try{history.replaceState(null,'','#'+m)}catch{}
+};
+</script>
+<script>'use strict';
+const shopPanel=$('#shop');
+let shop=ShopPlan.fresh();
+const dayLabel=()=>shop.day<8?'第 '+(shop.day+1)+' 天':'市集 '+(shop.day-7);
+const counter=$('#counter');
+function markMode(){
+  try{history.replaceState(null,'','#'+mode)}catch{}
+}
+function decorate(){
+  const home=inShop(),cap=home?ShopPlan.limit(shop):9;
+  board.classList.toggle('career',home);
+  board.classList.toggle('gold',home&&shop.day>=8);
+  board.classList.toggle('ribbonBox',home&&shop.day>=2);
+  const tag=$('#name');
+  tag.innerHTML=home?'<strong>'+dayLabel()+'</strong><span>'+ShopPlan.today(shop).name+'</span>':'我的小店';
+  tag.setAttribute('aria-label',(home?dayLabel()+'，'+ShopPlan.today(shop).name+'，':'')+'查看我的小店');
+  all('.flavour').forEach((b,i)=>{
+    b.disabled=i>=cap;
+    b.classList.toggle('locked',i>=cap);
+    b.classList.toggle('special',home&&i===shop.star);
+    b.dataset.opens='第 '+(i-1)+' 天';
+    b.setAttribute('aria-label',i>=cap?flavours[i]+'，'+b.dataset.opens+'上架':'装一个'+flavours[i]+'蛋糕')
+  });
+  progress()
+}
+function progress(){
+  const tag=$('#name');
+  tag.querySelector('.pips')?.remove();
+  if(!inShop())return;
+  const day=ShopPlan.today(shop);
+  const box=document.createElement('span');
+  box.className='pips';
+  box.innerHTML=day.list.map((_,i)=>'<i class="'+(i<shop.log.length?'served':i===shop.slot?'here':'')+'"></i>').join('');
+  box.setAttribute('aria-label','已接待 '+shop.log.length+' / '+day.list.length+' 次');
+  tag.append(box)
+}
+function startVisit(){
+  const {q,guest:g}=ShopPlan.mission(shop,pending);
+  guest=g;
+  if(q.kind==='collect')pending=null;
+  begin(q);
+  if(q.amend)speak('先按原单装好，客人还要确认哦。');
+  if(q.swap)speak('先搭一份，两种口味都要有。');
+  if(q.pay&&q.kind==='add')speak('每个 1 元，装好再算一共多少钱。')
+}
+function secondStep(q){
+  const current=counts.slice();
+  if(q.swapAgain){
+    previous.push(current);begin(q,true);
+    speak('总数不变，换一种搭配再送出。');return
+  }
+  begin(q);
+  if(q.subtotal){
+    counts=current;draw();speak('比对啦！留着这两盒，算算一共几个。')
+  }else speak('等一下！'+changeText()+'，其他不变。');
+  cat(true)
+}
+const stories=[
+  ['谢谢！野餐布上的点心够啦！','我去叫小兔一起野餐啦！'],
+  ['花茶泡好啦，就等这盒蛋糕！','我给朋友留了花园里最好的座位。','好喜欢这个新搭配！'],
+  ['大盒给哥哥，小盒给我。','这回两盒没有弄反！','谢谢你算得这么仔细！'],
+  ['多来的朋友也有点心啦！','这样刚刚好，一点也不浪费。','这份新单和客人名单对上啦！'],
+  ['剩下的我晚点来拿。','我去池塘边等小鸭！','谢谢你帮我留好，一个都没少！','大家都到齐啦！'],
+  ['花篮满啦，真好看！','三种口味都齐了！','多带两个去春游！','谢谢你配好最后一篮！']
+];
+function saleMessage(){
+  const plan=ShopPlan.today(shop);
+  if(!usesBasket(order))speak(stories[shop.day]?.[shop.slot]||'谢谢店长！'+plan.scene+'的点心有啦！');
+  if(order.swapAgain)speak('两种搭配一样多！我就要这一份。');
+  if(order.pay){
+    $('#split').textContent='找零 '+order.pay+' − '+order.total+' ＝ '+(order.pay-order.total)+' 元';
+    speak(['零钱正好，谢谢小店长！','这几张钱合起来刚刚好。','钱和蛋糕都收好啦！'][shop.slot%3])
+  }
+  progress();
+  $('#next').textContent=ShopPlan.last(shop)?'收店啦':pending&&plan.list[shop.slot+1][0]===pending.guest?'回来取货':'下一位客人';
+  if(ShopPlan.last(shop))speak(shop.day===7?'庆典开场啦，去领金爪招牌吧！':shop.day===1?'搭配换了，总数没变！收店吧。':shop.day===4?'口味和数量都对啦，收店吧！':'今天都送好啦，去看看收获吧！')
+}
+function nextVisit(){
+  if(!done||shopPanel.open||note.open)return;
+  if(ShopPlan.last(shop)){
+    ShopPlan.close(shop);openShop()
+  }else{
+    shop.slot++;startVisit()
+  }
+  rememberSoon()
+}
+function navigateStore(id){
+  for(const key of ['front','diary','family'])$('#'+key).hidden=key!==id;
+  $('#shopNav').hidden=id!=='front';
+  shopPanel.dataset.page=id;
+  shopPanel.scrollTop=0
+}
+function showFront(){
+  navigateStore('front');
+  const p=ShopPlan.today(shop),closed=shop.stage==='closing',final=closed&&shop.day===7;
+  const paused=shop.stage==='active';
+  const next=ShopPlan.today({...shop,day:shop.day+1});
+  const result=ShopPlan.totals(shop);
+  $('#dayHeading').textContent=dayLabel()+'  ·  '+(closed?'收店小记':paused?'营业中':'准备开店');
+  $('#headline').textContent=final?'金爪小店长':closed?'今天辛苦啦！':p.name;
+  $('#brief').textContent=closed?'接待 '+shop.log.length+' 次，送出 '+result.count+' 个蛋糕'+(result.cash?'，收了 '+result.cash+' 元。':'。'):p.goal;
+  const v=$('#visits');
+  v.classList.toggle('gifts',closed);
+  v.innerHTML=closed?'<span class="prize">'+pic(shop.day<6?cakes[shop.day+3]:'paw')+'<span>'+
+    (shop.day<6?flavours[shop.day+3]+'上架 · ':'')+'获得'+p.gift+'</span></span>':
+    p.list.map(([g],i)=>'<span class="'+(i<shop.log.length?'ready':i===shop.slot?'arriving':'')+'" aria-label="'+names[g]+(i<shop.log.length?'已招待':'')+'">'+pic(faces[g])+'</span>').join('');
+  const end=final?'八天都开过店啦！下次去市集吧。':(shop.day>=8?'下次 · ':'明天 · ')+next.name+'，选个招牌吧。';
+  $('#nextTip').textContent=closed?end:paused?'已接待 '+shop.log.length+' / '+p.list.length+' 次'+(pending?' · '+names[pending.guest]+'还有蛋糕在店里':' · '+flavours[shop.star]+'是招牌'):p.note;
+  const start=$('#startButtons');
+  start.innerHTML=closed?ShopPlan.choices(shop).map(k=>'<button data-star="'+k+'" class="pickStar" style="'+paint(k)+'">'+pic(cakes[k])+'<span>'+flavours[k]+'<small>做招牌</small></span></button>').join(''):
+    '<button class="action" id="startDay">'+(paused?'继续营业':'开门迎客')+'</button>';
+  if(closed){
+    start.insertAdjacentHTML('beforeend','<button id="restDay">休息一下</button>')
+  }
+  shopPanel.classList.toggle('finished',closed);
+  $('#shopSign').textContent=shop.day>=8||final?'金爪蛋糕店':'猫咪蛋糕店';
+  $('#startDay')?.focus({preventScroll:true})
+}
+function openShop(){
+  cancelDrag();clearMark();totalInput.blur();
+  if(note.open)note.close();
+  if(!shopPanel.open)shopPanel.showModal();
+  showFront()
+}
+function showCalendar(){
+  navigateStore('diary');
+  $('#calendar').innerHTML=ShopPlan.tasks.map((t,i)=>{
+    const row=shop.history.find(r=>r.day===i);
+    return '<div class="pageDay '+(row?'pastDay':i===shop.day?'today':'')+'">'+
+      '<strong>'+(i+1)+'</strong><span>'+t.name+'<small>'+(row?'送出 '+row.count+' 个':i===shop.day?'今天 · '+shop.log.length+'/'+t.list.length:t.gift)+'</small></span>'+
+      (row?' <b>✓</b>':'')+'</div>'
+  }).join('');
+  $('#stats').textContent='共接待 '+shop.visits+' 次  ·  送出 '+shop.delivered+' 个蛋糕'+(shop.sales?'  ·  收银 '+shop.sales+' 元':'')
+}
+$('#name').onclick=openShop;
+$('#returnShop').onclick=openShop;
+$('#diaryButton').onclick=showCalendar;
+$('#diaryBack').onclick=showFront;
+$('#freeButton').onclick=()=>{
+  shopPanel.close();$('#choose').click()
+};
+$('#startButtons').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.id==='restDay'){showCalendar();$('#stats').textContent+=storageOK?'。已自动保存，下次再选招牌。':'。请在家庭设置导出进度。';return}
+  if(b.dataset.star!==undefined){
+    // 先回到原柜台，再推进日期。单练中的半单仍在。
+    if(!inShop())switchMode('shop');
+    if(!ShopPlan.next(shop,Number(b.dataset.star)))return;
+    pending=null;startVisit();markMode();showFront();rememberSoon();return
+  }else{
+    if(!inShop())switchMode('shop');
+    if(shop.stage==='opening')shop.stage='active'
+  }
+  markMode();shopPanel.close();rememberSoon()
+};
+shopPanel.addEventListener('cancel',e=>{
+  if(shopPanel.dataset.page!=='front'){e.preventDefault();showFront();return}
+  if(inShop()&&shop.stage!=='active')e.preventDefault()
+});
+note.addEventListener('close',()=>{
+  if(!shopPanel.open&&!note.open&&inShop()&&shop.stage!=='active')openShop()
+});
+// 小店里每个蛋糕 1 元。选 1、2、5、10 元的零钱，各种正确组合都收。
+function openCash(coins){
+  tender=coins;cancelDrag();clearMark();totalInput.blur();
+  counter.classList.add('takingCash');$('#cashier').hidden=false;
+  $('#buyer').textContent=names[guest]+'递来 '+order.pay+' 元';
+  $('#req').innerHTML='<div class="ticket">'+order.flavors.map(k=>pic(cakes[k])).join('')+'一共 <b>'+order.total+'</b> 个蛋糕</div>';
+  $('#cashLine').textContent='应收 '+order.total+' 元';
+  $('#cashBill').textContent='收到 '+order.pay+' 元';
+  $('#due').textContent=order.pay+' − '+order.total+' ＝ ?';
+  renderCoins();speak('点下面的钱，放好要找给客人的零钱。')
+}
+function renderCoins(){
+  const tray=$('#moneyTray');
+  tray.innerHTML=tender.length?tender.map((n,i)=>'<button data-at="'+i+'" data-yuan="'+n+'" aria-label="拿回第 '+(i+1)+' 张，'+n+' 元">'+n+'<small> 元</small></button>').join(''):'<span>把要找的零钱放在这里</span>';
+  $('#undoMoney').disabled=!tender.length;
+  rememberSoon()
+}
+function cashHint(){
+  speak('从 '+order.total+' 数到 '+order.pay+'，中间还差多少元？')
+}
+$('#bank').onclick=e=>{
+  const b=e.target.closest('[data-money]');
+  if(!b||!tender||done)return;
+  if(tender.length>=16){speak('试试把几张小的换成一张大的。');return}
+  tender.push(+b.dataset.money);renderCoins();speak('点盘里的钱可以拿回来。')
+};
+$('#moneyTray').onclick=e=>{
+  const b=e.target.closest('[data-at]');
+  if(!b||!tender)return;
+  tender.splice(+b.dataset.at,1);renderCoins();speak('少放了一张，再数数看。')
+};
+$('#undoMoney').onclick=()=>{if(tender?.length){tender.pop();renderCoins()}};
+function payOut(){
+  if(!tender||done||note.open||shopPanel.open)return;
+  const change=Bakery.sum(tender),due=order.pay-order.total;
+  if(due!==change){
+    speak(!change?'先把零钱放进盘里。':change>due?'找多了，拿回一点吧。':'还差一点，数一数再添上。',true);cat(true);return
+  }
+  const receipt=Bakery.check(order,counts,answer,previous,sign);
+  if(receipt.error)return;
+  renderOrder();
+  finishSale(receipt)
+}
+$('#payOut').onclick=payOut;
+</script>
+<script>'use strict';
+// 只读检查，既不执行导入内容，也不把文件里的文字拼成页面。
+function validSave(s,B,P){
+  const int=(n,min=0,max=100000000)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+  const list=(a,n,f)=>Array.isArray(a)&&a.length<=n&&a.every(f);
+  const counts=(a,n)=>list(a,n,x=>int(x,0,10))&&a.length===n;
+  const text=t=>typeof t==='string'&&t.length<=80&&!/[<>\x00-\x1f]/.test(t);
+  const guest=i=>int(i,0,6);
+  const mode=m=>m==='shop'||m==='mix'||B.kinds.includes(m);
+  const kind=k=>k==='collect'||B.kinds.includes(k);
+  function recipe(q){
+    if(!q||!kind(q.kind)||!list(q.flavors,3,v=>int(v,0,8))||!int(q.total,2,20))return false;
+    const n=q.flavors.length;
+    if(n<2||new Set(q.flavors).size!==n||!list(q.given,n,v=>v===null||int(v,1,10))||q.given.length!==n)return false;
+    if(n===3&&!['missing','add'].includes(q.kind))return false;
+    if(q.pay!==undefined&&(![10,20].includes(q.pay)||q.pay<=q.total))return false;
+    if(['bill','subtotal','swap','swapAgain'].some(f=>q[f]!==undefined&&typeof q[f]!=='boolean'))return false;
+    if(q.amend&&(!Array.isArray(q.amend)||q.amend.length!==2||!int(q.amend[0],0,1)||!int(q.amend[1],-5,5)||q.kind!=='add'))return false;
+    if(q.stock&&!counts(q.stock,n))return false;
+    const [a,b]=q.given;
+    if(q.kind==='add')return q.given.every(Boolean)&&B.sum(q.given)===q.total;
+    if(q.kind==='missing')return q.given.at(-1)===null&&q.given.slice(0,-1).every(Boolean)&&int(q.total-B.sum(q.given),1,10);
+    if(q.kind==='compare')return !!a&&b===null&&int(q.delta,-9,9)&&!!q.delta&&int(a+q.delta,1,10)&&2*a+q.delta===q.total;
+    if(a!==null||b!==null)return false;
+    if(q.kind==='open')return q.total>=2;
+    if(!q.stock)return false;
+    if(q.kind==='change')return int(q.delta,-5,5)&&int(q.index,0,1)&&B.sum(q.stock)+q.delta===q.total&&int(q.stock[q.index]+q.delta,1,10);
+    if(!int(q.take,1,10)||!int(q.total-q.take,1,10))return false;
+    return B.sum(q.stock)+(q.kind==='collect'?q.take:0)===q.total
+  }
+  function desk(d){
+    if(!d||!recipe(d.order)||!guest(d.guest)||!list(d.queue,7,guest)||!list(d.deck,8,x=>B.kinds.includes(x)))return false;
+    const q=d.order,l=q.given.length;
+    const state=t=>t&&counts(t.counts,l)&&typeof t.answer==='string'&&/^[0-9]{0,2}$/.test(t.answer)&&
+      ['','+','-'].includes(t.sign)&&typeof t.choosing==='boolean'&&
+      (!['pickup','collect'].includes(q.kind)||t.counts.every((v,i)=>v<=q.stock[i])&&B.sum(q.stock)-B.sum(t.counts)<=10);
+    if(!state(d)||!list(d.historyStack,60,state)||typeof d.done!=='boolean'||!list(d.previous,10,ns=>counts(ns,2)&&ns.every(Boolean)&&B.sum(ns)===q.total))return false;
+    if(d.pending&&(!guest(d.pending.guest)||!int(d.pending.wait,0,2)||!recipe(d.pending.ticket)||d.pending.ticket.kind!=='collect'))return false;
+    if(d.tender!==null&&(!q.pay||d.done||!list(d.tender,16,i=>[1,2,5,10].includes(i))))return false;
+    if(d.done||d.tender){
+      const history=d.done&&q.kind==='open'?d.previous.slice(0,-1):d.previous;
+      if(B.check(q,d.counts,d.answer,history,d.sign).error)return false
+    }
+    return true
+  }
+  try{
+    if(!s||s.version!==1||!mode(s.mode)||!s.desks||!s.desks[s.mode]||!Object.entries(s.desks).every(([k,d])=>mode(k)&&desk(d)))return false;
+    if(!list(s.slips,6,r=>guest(r.guest)&&[r.title,r.front,r.back,r.caption].every(text)))return false;
+    const x=s.shop;
+    if(!x||![x.seed,x.day,x.slot,x.visits,x.delivered,x.sales].every(v=>int(v))||!int(x.star,0,P.limit(x)-1))return false;
+    if(!['opening','active','closing'].includes(x.stage)||x.slot>=P.today(x).list.length)return false;
+    if(!list(x.log,6,r=>guest(r.guest)&&kind(r.kind)&&int(r.count,1,20)&&int(r.cash,0,20)))return false;
+    if(!list(x.history,16,r=>int(r.day)&&int(r.star,0,8)&&int(r.count,1,120)&&int(r.cash,0,120)))return false;
+    const h=s.desks.shop;
+    if(!h)return !x.day&&!x.slot&&!x.log.length&&x.stage==='opening';
+    if(x.log.length!==x.slot+Number(h.done)||x.stage==='closing'&&(!P.last(x)||!h.done))return false;
+    if(x.stage==='opening'&&(h.done||x.slot))return false;
+    const visit=P.today(x).list[x.slot];
+    if(visit[0]!==h.guest||h.order.flavors.some(k=>k>=P.limit(x)))return false;
+    if(P.today(x).list.slice(x.slot+1).some(r=>/collect/i.test(r[1]))&&!h.pending&&!(h.order.kind==='pickup'&&!h.done))return false;
+    return true
+  }catch{return false}
+}
+if(typeof module!=='undefined'&&module.exports)module.exports=validSave;
+</script>
+<script>'use strict';
+const STORE='cake-shop-v1',BEFORE='cake-before-import-v1';
+let storageOK=true,saving=false,queued=false,interrupted=false,unsavedFile=null;
+function progressData(){
+  const allDesks=Object.fromEntries(desks);
+  allDesks[mode]=currentDesk();
+  return {version:1,shop,mode,desks:allDesks,slips,music:state.music}
+}
+function noticeStorage(){
+  const s=interrupted?'另一页有新进度。这里已暂停保存，请关闭重复窗口，再打开小店。':storageOK?'已自动保存在这台设备。换设备、清理网站数据或移除应用前，请先导出。':'设备存储不可用或进度异常。请先导出进度，避免丢失。';
+  $('#storageText').textContent=s;
+  $('#name').classList.toggle('saveAlert',!storageOK||interrupted);
+  $('#familyButton').classList.toggle('saveAlert',!storageOK||interrupted)
+}
+function remember(){
+  if(!saving||interrupted)return;
+  try{
+    const next=progressData();
+    if(!validSave(next,Bakery,ShopPlan))throw Error('进度未通过检查');
+    const packed=JSON.stringify(next);
+    if(localStorage.getItem(STORE)!==packed)localStorage.setItem(STORE,packed);
+    storageOK=true
+  }catch{storageOK=false}
+  noticeStorage()
+}
+function rememberSoon(){
+  if(!saving||queued)return;
+  queued=true;
+  queueMicrotask(()=>{queued=false;remember()})
+}
+function restore(data,requested=''){
+  saving=false;
+  shop=data.shop;slips.splice(0,slips.length,...data.slips);desks.clear();
+  Object.entries(data.desks).forEach(([k,v])=>desks.set(k,v));
+  mode=data.mode;
+  const current=desks.get(mode);
+  desks.delete(mode);
+  restoreDesk(current);
+  if(requested&&requested!==mode)switchMode(requested);
+  saving=true
+}
+function startGame(){
+  const requested=location.hash.slice(1);
+  let snapshot=null,bad=false;
+  try{
+    const source=localStorage.getItem(STORE);
+    if(source){
+      snapshot=JSON.parse(source);
+      if(!validSave(snapshot,Bakery,ShopPlan)){bad=true;snapshot=null}
+    }
+  }catch{bad=true}
+  if(snapshot)restore(snapshot,requested);
+  else if(inShop())startVisit();else begin();
+  if(bad){
+    storageOK=false;
+    // 保留无法识别的旧数据，直到家长主动导入。
+    saving=false;noticeStorage()
+  }else{saving=true;remember()}
+  if(inShop()&&(shop.stage!=='active'||location.protocol==='https:'&&typeof navigator.serviceWorker!=='undefined'&&!navigator.serviceWorker.controller))openShop();
+  if(bad)openFamily();
+  setupInstall()
+}
+function openFamily(){
+  if(!shopPanel.open)openShop();
+  navigateStore('family');
+  noticeStorage();installText();
+  $('#confirmImport').hidden=true;
+  unsavedFile=null;
+  try{$('#rollback').hidden=!localStorage.getItem(BEFORE)}catch{$('#rollback').hidden=true}
+}
+$('#familyButton').onclick=openFamily;
+$('#familyBack').onclick=showFront;
+$('#exportSave').onclick=()=>{
+  const data=progressData();
+  if(!validSave(data,Bakery,ShopPlan)){$('#storageText').textContent='当前进度不完整，暂时不能导出。';return}
+  const output=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=output;a.download='蛋糕店进度-第'+(shop.day+1)+'天.save.json';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(output),30000);
+  $('#storageText').textContent='请把进度文件存到“文件”里，留给下次恢复。'
+};
+$('#importSave').onclick=()=>{$('#restoreFile').value='';$('#restoreFile').click()};
+function prepareImport(text){
+  let candidate;
+  try{candidate=JSON.parse(text)}catch{}
+  if(!validSave(candidate,Bakery,ShopPlan)){
+    $('#confirmImport').hidden=true;unsavedFile=null;
+    $('#storageText').textContent='这份文件无法识别，原有进度没有改变。';return
+  }
+  unsavedFile=candidate;
+  $('#confirmImport').hidden=false;
+  $('#storageText').textContent='文件里是第 '+(candidate.shop.day+1)+' 天，共接待 '+candidate.shop.visits+' 次。要替换本机进度吗？可撤回一次。'
+}
+$('#restoreFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{prepareImport(file.size<=300000?await file.text():'')}catch{prepareImport('')}
+};
+$('#rollback').onclick=()=>{try{prepareImport(localStorage.getItem(BEFORE))}catch{prepareImport('')}};
+$('#rejectImport').onclick=openFamily;
+$('#acceptImport').onclick=()=>{
+  if(!unsavedFile)return;
+  try{
+    const old=localStorage.getItem(STORE);
+    if(old)localStorage.setItem(BEFORE,old);
+    localStorage.setItem(STORE,JSON.stringify(unsavedFile))
+  }catch{$('#storageText').textContent='没有足够的存储空间，原进度不变。';return}
+  interrupted=false;storageOK=true;
+  if(typeof unsavedFile.music==='boolean'){state.music=unsavedFile.music;save();musicIcon();audio()}
+  restore(unsavedFile);markMode();unsavedFile=null;remember();
+  if(inShop())showFront();else shopPanel.close()
+};
+window.addEventListener('pagehide',remember);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()});
+window.addEventListener('storage',e=>{
+  if(e.key===STORE&&saving&&e.newValue!==JSON.stringify(progressData())){
+    interrupted=true;noticeStorage()
+  }
+});
+</script>
+<script>'use strict';
+const isPWA=true,gameVersion='1.0.1';
+const onlinePreview=location.hostname.endsWith('.github.io');
+let reg,offlineLabel='准备中',detail='',updating=false,waiting=null,lastCheck=0;
+function installText(){
+  const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  const title='猫咪蛋糕店  v'+gameVersion+'  ·  '+offlineLabel;
+  const tip=onlinePreview?'手机试玩的进度只保存在本机。回家后可以先导出，再到 iPad 主屏幕应用里导入。':isPWA?(standalone?'在主屏幕中看到「可离线」后，关闭 Wi-Fi，再重新打开试一单。':'iPad 请用 Safari 分享到主屏幕。添加后，保持联网，从新图标再打开一次。'):'这是单文件版。iPad 安装请使用 Mac 提供的家庭网址。';
+  $('#homeText').textContent=title+'\n'+(detail?(onlinePreview?detail.replaceAll('家庭 Wi-Fi','网络').replaceAll('家庭服务器','试玩网站').replaceAll('家庭版本','试玩版本').replaceAll('打开 Mac 上的家庭服务后',''):detail)+'\n':'')+tip;
+  $('#netMark').textContent=isPWA?offlineLabel:'';
+  $('#checkUpdate').hidden=!isPWA;
+  $('#checkUpdate').textContent=waiting?'保存并更新':'检查更新'
+}
+function workerMessage(worker,type){
+  return new Promise((resolve,reject)=>{
+    const channel=new MessageChannel();
+    const timer=setTimeout(()=>{channel.port1.close();reject(Error('响应超时'))},8500);
+    channel.port1.onmessage=e=>{
+      clearTimeout(timer);channel.port1.close();resolve(e.data)
+    };
+    worker.postMessage(type,[channel.port2])
+  })
+}
+async function verifyOffline(repair=false){
+  const control=navigator.serviceWorker?.controller;
+  if(!control)return false;
+  try{
+    let r=await workerMessage(control,'STATUS');
+    if(!r.ready&&repair&&await workerMessage(control,'REPAIR'))r=await workerMessage(control,'STATUS');
+    offlineLabel=r.ready?'可离线':'未备齐';
+    if(!r.ready)detail='保持家庭服务器开启，点检查更新补齐资源。';
+    else if(r.version!==gameVersion)detail='已有新版，退出再打开即可使用。';
+    installText();return r.ready
+  }catch{return false}
+}
+function announce(worker){
+  if(!worker||!navigator.serviceWorker.controller||worker===navigator.serviceWorker.controller)return;
+  waiting=worker;
+  detail='新版已备好。可以现在保存并更新，也可以稍后再用。';
+  $('#updateText').textContent='小店有新版，已保留进度';
+  $('#updateHint').hidden=false;
+  installText()
+}
+function observe(worker){
+  if(!worker)return;
+  worker.addEventListener('statechange',()=>{
+    if(worker.state==='installed'&&navigator.serviceWorker.controller)announce(worker);
+    if(worker.state==='activated'){detail='';verifyOffline()}
+    if(worker.state==='redundant'&&offlineLabel!=='可离线'){
+      offlineLabel='未备齐';detail='离线资源下载中断，请在家里点检查更新。';installText()
+    }
+  })
+}
+async function checkInstall(manual=false){
+  if(!isPWA||!navigator.serviceWorker||!window.isSecureContext)return;
+  lastCheck=Date.now();
+  if(manual){detail='正在检查家庭版本…';installText()}
+  const had=await verifyOffline();
+  try{
+    if(!reg){
+      reg=await navigator.serviceWorker.getRegistration('./');
+      if(!reg)reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+      reg.addEventListener('updatefound',()=>observe(reg.installing));
+      observe(reg.installing);
+      navigator.serviceWorker.ready.then(async ready=>{
+        if(ready.active)await verifyOffline(true);
+        if(ready.waiting)announce(ready.waiting)
+      })
+    }
+    if(reg.waiting){announce(reg.waiting);return}
+    if(reg.active&&!reg.installing&&navigator.onLine){
+      await reg.update();
+      if(manual&&!reg.installing&&!reg.waiting){
+        detail='已经是当前家庭版本。';await verifyOffline(true)
+      }
+    }else if(!navigator.onLine&&manual)detail='当前离线，回到家里再检查更新。'
+  }catch{
+    if(!had&&!(await verifyOffline()))offlineLabel='未备齐';
+    if(manual||offlineLabel!=='可离线')detail=had?'暂时连不到家庭服务器，可以继续玩。':'请连上家庭 Wi-Fi，打开 Mac 上的家庭服务后重试。'
+  }finally{installText()}
+}
+function applyUpdate(){
+  if(!waiting||updating)return;
+  remember();
+  if(!storageOK||interrupted){
+    detail='请先导出进度，并关闭重复窗口。';installText();return
+  }
+  updating=true;
+  $('#updateHint').hidden=true;
+  waiting.postMessage('APPLY')
+}
+function setupInstall(){
+  if(!isPWA){offlineLabel='单文件';installText();return}
+  if(!navigator.serviceWorker||!window.isSecureContext){
+    offlineLabel='未就绪';detail='安装需要受信任的家庭 HTTPS 网址。';installText();return
+  }
+  installText();
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(updating){remember();location.reload();return}
+    waiting=null;$('#updateHint').hidden=true;detail='';verifyOffline()
+  });
+  $('#upgrade').onclick=applyUpdate;
+  $('#later').onclick=()=>$('#updateHint').hidden=true;
+  $('#checkUpdate').onclick=()=>waiting?applyUpdate():checkInstall(true);
+  window.addEventListener('online',()=>checkInstall());
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&Date.now()-lastCheck>60000)checkInstall()
+  });
+  checkInstall()
+}
+</script>
+<script>musicIcon();startGame();</script>
+</html>
