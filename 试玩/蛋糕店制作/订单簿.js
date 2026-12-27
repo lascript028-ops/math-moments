@@ -2,12 +2,33 @@
 // 只保存最近六张已完成小票。分两次取货的订单合并为一张。
 const slips=[];
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+// 把孩子真正算过的两步放在正面，翻过来再看另一种关系或找零。
+function writtenSteps(q){
+  const route=selectedPath();
+  if(q.swapAgain&&previous.length){
+    const line=ns=>ns.join(' ＋ ')+' ＝ '+q.total;
+    return ['原来 '+line(previous[0]),'现在 '+line(counts)]
+  }
+  if(bySlip)return [q.total+' − '+q.take+' ＝ '+middle, q.take+' ＋ '+middle+' ＝ '+answer];
+  if(route)return [Bakery.format(route.first)+' ＝ '+middle,Bakery.format(Bakery.resolveStep(route,middle))+' ＝ '+answer];
+  if(q.compared){
+    const [a,b]=q.given;
+    return [Bakery.format([a,q.compared>0?'+':'-',Math.abs(q.compared)])+' ＝ '+b,
+      Bakery.format([a,'+',b])+' ＝ '+q.total]
+  }
+  return null
+}
 function keepSlip(q,ns,bill){
   if(q.kind==='pickup')return;
+  const steps=writtenSteps(q);
   let link=Bakery.related(q,ns);
+  if(q.pay)link={caption:'找给客人的零钱（元）',line:q.pay+' − '+q.total+' ＝ '+(q.pay-q.total)};
+  else if(q.compared)link={caption:'两种相差几个',line:Math.max(...ns)+' − '+Math.min(...ns)+' ＝ '+Math.abs(q.compared)};
+  else if(steps&&q.given.length===3)link={caption:'三盒合起来',line:bill.line};
+  const kind=q.kind==='collect'?'pickup':q.compared?'compare':q.kind;
   slips.unshift({
-    guest,front:bill.line,back:q.pay?q.pay+' − '+q.total+' ＝ '+(q.pay-q.total):link.line,caption:q.pay?'找给客人的零钱（元）':link.caption,
-    title:Bakery.menu[q.kind==='collect'?'pickup':q.kind][0]
+    guest,...(seal||q.tag?{seal:seal||q.tag}:{}),...(steps?{first:steps[0]}:{}),
+    front:steps?steps[1]:bill.line,back:link.line,caption:link.caption,title:Bakery.menu[kind][0]
   });
   if(slips.length>6)slips.pop()
 }
@@ -15,7 +36,8 @@ function fillSlips(){
   const list=$('#receipts');
   list.innerHTML=slips.map((s,i)=>
     '<button class="receipt" aria-pressed="false" data-slip="'+i+'">'+
-    '<div class="ticketHead">'+pic(faces[s.guest])+'<span>'+names[s.guest]+' · '+escapeText(s.title)+'</span></div>'+
+    '<div class="ticketHead">'+pic(faces[s.guest])+'<span>'+names[s.guest]+' · '+escapeText(s.title)+'</span>'+(s.seal?stickerPic(s.seal):'')+'</div>'+
+    (s.first?'<div class="firstCalc">'+escapeText(s.first)+'</div>':'')+
     '<div class="calculation">'+escapeText(s.front)+'</div></button>'
   ).join('');
   $('#paperNote').textContent=slips.length?'点小票翻面，看看另一道算式。':'一笔生意做完，就会留下一张小票。';
@@ -48,13 +70,14 @@ function showBook(archive){
 $('#ordersTab').onclick=()=>showBook(false);
 $('#receiptsTab').onclick=()=>showBook(true);
 $('#choose').onclick=()=>{
+  if(replayHome){openShop();return}
   $('#returnShop').textContent=inShop()?'我的店':'继续开店';
-  cancelDrag();
+  cancelSlide();cancelDrag();
   all('[data-mode]').forEach(b=>{
     const key=b.dataset.mode;
     const stored=desks.get(key);
     b.setAttribute('aria-pressed',key===mode);
-    b.classList.toggle('parked',!!stored&&(!stored.done&&(stored.historyStack.length||stored.answer||stored.sign)||stored.pending))
+    b.classList.toggle('parked',!!stored&&(!stored.done&&(stored.historyStack.length||stored.answer||stored.sign||stored.middle||stored.pair)||stored.pending))
   });
   showBook(false);
   note.showModal()

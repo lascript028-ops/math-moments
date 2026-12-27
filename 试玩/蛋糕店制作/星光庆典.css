@@ -1,0 +1,169 @@
+/* 星光庆典。奖章和伙伴留在左边，右边只显示当前要做的事。 */
+#shop:has(.celebrating:not([hidden])){width:88cqw;border-color:#b97431;box-shadow:0 .45cqw #7d401d,0 0 0 .21cqw #ffdf87,0 2.3cqw 7cqw #35132dae}
+#shop:has(.celebrating:not([hidden]))::backdrop{background:#18132cc7;backdrop-filter:blur(.9cqw)}
+#front.celebrating{grid-template-columns:46% 54%;background:#fff8e1;min-height:43cqw;--p:1cqw}
+#ceremony{position:relative;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,#469c95,#225576 53%,#152745 92%)}
+#ceremony:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 2cqw #2c103e52;pointer-events:none}
+.perfect #ceremony{background:radial-gradient(ellipse at 50% 56%,#ffbc64 0%,#a35677 46%,#453275 72%,#201f4c 100%)}
+.skyDots,.lamps,#burst{position:absolute;inset:0;width:100%;pointer-events:none}
+.skyDots{background:radial-gradient(circle at 39% 74%,#fff9cf 0 1px,transparent 1.5px) 0 0/13% 17%,radial-gradient(circle at 11% 16%,#ffee956b 0 .16cqw,transparent .29cqw) 0 0/18% 23%,radial-gradient(circle at 58% 39%,#dbfffa5e 0 .21cqw,transparent .39cqw) 0 0/23% 29%}
+.lamps{height:24%;filter:drop-shadow(0 0 .4cqw #fdb760)}
+.partyBox{position:relative;width:100%;aspect-ratio:1;isolation:isolate}
+.partyBox>*{position:absolute}
+.rays{inset:-7%;background:repeating-conic-gradient(from 14deg,#fff5a831 0deg 9deg,transparent 10deg 22.5deg);mask-image:radial-gradient(closest-side,#0009 40%,transparent 97%);border-radius:50%}
+.halo,.partyRibbon,.partyFriends{inset:0;width:100%;pointer-events:none}
+.partyFriends .pic{position:absolute;filter:drop-shadow(0 3px 3px #270e3d52);transform-origin:bottom}
+.partyFriends .pic.bunny{bottom:25%;left:1%;width:32%;rotate:-7deg}
+.partyFriends .pic.bear{bottom:24%;right:1%;width:32%;rotate:7deg}
+.partyFriends .pic.paw{bottom:26%;left:20%;width:60%}
+.partyRibbon{filter:drop-shadow(0 .43cqw .23cqw #381d3385)}
+#goldCrown{width:18%;top:7.85%;left:41%;rotate:6deg;filter:drop-shadow(0 .16cqw .13cqw #7c3f27a3)}
+#honor{width:36%;aspect-ratio:1;bottom:22.05%;left:32%;filter:drop-shadow(0 .31cqw .18cqw #66272485);border-radius:50%}
+#honor svg{display:block;position:absolute;width:56.94%;left:21.53%;top:21.53%}
+.perfect .pawPrint{visibility:hidden}
+#goldScore{position:absolute;left:0;width:100%;top:34%;color:#9c391f;font-family:"Arial Rounded MT Bold",sans-serif;font-size:calc(2.72 * var(--p));line-height:1.4;text-shadow:0 .1em #fffeae}
+#awardName{top:75.85%;transform:translateY(-50%);pointer-events:none;font-size:calc(3.78 * var(--p));line-height:1.47;left:0;width:100%;text-align:center;letter-spacing:.09em;text-indent:.09em;color:#fff6be;text-shadow:0 .08em #811f1c}
+#burst{height:100%;overflow:hidden}
+#burst i{position:absolute;width:2.7%;height:.73%;border-radius:3em;box-shadow:0 0 .6cqw #ffd284}
+#front.celebrating #notice,#scoreEntry{background:radial-gradient(ellipse at 52% 30%,#fffef3,#fff4d4 96%);text-align:center;justify-content:center}
+#front.celebrating #notice{padding:2.4cqw 1.6cqw;gap:1.03cqw}
+#front.celebrating #dayHeading{background:transparent;color:#ac4827;line-height:1.3}
+#front.celebrating #dayHeading:before,#front.celebrating #dayHeading:after{content:"✦";display:inline-block;margin:0 .5em;color:#cf8428}
+#front.celebrating #headline{font-size:calc(4.04 * var(--p));color:#75371e;padding:0 .12em;outline:none;line-height:1.36;letter-spacing:0}
+#front.perfect #headline{color:#963726}
+#front.celebrating #brief{font-size:calc(1.91 * var(--p));max-width:none}
+#examCard{margin:.26em 0 .23em;width:94%;border:.11em solid #ddaa6a;box-shadow:inset 0 0 0 .17em #fffdf0,0 .18em #edce95;border-radius:1.06em;padding:.81em 1em;font-size:calc(1.83 * var(--p));background:#ffebba;color:#703721}
+#examTitle{font-size:1.25em;display:block;color:#843419}
+#shop #examText{margin:.25em auto .61em;line-height:1.42;text-wrap:balance;font-weight:600}
+#examButtons,.scoreActions{display:flex;justify-content:center;gap:.79em;align-items:stretch}
+#examButtons>*,#prizeBack,.scoreActions>*,#scoreKeys button,#seePrize{min-height:2.67em;display:inline-flex;align-items:center;justify-content:center;border-radius:.73em;line-height:1.15;font-size:calc(2.05 * var(--p));padding:.42em .97em;text-decoration:none;touch-action:manipulation;cursor:pointer}
+#examButtons>*,.scoreActions>*{flex:1}
+#getPaper,#prizeBack,#cancelScore,#editScore,#scoreKeys button{color:#734126;background:#fff9e9;border:.09em solid #daaa65;box-shadow:0 .17em #bc8242}
+#getPaper svg{width:1.18em;margin-right:.27em}
+#getPaper:focus-visible{outline:.16em solid #0c726e}
+#examAlert{display:block;margin-top:.62em;line-height:1.37;color:#943421}
+#prizeBack{margin:.63em auto 0}
+#seePrize{gap:.33em;font-size:calc(1.95 * var(--u));padding:.31em .9em;min-height:2.19em;border-radius:1.7em;color:#86411a;background:#ffe9a9;border:.1em solid #d59345;box-shadow:0 .13em #bb692f}
+#seePrize svg{width:1.38em}
+#scoreEntry{display:grid;place-items:center;grid-template-columns:100%;padding:1.64cqw;font-size:calc(1.89 * var(--p))}
+#scoreEntry label,#checkScore h2{font-size:1.36em;margin:0}
+#writeScore,#checkScore{width:88%}
+#scoreBox{font-size:1.19em;display:flex;align-items:center;justify-content:center;gap:.45em;margin:.48em auto .33em}
+#testScore{appearance:none;user-select:text;-webkit-user-select:text;text-align:center;width:4.4em;line-height:1.39;background:#e8f5e5;border:.07em solid #248165;color:#11654f;font:inherit;font-size:1.68em;font-variant-numeric:tabular-nums;border-radius:.4em;padding:.07em .2em}
+#testScore:focus{outline:.08em solid #29a57b;outline-offset:.04em}
+#testScore[aria-invalid=true]{border-color:#bd5537;outline-color:#bd5537;background:#fff6e9}
+#scoreHint{color:#206349}
+#scoreHint.invalid{color:#ab3c22}
+#scoreKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:.53em;margin:.56em auto .89em}
+#scoreKeys button{font-size:1.32em;min-height:1.93em;padding:.13em;background:#ffe9b4;border-radius:.42em;box-shadow:0 .13em #bc8242,inset 0 .12em #fff7d4}
+#scoreKeys button:nth-child(10),#scoreKeys button:last-child{font-size:.98em;background:#ffe0c1}
+#checkScore b{display:block;color:#993923;margin:.32em 0;font-size:3em}
+#checkScore .scoreActions{margin-top:1.8em}
+@media(prefers-reduced-motion:no-preference){
+  .celebrating .partyFriends .pic{animation:greetWinner .54s .08s cubic-bezier(.22,1.56,.42,.99) backwards}
+  .celebrating .partyFriends .paw{animation-delay:.17s}
+  .celebrating .partyRibbon,.celebrating #awardName{animation:ribbonUp .4s .31s ease-out backwards}
+  .celebrating .halo{animation:glow 1.68s ease-in-out 2}
+  .celebrating #examCard{animation:revealPaper .28s .51s ease-out backwards}
+  @keyframes greetWinner{from{transform:translateY(34%) scale(.62);opacity:0}}
+  @keyframes ribbonUp{from{translate:0 8%;scale:.84;opacity:0}}
+  @keyframes glow{50%{filter:drop-shadow(0 0 .53cqw #ffeda2);opacity:.69}}
+  @keyframes revealPaper{from{transform:translateY(.32em);opacity:.1}}
+}
+@media(max-aspect-ratio:1/1){
+  #front.celebrating{--p:1.55cqw}
+  #ceremony{height:38cqw}
+  .partyBox{width:44cqw}
+  #front.celebrating #notice{padding:1.72cqw 2.63cqw 2.54cqw;gap:1.19cqw}
+  #awardName{font-size:4.05cqw}
+  #goldScore{font-size:3cqw}
+  #scoreEntry{padding:2.95cqw}
+  #writeScore,#checkScore{width:83%}
+  #examCard{width:91%}
+}
+@media(max-width:600px) and (orientation:portrait){
+  #shop:has(.celebrating:not([hidden])){width:94cqw}
+  #front.celebrating{--p:2.12cqw}
+  #ceremony{height:58cqw}
+  .partyBox{width:66cqw}
+  #awardName{font-size:6.08cqw}
+  #goldScore{font-size:4.40cqw}
+  #front.celebrating #notice{padding:2.72cqw 2.06cqw 3.56cqw;gap:1.8cqw}
+  #examCard{width:96%;padding:.73em .62em}
+  #front.celebrating #nextTip{font-size:3.91cqw}
+  #scoreEntry{padding:3.65cqw 1.5cqw 4.24cqw}
+  #writeScore,#checkScore{width:92%}
+  #scoreKeys button{min-height:2.1em}
+  #seePrize{font-size:4.17cqw}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:7/10){
+  #ceremony{height:32cqw}
+  .partyBox{width:37.6cqw}
+  #awardName{font-size:3.45cqw}
+  #goldScore{font-size:2.5cqw}
+  #front.celebrating{--p:1.42cqw}
+  #front.celebrating #notice{padding:1.6cqw;gap:.78cqw}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:9/10){
+  #front.celebrating{display:grid;grid-template-columns:41% 59%;--p:1.27cqw}
+  #ceremony{height:auto}
+  .partyBox{width:100%}
+  #awardName{font-size:3.22cqw}
+  #goldScore{font-size:2.32cqw}
+  #front.celebrating #startButtons{gap:.69cqw}
+  #front.celebrating .pickStar{font-size:2.47cqw;padding:.8cqw .98cqw}
+  #front.celebrating .pickStar small{font-size:1.93cqw}
+  #front.celebrating .pickStar .pic{width:5.4cqw}
+  #front.celebrating #restDay{font-size:2.03cqw}
+}
+@media(max-width:600px) and (orientation:portrait) and (min-aspect-ratio:11/20) and (max-aspect-ratio:7/10){
+  #ceremony{height:36cqw}
+  .partyBox{width:41.5cqw}
+  #awardName{font-size:3.84cqw}
+  #goldScore{font-size:2.77cqw}
+  #front.celebrating #notice{padding:1.85cqw;gap:1.14cqw}
+  #scoreEntry{padding-block:2.25cqw 3.13cqw}
+}
+@media(max-width:600px) and (orientation:portrait) and (min-aspect-ratio:7/10) and (max-aspect-ratio:9/10){
+  #front.celebrating{--p:1.93cqw}
+  #front.celebrating #notice{padding:1.78cqw;gap:.98cqw}
+  #scoreEntry{padding-block:2.1cqw 2.66cqw}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #shop:has(.celebrating:not([hidden])){width:96cqw}
+  #front.celebrating{--p:1.17cqw;grid-template-columns:42% 58%}
+  #front.celebrating #notice{padding:1.43cqw;gap:.74cqw}
+  #front.celebrating #dayHeading{font-size:2.25cqw}
+  #front.celebrating #nextTip,#front.celebrating .pickStar,#front.celebrating #restDay{font-size:2.24cqw}
+  #front.celebrating .pickStar small{font-size:1.9cqw}
+  #scoreEntry{padding:1.65cqw}
+  #scoreKeys{gap:.39em;margin:.45em 0 .7em}
+  #scoreKeys button{min-height:1.87em}
+  #awardName{font-size:3.69cqw}
+  #goldScore{font-size:2.7cqw}
+}
+@media(max-width:600px) and (min-aspect-ratio:9/10) and (orientation:portrait){
+  #shop:has(.celebrating:not([hidden])){width:96vw}
+  #front.celebrating{grid-template-columns:40% 60%;--p:1.26vw}
+  #front.celebrating #notice{padding:2.5vw 1vw;gap:1.46vw}
+  #awardName{font-size:3.49vw}
+  #goldScore{font-size:2.57vw}
+  #front.celebrating .pickStar{font-size:2.52vw;padding:1.12vw 1.08vw}
+  #front.celebrating .pickStar small{font-size:2.08vw}
+  #front.celebrating .pickStar .pic{width:5.65vw}
+  #front.celebrating #restDay{font-size:2.24vw}
+  #scoreEntry{padding-block:3.6vw}
+  #writeScore,#checkScore{width:94%}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #examButtons>*,.scoreActions>*,#prizeBack{min-height:max(2.67em,34px)}
+  #scoreKeys button{min-height:max(1.87em,32px)}
+}
+
+/* 已获称号的小店保留重交入口，把下一步的重点放回市集。 */
+#front.perfect #examCard{background:linear-gradient(110deg,#ffeac3,#fff5d9,#ffe6b5);border-color:#db9e45}
+#front.perfect #examTitle{color:#8f361f}
+#front.perfect #examText{font-weight:700}
+#front.perfect #examButtons>*{background:transparent;border:.09em solid #ce9c60;box-shadow:none;color:#734126;font-size:calc(1.88 * var(--p));padding:.37em .61em}
+#front.perfect .pickStar{border-color:#277655;box-shadow:0 .29cqw #26725a}
+#front.perfect #prizeBack{background:#277861;color:#fff7dc;border-color:#195a4a;box-shadow:0 .15em #195a4a}

@@ -7,9 +7,15 @@ import json
 import re
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.0.2'
+VERSION = '1.0.3'
 CODE = {
     'BOOK': '订单簿.js', 'BOOKSTYLE': '小票.css', 'IPAD': '平板.css', 'RULES': '订单规则.js',
+    'FLOWSTYLE': '柜台流程.css', 'MOVES':'拖放.js', 'PACK': '装盒.js', 'GIFTS':'封盒.js', 'BAKESTYLE':'点心柜台.css',
+    'PASS':'柜台动作.js','PASSSTYLE':'柜台动作.css',
+    'GALA':'星光庆典.js','GALASTYLE':'星光庆典.css','GALAART':'星光舞台.html',
+    'SCENE':'客人点单.js', 'SCENESTYLE':'客人点单.css',
+    'PAIRING':'搭配.js', 'PAIRSTYLE':'搭配.css',
+    'HANDSON':'动手摆.js', 'HANDSTYLE':'小店长.css',
     'PLAY': '柜台交互.js', 'COACH': '粥粥提示.js', 'PLAN': '开店计划.js', 'CAREER': '营业.js',
     'MOBILE': '手机.css', 'SHOPSTYLE': '开店.css', 'VALID': '存档检查.js', 'LOCAL': '进度.js', 'INSTALL': '离线安装.js'
 }
@@ -18,6 +24,7 @@ ASSETS = {
     'EXTRA': 'flavors.webp', 'GUESTS': 'friends.webp', 'WINDOW': 'window.webp'
 }
 ICONS = [180, 192, 512]
+PAPER = HERE.parents[1] / 'output' / 'pdf' / '猫咪蛋糕店-通关试卷.pdf'
 META = """<meta name="theme-color" content="#fff3d4">
 <meta name="apple-mobile-web-app-title" content="猫咪蛋糕店">
 <meta name="mobile-web-app-capable" content="yes">
@@ -45,6 +52,11 @@ def website(version=VERSION, standalone=False):
     html = read('柜台.html')
     for tag, name in CODE.items():
         html = html.replace('@@' + tag + '@@', read(name))
+    # 学生卷可以在断网时领取，答案只保留在单独的家长页。
+    paper = PAPER.read_bytes()
+    if not paper.startswith(b'%PDF-') or not paper.rstrip().endswith(b'%%EOF'):
+        raise ValueError('通关试卷不是有效的 PDF 文件')
+    html = html.replace('@@PAPER@@', base64.b64encode(paper).decode('ascii'))
     html = html.replace('@@PWAHEAD@@', '' if standalone else META)
     html = html.replace('@@VERSION@@', version)
     files = {}

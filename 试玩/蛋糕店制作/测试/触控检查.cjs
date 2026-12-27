@@ -30,27 +30,30 @@ const file=process.argv[2]||path.join(__dirname,'../../猫咪蛋糕店/index.htm
    for(const [width,height] of [[810,1080],[1080,770]]){
      await p.setViewportSize({width,height});await p.waitForTimeout(200);
      await p.evaluate(()=>begin({kind:'add',flavors:[2,3,4],given:[8,5,3],total:16}));
+     await tap('[data-term="0"]');await tap('[data-term="1"]');
+     await tap('[data-k="1"]');await tap('[data-k="3"]');await tap('#checkAnswer');
+     await tap('[data-k="1"]');await tap('[data-k="6"]');await tap('#checkAnswer');
      const five='[data-five="0"]', flavor='[data-add="2"]';
      await tap(five);assert.deepEqual(await count(),[5,0,0]);
      await tap('#undo');assert.deepEqual(await count(),[0,0,0]);
      await fast(five,3);assert.deepEqual(await count(),[10,0,0]);
      await tap('#undo');assert.deepEqual(await count(),[5,0,0]);
      await fast(flavor,3);assert.deepEqual(await count(),[8,0,0]);
-     await drag('[data-pos="0"]','#stock');assert.deepEqual(await count(),[7,0,0]);
+     await drag('[data-pos="0"]','.tools');assert.deepEqual(await count(),[7,0,0]);
      await drag(flavor,'.box',true);assert.deepEqual(await count(),[7,0,0]);
      await drag(flavor,'.box');assert.deepEqual(await count(),[8,0,0]);
      await tap('[data-five="1"]');await fast('[data-add="4"]',3);
      assert.deepEqual(await count(),[8,5,3]);
      await p.setViewportSize({width:height,height:width});await p.waitForTimeout(240);
-     assert.deepEqual(await count(),[8,5,3]);await tap('[data-k="1"]');await tap('[data-k="6"]');await tap('#send');
+     assert.deepEqual(await count(),[8,5,3]);await tap('#send');
      assert(await p.isVisible('#sold'));
      await p.evaluate(()=>begin({kind:'pickup',flavors:[0,2],stock:[7,6],given:[null,null],take:9,total:13}));
-     assert.equal(await p.locator('.five').count(),0);
+     await tap('[data-k="4"]');await tap('#checkAnswer');assert.equal(await p.locator('.five').count(),2);
      await drag('[data-pos="1"]','#basket');assert.deepEqual(await count(),[7,5]);
      await drag('[data-return="1"]','.box[data-flavor="0"]');assert.deepEqual(await count(),[7,5]);
      await drag('[data-return="1"]','.box[data-flavor="2"]');assert.deepEqual(await count(),[7,6]);
      await fast('[data-pos="0"]',5);await fast('[data-pos="1"]',4);
-     assert.deepEqual(await count(),[2,2]);await tap('[data-k="4"]');await tap('#send');assert(await p.isVisible('#sold'));
+     assert.deepEqual(await count(),[2,2]);await tap('#send');assert(await p.isVisible('#sold'));
      console.log(width,'触控通过')
    }
    assert.deepEqual(errors,[])

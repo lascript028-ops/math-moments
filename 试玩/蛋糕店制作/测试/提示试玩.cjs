@@ -30,7 +30,7 @@ const shots=process.argv[3];
       begin({kind,given,total,flavors:[0,1,4].slice(0,ns.length),...extra});
       counts=ns.slice();draw()
     },[kind,given,total,ns,extra]);
-    await tap('#cat');assert(await p.isVisible('#coach'));
+    await tap('#cat');if(kind==='open'){assert(await p.isVisible('#packing'));continue}assert(await p.isVisible('#coach'));
     if(i<4)await shot(i+'a');
     await tap('#demo');
     if(i<5)await shot(i+'b',650);
@@ -43,7 +43,7 @@ const shots=process.argv[3];
     assert.equal(await p.isVisible('#coach'),false);
     assert(await p.isVisible(kind==='compare'?'#selectSign':kind==='open'?'#custom':'#keys'))
   }
-  await p.evaluate(()=>{begin({kind:'add',given:[8,5],total:13,flavors:[0,1]});counts=[6,0];draw()});
+  await p.evaluate(()=>{begin({kind:'add',given:[8,5],total:13,flavors:[0,1]});key('1');key('3');confirmMath();counts=[6,0];draw()});
   await tap('#cat');assert.equal(await p.locator('.guide').count(),2);
   assert.deepEqual(errors,[]);console.log('通过 五种提示、收起、还原和边界测试')
  }finally{await browser.close()}

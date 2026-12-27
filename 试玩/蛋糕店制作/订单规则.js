@@ -15,13 +15,14 @@ const Bakery = (() => {
     if(a+b>10 && a<10 && b<10) missing.push([a,b]);
     for(let c=1;c<=BOX && a+b+c<=LIMIT;c++) triples.push([a,b,c]);
   }
+  const baskets=triples.filter(([a,b,c])=>a>=4&&b>=3&&c>=3&&a!==b&&a+b+c>10&&a+b+c<20);
   const menu = {
-    add:['照单装盒','装好每盒，再算一共有几个。'],
+    add:['照单装盒','算出一共几个，再照单装盒。'],
     missing:['还差几个','知道总数，算出另一种有几个。'],
     open:['自由搭配','两种都要，各装几个由你定。'],
     pickup:['分批取货','先拿一部分，稍后再取完。'],
     compare:['比一比','看谁多、谁少，算出另一盒。'],
-    change:['临时改单','改一盒，再算现在一共几个。']
+    change:['临时改单','算新总数，只改客人说的那盒。']
   };
   const kinds=Object.keys(menu);
   // 两个备选算式的得数都能装进一盒，不能靠容量排除其中一个。
@@ -63,20 +64,73 @@ const Bakery = (() => {
               stock:index?[b,a]:[a,b],delta,index,total:a+b+delta};
     }
     if(kind==='add') ns=pick(rng()<.5?pairs:triples,rng);
-    else if(kind==='missing') ns=pick(missing,rng);
+    else if(kind==='missing') ns=pick(rng()<.5?missing:baskets,rng);
     else throw new Error('无此订单');
     const total=sum(ns);
     return {kind,flavors:sample(range(9),ns.length,rng),
-            given:kind==='missing'?[ns[0],null]:ns.slice(),total};
+            given:kind==='missing'?[...ns.slice(0,-1),null]:ns.slice(),total};
   }
-  const start = q => q.stock?q.stock.slice():q.given.map(()=>0);
-  const isPacked = (q,ns) => q.given.every((v,i)=>ns[i]===v);
-  const inputEnabled = (q,ns) => q.kind==='add'?isPacked(q,ns):q.kind==='collect'?sum(ns)===0:q.kind!=='open';
+  const start = q => q.stock?q.stock.slice():q.fillBox?[q.given[0],0]:q.given.map(()=>0);
+  const talkPages=q=>['pickup','collect','compare','change'].includes(q.kind)||q.moreBy?2:1;
+  const startsWithBoxes=q=>q.kind==='open'||q.fillBox===true;
+  const firstPhase=q=>startsWithBoxes(q)?'pack':q.model&&!q.confirmed?'model':'calc';
+  const reference=q=>q.kind==='compare'?q.given[0]:q.stock[q.index];
+  // 先记单，数量确认后再核对实物。装盒只读取已经确认的答案。
+  function result(q){
+    switch(q.kind){
+      case 'compare': return q.given[0]+q.delta;
+      case 'missing': return q.total-sum(q.given);
+      case 'pickup': return q.total-q.take;
+      case 'open': return null;
+      default: return q.total
+    }
+  }
+  function targets(q,value){
+    if(q.kind==='change')return q.stock.map((n,i)=>n+(i===q.index?q.delta:0));
+    if(q.kind==='compare'||q.kind==='missing')return q.given.map(n=>n??Number(value));
+    return q.given.slice()
+  }
+  // full 是原式。每条路径指明所选的两个数，以及第一步的得数在第二步中放哪边。
+  function expression(q){
+    const [a,b,c]=q.given;
+    if(q.kind==='change')return [q.stock[0],'+',q.stock[1],q.delta>0?'+':'-',Math.abs(q.delta)];
+    if(q.kind==='missing')return b===null?[q.total,'-',a]:[q.total,'-',a,'-',b];
+    if(q.kind==='collect'){
+      if(q.tag&&q.stock.every(Boolean))return [q.take,'+',q.stock[0],'+',q.stock[1]];
+      return [q.take,'+',sum(q.stock)]
+    }
+    if(q.kind==='pickup')return [q.total,'-',q.take];
+    if(q.kind==='compare')return [a,q.delta>0?'+':'-',Math.abs(q.delta)];
+    return c==null?[a,'+',b]:[a,'+',b,'+',c]
+  }
+  function paths(q){
+    const full=expression(q);
+    if(full.length!==5)return [];
+    const [a,x,b,y,c]=full;
+    const plans=[];
+    const add=(id,first,second)=>{
+      const [u,op,v]=first;
+      plans.push({id,first,second,value:op==='+'?u+v:u-v})
+    };
+    add('01',[a,x,b],[null,y,c]);
+    if(q.kind==='change'){
+      // 混合运算可先改指定口味，再加上没动的另一盒。
+      if(q.index===0)add('02',[a,y,c],[null,'+',b]);
+      else add('12',[b,y,c],[a,'+',null])
+    }else{
+      add('02',[a,x,c],[null,x,b]);
+      // 总数减去两份时，后两项应先相加。
+      add('12',[b,'+',c],[a,x,null])
+    }
+    return plans
+  }
+  const resolveStep=(route,value)=>route.second.map(n=>n===null?value:n);
+  const format=parts=>parts.map(v=>v==='+'?'＋':v==='-'?'−':v).join(' ');
   // 回头客沿用第一次交付的实际余量。不会重新随机分配口味。
-  function reserve(q,ns){
+  function reserve(q,ns,tag){
     if(q.kind!=='pickup'||check(q,ns,String(sum(ns))).error)throw Error('取货数量尚未核对');
     return {kind:'collect',flavors:q.flavors.slice(),given:[null,null],stock:ns.slice(),
-            take:q.take,total:q.total};
+            take:q.take,total:q.total,...(tag?{tag}:{})};
   }
   const equation = (ns,op,total) => ns.join(' '+op+' ')+' ＝ '+total;
   // 检查独立于画面和按钮状态，不能凭合计正确就放行。
@@ -112,6 +166,11 @@ const Bakery = (() => {
       if(ns.includes(0))return {error:'empty',index:ns.indexOf(0)};
       if(sum(ns)!==q.total)return {error:'sum',more:sum(ns)>q.total};
       if(previous.some(old=>old.every((v,i)=>v===ns[i])))return {error:'again'};
+      if(q.more!==undefined){
+        const before=previous.at(-1);
+        if(!before||ns[q.more]<=before[q.more])return {error:'prefer'};
+        if(q.moreBy!==undefined&&ns[q.more]-before[q.more]!==q.moreBy)return {error:'amount'}
+      }
     }else{
       if(q.kind==='compare' && sign!==(q.delta>0?'+':'-'))return {error:'sign'};
       if(!/^(0|[1-9][0-9]?)$/.test(answer))return {error:'blank'};
@@ -139,9 +198,15 @@ const Bakery = (() => {
     if(c)return {caption:'先合前两盒',line:equation([a+b,c],'＋',q.total)};
     return {caption:'去掉第一盒',line:equation([q.total,a],'−',b)}
   }
+  // 换口味只移动两盒之间的分界。点任意一盒的数量，都得到同一份完整的搭配。
+  function portion(total,i,n){
+    const other=total-n;
+    if((i!==0&&i!==1)||![n,other].every(x=>Number.isInteger(x)&&x>=1&&x<=BOX))return null;
+    return i?[other,n]:[n,other]
+  }
   function choices(q){
     return pairs.filter(ns=>sum(ns)===q.total).map(ns=>ns.slice())
   }
-  return {BOX,LIMIT,kinds,menu,make,start,sum,choices,isPacked,inputEnabled,check,round,sample,reserve,related};
+  return {BOX,LIMIT,kinds,menu,make,start,talkPages,startsWithBoxes,firstPhase,reference,sum,choices,portion,result,targets,expression,paths,resolveStep,format,check,round,sample,reserve,related};
 })();
 if(typeof module!=='undefined' && module.exports)module.exports=Bakery;

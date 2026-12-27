@@ -73,7 +73,7 @@ function simulate(){
     const offlineCount=await p.evaluate(async()=>{const names=await caches.keys();const c=await caches.open(names[0]);return (await c.keys()).length});
     assert.equal(offlineCount,11);
     if(dest)await p.screenshot({path:path.join(dest,'ready.jpg'),quality:92});
-    await p.locator('#startDay').tap();await p.locator('[data-five="0"]').tap();
+    await p.locator('#startDay').tap();await p.evaluate(stories);await p.locator('[data-five="0"]').tap();
     await p.close();await ctx.setOffline(true);
     p=await page();const cold=await p.goto(origin);
     assert(cold.fromServiceWorker());assert.equal(cold.status(),200);
@@ -91,7 +91,9 @@ function simulate(){
     await p.evaluate(stories);assert(await p.evaluate(()=>done&&shop.visits===1&&slips.length===1));
     await p.reload();await waitReady(p);
     assert(await p.evaluate(()=>done&&shop.visits===1&&slips.length===1));
-    await p.locator('#next').tap();await p.locator('[data-five="0"]').tap();
+    await p.locator('#next').tap();await p.evaluate(stories);
+    assert(await p.isVisible('#wrapPanel'));
+    await p.locator('#byHand').tap();await p.locator('[data-five="0"]').tap();
     await p.locator('#music').tap();
     assert.equal(await p.locator('#music').getAttribute('aria-pressed'),'false');
     await p.reload();await waitReady(p);
@@ -131,7 +133,18 @@ function simulate(){
       assert.equal(await p.evaluate(()=>JSON.stringify(progressData())),saved);
       await ctx.setOffline(true);await p.reload();await waitReady(p);
       assert.equal(await p.evaluate(()=>JSON.stringify(progressData())),saved);
-      console.log('通过 暂缓、手动升级、保留营业进度、升级后离线重开')
+      console.log('通过 暂缓、手动升级、保留营业进度、升级后离线重开');
+      await p.evaluate('(()=>{let k=0;while(!directFinish()&&k++<230){'+stories+'}if(k>=230)throw Error("没有完成八天")})()');
+      const [pdf]=await Promise.all([p.waitForEvent('download'),p.locator('#getPaper').tap()]);
+      assert(fs.readFileSync(await pdf.path()).equals(fs.readFileSync(path.resolve(__dirname,'../../../output/pdf/猫咪蛋糕店-通关试卷.pdf'))));
+      await p.locator('#enterScore').tap();
+      for(const n of [1,0,0])await p.locator('[data-score="'+n+'"]').tap();
+      await p.locator('#submitScore').tap();await p.locator('#acceptScore').tap();
+      await p.close();p=await page();
+      assert((await p.goto(origin)).fromServiceWorker());await waitReady(p);
+      assert.equal(await p.innerText('#awardName'),'完美通关');
+      assert.deepEqual(await p.evaluate(()=>shop.exam),{last:100,best:100});
+      console.log('通过 离线完成第八天、下载原版试卷、满分交卷、关掉重开保留称号')
     }
     assert.deepEqual(errors,[]);assert.deepEqual(leaks,[]);
     console.log('通过 只使用游戏源站，无第三方请求或脚本错误')

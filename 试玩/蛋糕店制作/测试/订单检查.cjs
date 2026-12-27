@@ -48,9 +48,9 @@ for(const kind of B.kinds){
     q.flavors.forEach(i=>seen.add(i));
     if(kind==='add')assert(solvable(q,q.given,q.total));
     if(kind==='missing'){
-      const x=q.total-q.given[0];
-      assert(x>0&&x<=9&&q.total>10);
-      assert(solvable(q,[q.given[0],x],x))
+      const x=q.total-B.sum(q.given);
+      assert(x>0&&x<=10&&q.total>10);
+      assert(solvable(q,[...q.given.slice(0,-1),x],x))
     }
     if(kind==='change'){
       const ns=q.stock.slice();
@@ -100,8 +100,8 @@ for(let total=11;total<=18;total++){
           assert(solvable(remaining,[0,0],total));
           assert(!solvable(remaining,[0,0],total-take));
           assert(!solvable(remaining,[x,y],total));
-          assert(!B.inputEnabled(remaining,[x,y]));
-          assert(B.inputEnabled(remaining,[0,0]));
+          assert.equal(B.result(remaining),remaining.total);
+          assert.deepEqual(B.expression(remaining),[q.take,'+',x+y]);
         }
       }
     }
@@ -147,7 +147,7 @@ for(let j=0;j<1000;j++){
   for(const kind of B.kinds){
     const q=B.make(kind,rng),[a]=q.given;
     if(kind==='add')receipt(q,q.given,q.total);
-    if(kind==='missing')receipt(q,[a,q.total-a],q.total-a);
+    if(kind==='missing'){const x=q.total-B.sum(q.given);receipt(q,[...q.given.slice(0,-1),x],x)}
     if(kind==='open')B.choices(q).forEach(ns=>receipt(q,ns,''));
     if(kind==='change'){
       const ns=q.stock.slice();ns[q.index]+=q.delta;receipt(q,ns,q.total)

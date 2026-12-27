@@ -14,27 +14,36 @@
     if(t>0)click('#next');
     const q=order;
     summary[q.kind]=(summary[q.kind]||0)+1;
-    const [a,b]=q.given;
+    const [a]=q.given;
+    const ns=q.given.map(n=>n??(q.total-Bakery.sum(q.given)));
+    if(q.kind==='compare'){
+      click(q.delta>0?'[data-op="+"]':'[data-op="-"]');
+      ns[1]=a+q.delta
+    }
+    if(q.kind!=='open'){
+      if(q.given.length===3||q.kind==='change'){
+        click('[data-pair="01"]');
+        fill(q.kind==='missing'?q.total-a:q.kind==='change'?Bakery.sum(q.stock):a+q.given[1]);
+        click('#checkAnswer')
+      }
+      fill(q.kind==='pickup'?q.total-q.take:['missing','compare'].includes(q.kind)?ns.at(-1):q.total);
+      click('#checkAnswer');check(phase==='pack','计算没有进入装盒')
+    }
     switch(q.kind) {
-      case 'add':
-        q.given.forEach((x,i)=>put(i,x));
-        fill(q.total);break;
-      case 'missing':
-        put(0,a);put(1,q.total-a);fill(q.total-a);break;
-      case 'compare':
-        click(q.delta>0?'[data-op="+"]':'[data-op="-"]');
-        fill(a+q.delta);put(0,a);put(1,a+q.delta);break;
+      case 'add':case 'compare':case 'missing':ns.forEach((x,i)=>put(i,x));break;
       case 'change':
         if(q.delta>0)put(q.index,q.delta);else pick(q.index,-q.delta);
-        fill(q.total);break;
+        break;
       case 'collect':
-        q.stock.forEach((n,i)=>pick(i,n));fill(q.total);break;
-      case 'pickup':
+        q.stock.forEach((n,i)=>pick(i,n));break;
+      case 'pickup':{
         const second=Math.min(q.take,q.stock[1]);
-        pick(1,second);pick(0,q.take-second);fill(q.total-q.take);break;
-      case 'open':
+        pick(1,second);pick(0,q.take-second);break
+      }
+      case 'open':{
         const first=Math.round(q.total/2);
-        put(0,first);put(1,q.total-first);break;
+        [first,q.total-first].forEach((n,i)=>click('[data-index="'+i+'"] [data-portion="'+n+'"]'));break
+      }
       default:throw Error('未覆盖 '+q.kind)
     }
     click('#send');

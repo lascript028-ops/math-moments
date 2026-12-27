@@ -66,34 +66,11 @@
 .pips i{display:block;background:#ebc894;box-shadow:inset 0 .07cqw #c08444;height:.63cqw;flex:1;border-radius:.4cqw}
 .pips .here{background:#d8734f}.pips .served{background:#2d846c}
 .gold #name{background:linear-gradient(#ffe898,#ffcb64);border-color:#a76612}
-.flavour{position:relative}
-.flavour.special:after{content:'招牌';position:absolute;right:-.32cqw;top:-.41cqw;background:#b9432e;border:.11cqw solid #fff1cb;color:#fff9df;font-size:1.22cqw;line-height:2.06cqw;padding:0 .6cqw;border-radius:.5cqw;transform:rotate(5deg)}
-.flavour.locked{background:#efc491;border:.22cqw solid #ae693d;box-shadow:inset 0 .25cqw .65cqw #8d532d55,inset 0 0 0 .47cqw #fbd6a9}
-.flavour.locked .pic{width:6.8cqw;opacity:.46;filter:sepia(.55)}
-.flavour.locked span{display:none}
-.flavour.locked:after{content:attr(data-opens);color:#7b4627;font-size:1.65cqw;padding:.13cqw 1cqw;background:#ffe9be;border-radius:1.3cqw}
-.ribbonBox .lid{background:linear-gradient(90deg,transparent 45%,var(--band) 45% 55%,transparent 55%),linear-gradient(transparent 40%,var(--band) 40% 60%,transparent 60%),radial-gradient(#fff4c4 23%,transparent 24%) 0 0/1.9cqw 1.9cqw,var(--tint)}
-.gold .lid{outline:.28cqw solid #f7c548;outline-offset:-.5cqw}
 #bookTabs{gap:calc(1.15*var(--u))}
 #bookTabs button{padding:.78cqw 1.6cqw}
-/* 钱盘 */
-.takingCash>section:not(#cashier){display:none!important}
-#cashier{position:absolute;inset:1.6cqw 3.2cqw 2.35cqw;display:flex;align-items:center;justify-content:space-between;gap:3.6cqw}
-#counterSlip,#cashDesk{height:100%;border:.32cqw solid #985733;box-shadow:0 .46cqw #8c4729,inset 0 0 0 .34cqw #fff9e7;background:#fffae4;border-radius:2.13cqw;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:1.15cqw}
-#counterSlip{width:34%;font-size:3.22cqw}
-.saleTitle{font-size:2.4cqw;color:#99522c;border-bottom:.2cqw dashed #dba96d;padding-bottom:1.1cqw}
-#due{font-size:3.65cqw;background:#f4dfb6;border-radius:1cqw;color:#286351;padding:1.1cqw 1.3cqw}
-#cashDesk{width:62%;background:#ffebbb}
-#moneyTray{width:95%;height:16.6cqw;border-radius:1.58cqw;background:#25695b;box-shadow:inset 0 .36cqw .74cqw #133c35;border:.32cqw solid #a47640;color:#fffae8;font-size:2.15cqw;display:flex;align-content:center;align-items:center;flex-wrap:wrap;justify-content:center;gap:.84cqw}
-#moneyTray span{opacity:.84}
-#bank,.cashFoot{display:flex;width:95%;justify-content:space-between;gap:1cqw}
-#bank button,#moneyTray button{background:#ffead7;color:#883523;border:.45cqw double;box-shadow:0 .31cqw #864b30;border-radius:.77cqw;line-height:6.55cqw;font-size:3.74cqw;flex:1}
-#moneyTray button{font-size:2.35cqw;line-height:3.13cqw;flex:0 0 14%;border-width:.21cqw}
-#cashDesk small{font-size:.56em}
 #cashDesk [data-money="2"],#cashDesk [data-yuan="2"]{background:#d2f3dc;color:#1e6146}
 #cashDesk [data-money="5"],#cashDesk [data-yuan="5"]{background:#f0deff;color:#67386c}
 #cashDesk [data-money="10"],#cashDesk [data-yuan="10"]{background:#deedff;color:#294874}
-.cashFoot button{flex:1}.cashFoot .action{flex:2}
 @media(max-aspect-ratio:1/1){
   #shop{width:87cqw;--u:1.43cqw;border-width:.5cqw;max-height:94dvh}
   #front{display:block}
@@ -115,16 +92,12 @@
   .pageDay{padding:1.92cqw 1.1cqw;gap:1.15cqw}
   #shop #stats,#shop #storageText,#homeText{margin:3cqw 0}
   #bookTabs button{padding:1.14cqw 2cqw}
-  #cashier{flex-direction:column;justify-content:center;gap:2cqw}
-  #counterSlip{width:97%;height:26cqw;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:33% 1fr 1fr;text-align:center;font-size:4.28cqw}
-  .saleTitle{grid-column:1/-1;font-size:3.15cqw}
-  #due{grid-row:2/4;grid-column:2;font-size:5.2cqw}
-  #cashDesk{width:97%;height:56cqw}
-  #moneyTray{height:24cqw;font-size:3.3cqw}#moneyTray button{line-height:5cqw;font-size:3.54cqw}
-  #bank button{line-height:9.2cqw;font-size:5.38cqw}.cashFoot button{font-size:3.25cqw;line-height:7.4cqw}
   #updateHint{font-size:2.75cqw}
 }
 @media(max-aspect-ratio:1/1) and (min-aspect-ratio:9/10){
   #awning{height:24cqw}
   #notice{gap:1.1cqw}
 }
+#calendar .pastDay b{font-size:calc(1.49 * var(--u));font-weight:700;color:white;background:#2b765f;white-space:nowrap;border-radius:2em;padding:.3em .58em}
+#againDay,#leaveDay{font-size:calc(2.15 * var(--u));min-height:calc(5.9 * var(--u));padding:0 calc(2 * var(--u));border-radius:2em}
+#leaveDay{background:#ffebbe;color:#72381e;border:.13cqw solid #cb9354}

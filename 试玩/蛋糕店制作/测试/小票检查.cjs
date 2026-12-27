@@ -17,29 +17,31 @@ const shots=process.argv[3];
   const shot=async name=>{if(shots){await p.waitForTimeout(320);await p.screenshot({path:path.join(shots,name+'.jpg'),quality:90})}};
   await tap('#choose');await shot('orders');await tap('#receiptsTab');
   assert.equal(await p.locator('.receipt').count(),0);await tap('#back');
-  await p.evaluate(()=>{guest=0;begin({kind:'add',given:[8,5],total:13,flavors:[0,1]});counts=[8,5];draw();key('1');key('2');send()});
+  await p.evaluate(()=>{guest=0;begin({kind:'add',given:[8,5],total:13,flavors:[0,1]});counts=[8,5];draw();key('1');key('2');confirmMath()});
   await tap('#choose');await tap('#receiptsTab');assert.equal(await p.locator('.receipt').count(),0);await tap('#back');
-  await p.evaluate(()=>{key('1');key('3');send();send()});
+  await p.evaluate(()=>{key('1');key('3');confirmMath();send();send()});
   await tap('#choose');await tap('#receiptsTab');assert.equal(await p.locator('.receipt').count(),1);
   assert.equal(await p.innerText('.calculation'),'8 ＋ 5 ＝ 13');await tap('.receipt');
   assert.equal(await p.innerText('.calculation'),'13 − 8 ＝ 5');await tap('#back');
-  await p.evaluate(()=>{guest=5;begin({kind:'pickup',stock:[7,6],take:8,total:13,flavors:[3,6],given:[null,null]});counts=[3,2];draw();key('5');send()});
+  await p.evaluate(()=>{guest=5;begin({kind:'pickup',stock:[7,6],take:8,total:13,flavors:[3,6],given:[null,null]});counts=[3,2];draw();key('5');confirmMath();send()});
   assert.equal(await p.evaluate(()=>slips.length),1);
   await p.evaluate(()=>{pending=null;mode='mix';begin()});
   const batch=fs.readFileSync(path.join(__dirname,'连续接单.js'),'utf8');
   console.log(await p.evaluate(batch));
   await tap('#choose');await tap('#receiptsTab');assert.equal(await p.locator('.receipt').count(),6);
   await shot('receipts');
-  for(let j=0;j<6;j++){
-    const s='[data-slip="'+j+'"]';
-    const mathCheck=async()=>{
-      const expr=await p.locator(s+' .calculation').innerText();
+  const checkLines=async()=>{
+    for(const expr of await p.locator('.receipt .firstCalc:visible,.receipt .calculation:visible').allInnerTexts()){
       const [left,right]=expr.split(' ＝ ');
       assert.equal(left.split(' ＋ ').reduce((sum,part)=>sum+part.split(' − ').map(Number).reduce((a,b)=>a-b),0),Number(right),expr)
-    };
-    await mathCheck();await tap(s);await mathCheck()
+    }
+  };
+  await checkLines();
+  for(let j=0;j<6;j++){
+    const s='[data-slip="'+j+'"]';
+    await tap(s)
   }
-  await shot('receipts-back');
+  await checkLines();await shot('receipts-back');
   await p.setViewportSize({width:768,height:1024});await shot('receipts-vertical');
   await tap('#ordersTab');await tap('[data-mode=add]');
   assert(await p.isVisible('#till'));assert.equal(await p.evaluate(()=>mode),'add');

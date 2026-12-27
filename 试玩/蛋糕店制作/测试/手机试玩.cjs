@@ -18,13 +18,15 @@ const run=fs.readFileSync(path.join(__dirname,'营业操作.js'),'utf8');
   await p.goto(online?file:pathToFileURL(file).href,{timeout:65000,waitUntil:'load'});
   if(online)await p.waitForFunction(()=>offlineLabel==='可离线',null,{timeout:75000});
   const shot=async name=>{if(shots){await p.waitForTimeout(90);await p.screenshot({path:path.join(shots,'phone-'+name+'.jpg'),quality:92})}};
-  const tap=s=>p.locator(s).first().tap();
+  const tap=require('./看完要求.cjs')(p);
   const act=()=>p.evaluate(run);
   await shot('home');await tap('#startDay');await shot('desk');
-  await tap('[data-five="0"]');
-  for(let i=0;i<3;i++)await tap('[data-add="0"]');
-  await tap('[data-five="1"]');await tap('[data-k="1"]');await tap('[data-k="3"]');await shot('packed');await tap('#send');
-  assert.equal(await p.innerText('#sum'),'8 ＋ 5 ＝ 13');
+  const [a,b,k]=await p.evaluate(()=>[...order.given,order.flavors[0]]);
+  for(const digit of String(a+b))await tap('[data-k="'+digit+'"]');
+  await tap('#checkAnswer');await tap('[data-five="0"]');
+  for(let i=5;i<a;i++)await tap('[data-add="'+k+'"]');
+  await shot('packed');await act();
+  assert.equal(await p.innerText('#sum'),a+' ＋ '+b+' ＝ '+(a+b));
   if(online){await ctx.setOffline(true);await p.reload();assert(await p.evaluate(()=>done&&shop.visits===1))}
   await tap('#next');
   const layout=async()=>{
@@ -32,13 +34,13 @@ const run=fs.readFileSync(path.join(__dirname,'营业操作.js'),'utf8');
       const r=sel=>document.querySelector(sel).getBoundingClientRect();
       const problems=[];
       const intersect=(a,b)=>Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1;
-      const list=['#docket','#boxes','#stock','#till','#cat','#name','#music','#choose'];
+      const list=['#docket','#till','#cat','#name','#music','#choose'];
       list.forEach((s,i)=>{
         const el=r(s);
         if(el.left<-.3||el.top<-.3||el.right>innerWidth+.3||el.bottom>innerHeight+.3)problems.push('overflow '+s);
         list.slice(i+1).forEach(t=>{if(intersect(el,r(t)))problems.push('overlap '+s+' '+t)})
       });
-      for(const s of ['#keys','#send','#reset','#amount','#bottom']){
+      for(const s of ['#keys','#checkAnswer','#amount','#working']){
         const el=r(s),board=r('#till');
         if(el.bottom>board.bottom+1||el.top<board.top-1)problems.push('till '+s)
       }
@@ -52,10 +54,10 @@ const run=fs.readFileSync(path.join(__dirname,'营业操作.js'),'utf8');
     if([320,375,390,844].includes(width))await shot(width+'-'+height)
   }
   await p.setViewportSize({width:390,height:728});
-  for(let i=0;i<127;i++){
+  for(let i=0;i<190;i++){
     const [d,slot,stage,cash,kind,panel,done]=await p.evaluate(()=>[shop.day,shop.slot,shop.stage,!!tender,order.kind,shopPanel.open,done]);
     if(panel&&stage==='closing'&&d===0)await shot('close');
-    if(d===5&&slot===0&&!panel&&!done){await tap('#cat');await shot('hint');await tap('#try')}
+    if(d===5&&slot===0&&!panel&&!done&&await p.evaluate(()=>phase==='calc')){await tap('#cat');await shot('hint');await tap('#try')}
     if(kind==='collect'&&!done&&d===4)await shot('pickup');
     if(cash&&slot===0&&d===6)await shot('cash');
     if(d===8)break;

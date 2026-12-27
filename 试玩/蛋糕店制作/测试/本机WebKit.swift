@@ -12,7 +12,10 @@ final class Check: NSObject, WKNavigationDelegate {
         script = try String(contentsOfFile: js, encoding: .utf8)
         let conf = WKWebViewConfiguration()
         conf.websiteDataStore = WKWebsiteDataStore.nonPersistent()
-        view = WKWebView(frame: NSRect(x:0, y:0, width:1024, height:768), configuration:conf)
+        let dimensions = CommandLine.arguments.dropFirst(3).compactMap { Double($0) }
+        let width = dimensions.first ?? 1024
+        let height = dimensions.dropFirst().first ?? 768
+        view = WKWebView(frame: NSRect(x:0, y:0, width:width, height:height), configuration:conf)
         super.init()
         view.navigationDelegate = self
     }
@@ -25,6 +28,9 @@ final class Check: NSObject, WKNavigationDelegate {
         webView.evaluateJavaScript(script) { value,error in
             if let e=error { print(e as NSError);exit(1) }
             print(value ?? "No return value")
+            if let text = value as? String, let data = text.data(using: .utf8),
+               let fields = try? JSONSerialization.jsonObject(with: data) as? [String:Any],
+               let warnings = fields["warnings"] as? [String], !warnings.isEmpty { exit(1) }
             exit(0)
         }
     }

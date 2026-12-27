@@ -6,7 +6,7 @@ const solver=(q,old=[])=>{
   switch(q.kind){
     case 'add':ns=q.given.slice();answer=q.total;break;
     case 'open':
-      ns=B.choices(q).find(v=>old.every(p=>p[0]!==v[0]));answer='';break;
+      ns=B.choices(q).find(v=>!B.check(q,v,'',old).error);answer='';break;
     case 'compare':
       ns=[q.given[0],q.given[0]+q.delta];answer=ns[1];sign=q.delta>0?'+':'-';
       assert(q.given[0]-q.delta>=1&&q.given[0]-q.delta<=10);break;
@@ -32,6 +32,7 @@ const tally={},orders=new Set();
 let visits=0;
 for(let seed=0;seed<128;seed++){
   const s=P.fresh(seed);
+  let expectedCount=0,expectedCash=0;
   for(let day=0;day<32;day++){
     const plan=P.today(s);let pending=null;
     assert.equal(s.stage,'opening');s.stage='active';
@@ -42,7 +43,7 @@ for(let seed=0;seed<128;seed++){
       let {guest,q}=P.mission(s,pending);
       assert.equal(guest,plan.list[i][0]);
       if(i===0)assert.equal(q.flavors[0],s.star);
-      if(day===0&&i===0)assert.deepEqual(q.given,[8,5]);
+      if(day===0&&i===0)assert(q.total>=11&&q.total<=15);
       if(q.kind==='collect'){
         assert.equal(pending.guest,guest);
         assert.deepEqual(q.stock,pending.ticket.stock);
@@ -66,6 +67,8 @@ for(let seed=0;seed<128;seed++){
         assert(q.pay-q.total<=16)
       }
       if(s.day>=6&&q.kind!=='pickup')assert(q.pay);
+      expectedCount+=q.kind==='pickup'?q.take:q.kind==='collect'?B.sum(q.stock):B.sum(ns);
+      expectedCash+=q.pay?q.total:0;
       P.record(s,q,guest,ns);
       if(!P.last(s))assert(!P.close(s));
       visits++;tally[q.kind]=(tally[q.kind]||0)+1;
@@ -74,7 +77,7 @@ for(let seed=0;seed<128;seed++){
     assert(!pending);
     if(day>=6)assert.equal(P.totals(s).count,P.totals(s).cash);
     assert(P.close(s));assert(!P.close(s));
-    if(day===7)assert.deepEqual([s.visits,s.delivered,s.sales],[28,351,105]);
+    if(day===7)assert.deepEqual([s.visits,s.delivered,s.sales],[28,expectedCount,expectedCash]);
     const choices=P.choices(s);
     assert.equal(new Set(choices).size,2);assert(!P.next(s,100));
     const star=choices[(seed>>(day%7))&1];

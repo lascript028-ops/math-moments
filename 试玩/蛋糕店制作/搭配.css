@@ -1,0 +1,45 @@
+/* 两盒一直在原位。数字既是十格盒的刻度，也是一次选好数量的按钮。 */
+.mixing #packGoal{white-space:nowrap}
+.mixing #boxes .box{grid-template-columns:minmax(0,1fr);grid-template-rows:22% minmax(0,1fr);max-width:43%;gap:.43cqw;padding:.3cqw 1.1cqw 1.1cqw}
+.mixing .boxlabel{flex-direction:row;gap:calc(.77 * var(--u))}
+.mixing .meter{margin:0;font-variant-numeric:tabular-nums}
+.mixing .diff{font-size:calc(1.78 * var(--u));color:#116147}
+.mixing .diff:empty{display:none}
+.mixing .less{color:#983b25}
+.mixing .grid{height:100%;gap:.47cqw;max-height:none}
+.mixSlot{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden;min-height:0;border-radius:calc(1.02 * var(--u));background:#fff8e9;box-shadow:inset 0 .18cqw .32cqw #8d512954;touch-action:none}
+.mixSlot b,.mixSlot .pic{grid-area:1/1;pointer-events:none}
+.mixSlot b{font-size:calc(2.48 * var(--u));color:#845433;position:relative}
+.mixSlot .pic{width:93%;max-height:100%;visibility:hidden}
+.mixSlot.full{background:#fffef8}
+.mixSlot.full .pic,.mixSlot.loss .pic{visibility:visible}
+.mixSlot.full b{place-self:end;min-width:1.45em;padding:.1em .15em;border-radius:1em;background:#fff9ed;color:#62381f;box-shadow:0 0 0 .1cqw #9f5b3680;font-size:calc(1.72 * var(--u));margin:.22cqw}
+.mixSlot.gain{background:#dafaeb;box-shadow:inset 0 0 0 .26cqw #238367}
+.mixSlot.loss{background:#ffebdb;outline:.21cqw dashed #b45a38;outline-offset:-.32cqw}
+.mixSlot.loss .pic{opacity:.15}
+.mixSlot.loss b{color:#963322}
+.mixSlot[aria-pressed=true] b{background:#1c705b;color:#fff}
+.mixSlot.limited:not(.full) b{color:#9b785c}
+.mixSlot.drop,.mixSlot:focus-visible{outline:calc(.35 * var(--u)) solid #18604e;outline-offset:calc(-.37 * var(--u))}
+@media(prefers-reduced-motion:no-preference){
+  .mixing:not(.adjusting) .mixSlot.full .pic,.mixSlot.gain .pic{animation:settle .21s ease-out}
+  .mixSlot.loss .pic{transition:opacity .21s ease-out}
+}
+@media(max-aspect-ratio:1/1){
+  .mixing #boxes .box{max-width:none;padding:.35cqw 1.71cqw 1.31cqw;grid-template-rows:24% minmax(0,1fr)}
+  .mixing .grid{gap:.75cqw}
+  .mixing .boxlabel .pic{width:7cqw}
+  .mixSlot .pic{height:98%;width:auto}
+  .mixSlot.full b{margin:.48cqw}
+}
+@media(max-width:600px) and (orientation:portrait){
+  .mixing #boxes .box{padding:.5cqw 1.75cqw 1.65cqw;gap:.8cqw}
+  .mixing .boxlabel .pic{width:8.22cqw}
+  .mixing .meter{font-size:4.16cqw;padding:.58cqw 2.4cqw}
+  .mixing .diff{font-size:4cqw}
+  .mixing .grid{gap:.97cqw}
+  .mixSlot.full b{margin:.42cqw;font-size:3.8cqw}
+  .mixSlot .pic{width:auto;max-width:96%}
+  .mixSlot.gain{box-shadow:inset 0 0 0 .62cqw #238367}
+  .mixSlot.loss{outline-width:.46cqw;outline-offset:-.69cqw}
+}

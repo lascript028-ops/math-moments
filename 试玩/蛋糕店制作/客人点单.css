@@ -1,0 +1,126 @@
+/* 客人在窗前说话，孩子看完再把柜台拉近。 */
+.speaking :is(#counter,#docket,#friend,#cat){display:none}
+#choose{z-index:3}
+#talkScene{--v:1cqw;position:absolute;inset:0;z-index:1;background-image:inherit;background-size:auto 130%;background-position:center top;background-repeat:no-repeat;text-align:center;color:#603720}
+#talkScene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 52% 64% at 50% 31%,#fff1ad42,transparent 80%),linear-gradient(180deg,#6d300917,transparent 40%,#913e170f 61%,#74340f33);pointer-events:none}
+#guestClose{position:absolute;bottom:53.8%;left:50%;height:39%;aspect-ratio:1;transform:translateX(-50%)}
+#guestClose>.pic{filter:drop-shadow(0 .5cqw .38cqw #66331854);transform-origin:50% 92%}
+#guestClose:before{content:'';position:absolute;bottom:-.2%;left:6%;width:88%;height:6%;background:radial-gradient(ellipse,#76321663 15%,transparent 70%)}
+#bubble{position:absolute;inset:50.6% 14% 3.9%;display:grid;grid-template-rows:minmax(0,1fr) 27%;gap:calc(.61 * var(--v));padding:calc(1.35 * var(--v)) calc(2.2 * var(--v)) calc(1.45 * var(--v));background:linear-gradient(#fffdf0,#fff8de);border:calc(.34 * var(--v)) solid #944d28;border-radius:calc(4.1 * var(--v));box-shadow:inset 0 0 0 calc(.4 * var(--v)) #fffaf2,inset 0 calc(-.72 * var(--v)) 0 #fbe4b1,0 calc(.44 * var(--v)) #b76a33,0 1.1cqw 2.3cqw #6e341f63;transform-origin:50% 0}
+#bubble:before{content:"";position:absolute;width:calc(3.25 * var(--v));height:calc(3.25 * var(--v));left:50%;top:calc(-.2 * var(--v));transform:translate(-50%,-50%) rotate(45deg);background:#fffdf0;border:solid #944d28;border-width:calc(.34 * var(--v)) 0 0 calc(.34 * var(--v));border-radius:calc(.45 * var(--v)) 0 0}
+#voice{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;min-height:0}
+#speaker{position:absolute;left:6%;top:0;transform:translateY(-53%) rotate(-3deg);font-size:calc(2.12 * var(--v));padding:.23em 1.05em;letter-spacing:.06em;background:linear-gradient(#c9623d,#ac4326);color:white;border:calc(.23 * var(--v)) solid #8a381c;border-radius:3em;box-shadow:0 .22cqw #953d1a,inset 0 0 0 .18cqw #ffffff4d}
+#words{position:relative;display:block;font-size:calc(3.1 * var(--v));line-height:1.37;letter-spacing:.025em;margin:0;max-width:100%;text-wrap:balance}
+#words em{font-style:normal;white-space:nowrap;color:#ac4021;background:linear-gradient(transparent 65%,#ffdf8e 65% 96%,transparent 96%);padding:0 .06em}
+#props,#props>span,.orderCake>span,.toSwap span,#reply,#talkGo{display:flex;align-items:center;justify-content:center}
+#props{position:relative;gap:calc(1.45 * var(--v));min-height:0;font-size:calc(2.03 * var(--v));line-height:1.18}
+#props>span:where(:not(.exchangeArrow)){min-width:calc(13.2 * var(--v));border:.1em solid #ddb271;border-radius:calc(1.85 * var(--v));background:#ffedc5;box-shadow:inset 0 0 0 .18em #fffdf199,0 .14em #ddb574;padding:0 calc(1.23 * var(--v));height:calc(10.5 * var(--v));gap:calc(.57 * var(--v))}
+#props>.orderCake{background:linear-gradient(130deg,var(--tint),#fffcf0);border-color:color-mix(in srgb,var(--band) 56%,#fff5db);box-shadow:inset 0 0 0 .18em #fffdf199,0 .14em color-mix(in srgb,var(--band) 63%,#fff5db)}
+#props .pic{width:calc(8.35 * var(--v))}
+#props b{font-size:1.52em;color:#5c331d;font-variant-numeric:tabular-nums}
+#props small{font-size:.63em}
+.orderCake>span,#props .orderNumber,#props .changeAmount,#props .toSwap{flex-direction:column;white-space:nowrap}
+#props>.changeAmount{background:#ffe7ac;color:#9e3d24;border-color:#bf602c}
+#props .changeAmount b{color:inherit}
+#props .orderNumber:last-child{background:#d9efde;border-color:#6d9d7d;color:#215f4f;box-shadow:inset 0 0 0 .18em #fffdf199,0 .14em #80a582}
+#props .orderNumber:last-child b{color:inherit}
+#props .guestTicket{border:.13em dashed #bc723c;background:#fff0c5;padding-inline:1.36em;gap:.66em;font-size:1.22em;transform:rotate(-3deg)}
+#props .guestTicket .sealArt{width:calc(7.64 * var(--v))}
+#props .exchangeArrow svg{width:1.9em;color:#a44927}
+#props .toSwap .pic{width:calc(6 * var(--v))}
+#props .toSwap .pic+.pic{margin-left:calc(-.57 * var(--v))}
+#reply{position:relative;gap:calc(1.3 * var(--v))}
+#talkGo{border:calc(.24 * var(--v)) solid #175e4c;border-radius:3em;min-height:0;height:93%;min-width:calc(28 * var(--v));padding-inline:1.3em;background:linear-gradient(#348d72,#1f705d);box-shadow:0 calc(.38 * var(--v)) #114c42,inset 0 .09em #ffffff5e;font-size:calc(2.72 * var(--v));letter-spacing:.07em;line-height:1.1}
+#talkGo:after{content:"";height:.36em;width:.36em;border:solid #ffefad;border-width:.105em .105em 0 0;transform:rotate(45deg);margin-left:.58em}
+#talkBack{height:99%;position:absolute;left:3%;padding:0 .67em;font-size:calc(1.97 * var(--v));color:#854923}
+#talkBack:before{content:"‹ ";font-weight:900}
+#talkScene.breakIn #guestClose:after{content:"!";position:absolute;right:-11%;top:6%;width:1.32em;border:solid .06em #a74926;border-radius:50% 50% 50% 10%;color:#a64721;background:#ffe388;box-shadow:0 .09em #a74926;font-size:calc(4.4 * var(--v));line-height:1.24;transform:rotate(12deg)}
+@media(max-aspect-ratio:1/1){
+  #talkScene{--v:1.59cqw;background-size:auto 128%}
+  #guestClose{bottom:54.5%;height:35.4%}
+  #bubble{inset:50.7% 5% 5.2%;padding-top:3.2cqw}
+  #words{font-size:4.65cqw}
+  #props .pic{width:11.55cqw}
+  #props>span:where(:not(.exchangeArrow)){padding-inline:1.56cqw}
+  #props .toSwap .pic{width:9.44cqw}
+}
+@media(max-width:600px) and (orientation:portrait){
+  #talkScene{--v:2.02cqw;background-size:auto 112%}
+  #guestClose{height:29.7%;bottom:59.5%}
+  #bubble{inset:45.5% 3% 5%;padding:3.88cqw 3cqw 3.86cqw;grid-template-rows:minmax(0,1fr) 23%}
+  #speaker{font-size:4.63cqw}
+  #words{max-width:82cqw;font-size:5.84cqw}
+  #props{gap:1.77cqw;font-size:4.13cqw}
+  #props>span:where(:not(.exchangeArrow)){min-width:24cqw;padding-inline:1.52cqw;height:31cqw;border-radius:4.1cqw}
+  #props>.orderCake{flex-direction:column}
+  #props .pic{width:15.54cqw}
+  #props>.orderCake:only-child,#props:has(.changeAmount) .orderCake{flex-direction:row;gap:1.91cqw;padding-inline:3.8cqw;height:25cqw}
+  #props>.orderCake:only-child .pic,#props:has(.changeAmount) .orderCake .pic{width:19cqw}
+  #props .toSwap .pic{width:11.06cqw}
+  #props>.changeAmount,#props>.guestTicket,#props>.toSwap,#props>.orderNumber{height:25cqw}
+  #props>.guestTicket{padding-inline:5.85cqw}
+  #talkGo{font-size:5.53cqw;min-width:48cqw;max-height:15.1cqw}
+  #talkBack{left:0;padding:0 .22em;font-size:3.94cqw}
+}
+@media(max-width:600px) and (orientation:portrait) and (min-aspect-ratio:3/5){
+  #words{font-size:5.34cqw}
+  #bubble{padding-block:3.5cqw 3.13cqw}
+  #props>span:where(:not(.exchangeArrow)){height:28.5cqw;gap:.5cqw}
+  #props .pic{width:13cqw}
+  #props>.orderCake:only-child,#props:has(.changeAmount) .orderCake,#props>.changeAmount,#props>.guestTicket,#props>.toSwap,#props>.orderNumber{height:23cqw}
+}
+
+#words>span{display:inline-block;white-space:nowrap}
+#talkGo:focus-visible{outline-color:#fff2aa;outline-width:calc(.24 * var(--v));outline-offset:calc(-.47 * var(--v))}
+main:has(dialog[open]) #talkScene{display:none}
+/* 听完后窗边只留小票。柜台保留亮色，正在用的数、盒子或零钱放在亮处。 */
+main:not(.speaking):before{content:"";position:absolute;inset:0;background:linear-gradient(#52241038 0 31%,#6f32161a 44%,#70330a11);pointer-events:none}
+.career .arrive{animation:none}
+#friend{z-index:1}
+#friend .arrive{pointer-events:none}
+#friend:not(:disabled):after{position:absolute;content:'再看要求';bottom:.31cqw;left:50%;transform:translateX(-50%);font-size:1.52cqw;white-space:nowrap;background:#fff4d5;color:#864021;border:.16cqw solid #974e2d;padding:.32cqw .95cqw;border-radius:2cqw;box-shadow:0 .2cqw #8b4b37bb}
+#docket{background:#ffefcd;border-color:#9f6337;box-shadow:0 .26cqw #ae6c3d,0 .52cqw .96cqw #58322259}
+#docket:before{display:none}
+#buyer b{background:#935332}
+#req .pic{filter:saturate(.83)}
+#trail [aria-current]{box-shadow:inset 0 -.12em #10594b,0 0 0 .1em #fff9de}
+#sheet:has(.stepLine) #amount .term:not(.chosen){color:#865e46}
+#working .stepLine b{position:relative;z-index:1}
+#working .carried{display:inline-block;background:#fff0bd;border-radius:.18em;color:#874016;box-shadow:0 0 0 .08em #ffecac}
+#sheet #value.turnLight{background:#e3faee;outline-color:#148569;box-shadow:0 0 0 calc(.54 * var(--u)) #c1ebd5,inset 0 .23cqw .37cqw #17614c38}
+#counter #checkAnswer:where(:not(:hover)){transition:background-color .2s}
+#counter:has(#value:placeholder-shown) #checkAnswer,#cashDesk:has(#undoMoney:disabled) #payOut{background:linear-gradient(#e0f0d5,#c6e7d5);border-color:#79a88f;color:#1b7057;box-shadow:0 .26cqw #679771}
+#modelBoard .lane.play.turnLight,#packing .box.turnLight{outline:calc(.28 * var(--u)) solid #1d795f;outline-offset:calc(-.22 * var(--u))}
+#packGoal.turnLight{background:linear-gradient(transparent 72%,#ffe59c 72%);border-radius:.14em}
+:is(#labels,#bank,#selectSign,#seals).turnLight{border-radius:calc(1.3 * var(--u))}
+#cashier #due span:first-of-type{color:#93411f;background:#ffebba;border-radius:.34em}
+#cashier #due span:last-of-type{background:#d6f3df;box-shadow:0 0 0 .06em #30826e}
+#counter:has(#labels:not([hidden])) #pickup{background:#ffefca}
+#counter:has(#labels:not([hidden])) .box .tools{opacity:.73}
+@media(max-width:600px) and (orientation:portrait){
+  #friend:not(:disabled):after{content:"•••";letter-spacing:.06em;font-size:2.55cqw;line-height:1.42;left:7%;bottom:1.08cqw;min-width:5cqw;padding:.24cqw .56cqw;border-radius:2cqw 2cqw 0 2cqw}
+}
+@media(prefers-reduced-motion:no-preference){
+  .career #friend:not(:disabled):after{animation:joinDesk .19s .22s ease-out backwards}
+  .career #cat{animation:joinDesk .28s .09s ease-out backwards}
+  #guestClose>.pic{animation:comeIn .48s cubic-bezier(.2,.78,.2,1) backwards}
+  #bubble{animation:wordBalloon .33s .09s cubic-bezier(.18,.75,.27,1.18) backwards}
+  #props>span{animation:showProp .32s .07s ease-out backwards}
+  #props>span:nth-child(2){animation-delay:.125s}
+  #props>span:nth-child(3){animation-delay:.18s}
+  #talkScene.breakIn #guestClose:after{animation:surprise .32s .13s cubic-bezier(.18,.75,.24,1.26) backwards}
+  #counter>section{animation:takeDesk .31s ease-out backwards}
+  #labels:not([hidden]) button,#seals button .sealArt{animation:stickersUp .34s cubic-bezier(.18,.77,.24,1.18) backwards}
+  #labels:not([hidden]) button:nth-child(2),#seals button:nth-child(2) .sealArt{animation-delay:.07s}
+  #labels:not([hidden]) button:nth-child(3),#seals button:nth-child(3) .sealArt{animation-delay:.14s}
+  #trail [aria-current]{animation:turnStep .24s ease-out}
+  #working .stepLine>span:first-child{animation:turnStep .27s ease-out}
+  @keyframes comeIn{from{translate:-45% 2%;rotate:-6deg;opacity:0}65%{translate:1.8% -3.7%;rotate:1deg;opacity:1}87%{translate:0 1%}}
+  @keyframes wordBalloon{from{opacity:0;scale:.9;translate:0 2%}}
+  @keyframes showProp{from{translate:0 .37em;opacity:0}}
+  @keyframes surprise{from{scale:.4;opacity:0;rotate:-28deg}}
+  @keyframes stickersUp{from{translate:0 12%;scale:.84;opacity:.5}}
+  @keyframes turnStep{from{scale:.87;opacity:.5}}
+  @keyframes joinDesk{from{opacity:0}}
+  @keyframes takeDesk{from{translate:0 1.35%;opacity:.44}}
+}

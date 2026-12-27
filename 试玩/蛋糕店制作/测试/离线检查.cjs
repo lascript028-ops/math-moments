@@ -21,9 +21,10 @@ const file=process.argv[2]||path.join(__dirname,'../../猫咪蛋糕店/index.htm
    await page.locator('#music').tap();
    await page.waitForFunction(()=>player.ctx.state==='suspended');
    await page.evaluate(()=>{
-     const [a]=order.given,b=order.total-a;
-     [a,b].forEach((quantity,i)=>{for(let j=0;j<quantity;j++)edit(order.flavors[i])});
-     key(String(b));send()
+     const ns=order.given.map(v=>v??order.total-Bakery.sum(order.given));
+     String(ns.at(-1)).split('').forEach(key);confirmMath();
+     ns.forEach((quantity,i)=>{for(let j=0;j<quantity;j++)packEdit(i,1)});
+     send()
    });
    assert(await page.isVisible('#sold'));
    const data=await page.evaluate(()=>({settings:Object.keys(localStorage).sort(),session:Object.keys(sessionStorage),slips:slips.length}));

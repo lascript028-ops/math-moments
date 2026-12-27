@@ -1,0 +1,77 @@
+<div id="ceremony" hidden>
+  <div class="skyDots" aria-hidden="true"></div>
+  <svg class="lamps" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-6 24Q97 100 200 19Q295 100 406 24" fill="none" stroke="#401d31" stroke-width="4"/>
+    <path d="M-6 24Q97 100 200 19Q295 100 406 24" fill="none" stroke="#ffbf70" stroke-width="1.4"/>
+    <g id="bulbs"></g>
+  </svg>
+  <div class="partyBox">
+    <div class="rays"></div>
+    <svg class="halo" viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="gilded" x1=".23" x2=".71" y1="0" y2="1"><stop stop-color="#fff8b3"/><stop offset=".3" stop-color="#ffc04a"/><stop offset=".62" stop-color="#fff7ac"/><stop offset="1" stop-color="#ed9333"/></linearGradient>
+        <path id="glint" d="M0 -16Q2 -1 12 0Q2 1 0 16Q-2 1 -12 0Q-2 -1 0 -16"/>
+      </defs>
+      <circle cx="200" cy="192" r="137" fill="none" stroke="url(#gilded)" stroke-width="1.5" opacity=".7"/>
+      <circle cx="200" cy="192" r="132" fill="none" stroke="#ffe89b" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="0 9"/>
+      <g fill="#ffea82">
+        <use href="#glint" transform="translate(50,129) scale(1.1)"/><use href="#glint" transform="translate(343,161) scale(.63)"/>
+        <use href="#glint" transform="translate(325,97) rotate(11)"/><use href="#glint" transform="translate(136,52) scale(.46)"/>
+        <use href="#glint" transform="translate(265,73) scale(.7)"/><use href="#glint" transform="translate(27,154) scale(.47)"/>
+        <use href="#glint" transform="translate(358,122) scale(.5)"/>
+      </g>
+    </svg>
+    <div class="partyFriends" aria-hidden="true"><i class="pic bunny"></i><i class="pic bear"></i><i class="pic paw"></i></div>
+    <svg id="goldCrown" viewBox="0 0 90 56" aria-hidden="true" hidden>
+      <g stroke="#8b4118" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 44L6 12L28 28L45 6L62 28L84 12L78 44Z" fill="url(#gilded)"/>
+        <circle cx="6" cy="11" r="4.5" fill="#ffdf54"/><circle cx="45" cy="6" r="4.5" fill="#fff794"/><circle cx="84" cy="11" r="4.5" fill="#ffdf54"/>
+        <rect x="10" y="39" width="70" height="12" rx="5" fill="url(#gilded)"/>
+        <path d="M45 20L53 29L45 38L37 29Z" fill="#f35151" stroke-width="1.9"/>
+      </g>
+    </svg>
+    <svg class="partyRibbon" viewBox="0 0 400 400" aria-hidden="true">
+      <g stroke-linejoin="round" stroke="#733121" stroke-width="3">
+        <path d="M72 302L9 293L29 329L4 351L88 361L106 324H294L312 361L396 351L371 329L391 293L328 302" fill="#cb4931"/>
+        <path d="M47 335L88 361L88 330H312V361L353 335" fill="#992e24"/>
+        <path d="M43 281Q200 259 357 281L353 341Q200 321 47 341Z" fill="url(#gilded)"/>
+        <path d="M48 285Q200 264 352 285L349 335Q200 316 51 335Z" stroke-width="2" fill="#bb402a"/>
+        <path d="M54 290Q200 271 346 290M56 329Q200 311 344 329" stroke="#ffb16b" stroke-width="1.4" fill="none"/>
+      </g>
+      <g fill="#ffe399"><use href="#glint" transform="translate(79,306) scale(.66)"/><use href="#glint" transform="translate(321,306) scale(.66)"/></g>
+    </svg>
+    <button id="honor" type="button" aria-label="点金爪，放烟花">
+      <svg viewBox="0 0 112 112" aria-hidden="true">
+        <path d="M29 75L24 110L49 99L56 78L63 99L88 110L83 75" stroke="#933121" stroke-width="3" fill="#ed5840"/>
+        <path d="M36 91L31 103M76 91L81 103" stroke="#ffdd7b" stroke-width="3"/>
+        <circle cx="56" cy="51" r="47" stroke="#9d531e" stroke-width="4" fill="url(#gilded)"/>
+        <circle cx="56" cy="51" r="38" stroke="#e98f27" stroke-width="2" fill="#ffda61"/>
+        <circle cx="56" cy="51" r="35" stroke="#fffaac" stroke-width="1.8" fill="url(#gilded)"/>
+        <g class="pawPrint" fill="#a9491a" stroke="#fff3a9" stroke-width="1.4">
+          <ellipse cx="32" cy="46" rx="6.6" ry="9.4" transform="rotate(-22 32 46)"/>
+          <ellipse cx="80" cy="46" rx="6.6" ry="9.4" transform="rotate(22 80 46)"/>
+          <ellipse cx="47" cy="34" rx="7" ry="10"/><ellipse cx="65" cy="34" rx="7" ry="10"/>
+          <path d="M56 46C66 46 82 66 73 73Q69 77 56 74Q43 77 39 73C30 66 46 46 56 46Z"/>
+        </g>
+      </svg>
+      <span id="goldScore" hidden>100</span>
+    </button>
+    <strong id="awardName"></strong>
+  </div>
+  <div id="burst" aria-hidden="true"></div>
+</div>
+<form id="scoreEntry" hidden novalidate>
+  <div id="writeScore">
+    <label for="testScore">你的试卷得了几分？</label>
+    <div id="scoreBox"><input type="text" id="testScore" inputmode="none" placeholder="?" aria-describedby="scoreHint" autocomplete="off" spellcheck="false"><span>分</span></div>
+    <p id="scoreHint" role="status"></p>
+    <div id="scoreKeys"></div>
+    <div class="scoreActions"><button type="button" id="cancelScore">返回</button><button class="action" id="submitScore">提交分数</button></div>
+  </div>
+  <div id="checkScore" hidden>
+    <h2>和试卷对一对</h2>
+    <b>100 分</b>
+    <p>卷子上也是满分吗？</p>
+    <div class="scoreActions"><button type="button" class="action" id="acceptScore">是，交卷！</button><button type="button" id="editScore">改一下</button></div>
+  </div>
+</form>

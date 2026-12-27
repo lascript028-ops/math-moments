@@ -1,0 +1,32 @@
+/* 动画在桌面上方，按键和十格盒的位置保持不变。 */
+.onTheWay{position:fixed;pointer-events:none;z-index:12;display:grid;place-items:center;filter:drop-shadow(0 .24em .22em #71381355)}
+.onTheWay .pic,.onTheWay .sealArt{display:block;width:100%;height:100%;animation:none}
+.awaitingItem{opacity:0!important}
+#basket .needed{border:.14em dashed #c49353;background:#fff8dcd1;box-shadow:none;font-size:calc(1.68 * var(--u));color:#99672e}
+#basket .spare{background:#a86d1430;box-shadow:none}
+#basket .spare:before{display:none}
+#boxes .cell.picking,#basket .cell.toBasket{background:#cbf4d8;box-shadow:inset 0 0 0 calc(.26 * var(--u)) #1e8567;color:#19684f;border:0}
+#boxes .cell.picking .pic{transform:translateY(-7%) scale(1.06);filter:drop-shadow(0 .11em .05em #45361f52)}
+#boxes .cell.noRoom,#basket .cell.pastGoal{background:#ffdfc9;box-shadow:inset 0 0 0 calc(.23 * var(--u)) #c35539}
+#bagHelp{line-height:1.32}
+@media(max-width:600px) and (orientation:portrait){
+  #basket .needed{font-size:3.55cqw}
+}
+#seals button,#labels button{touch-action:none;cursor:grab}
+#labels button.peeling .sealArt,#seals button.peeling .sealArt{opacity:.33}
+.stickerInHand .sealArt{width:100%;display:block;filter:drop-shadow(0 4px 1px #fff9db)}
+#prepared.canLabel,#boxes .canLabel{outline:calc(.26 * var(--u)) dashed #207b5e;outline-offset:calc(-.47 * var(--u))}
+#prepared.canLabel.drop,#boxes .canLabel.drop{outline-style:solid;box-shadow:inset 0 0 0 calc(.7 * var(--u)) #ffe191,inset 0 0 2cqw #d1aa44}
+@media(prefers-reduced-motion:no-preference){
+  #friend.delighted:before{content:"♥";position:absolute;top:6%;right:-1%;color:#d84948;text-shadow:0 .06em #992626;font-size:4.2cqw;line-height:1;-webkit-text-stroke:.033em #fff6d6;animation:happiness .88s .34s ease-out both}
+  @keyframes happiness{from{scale:.5;opacity:0}30%{scale:1.18;opacity:1}64%{opacity:1;scale:1}to{translate:0 -89%;opacity:0;scale:.8}}
+}
+#moneyHead{font-variant-numeric:tabular-nums}
+#moneyHead b{color:#166751;white-space:nowrap}
+.onTheWay.littleBill{display:flex;align-items:center;justify-content:center;border:3px double;border-radius:.55em;font-weight:800}
+.littleBill small{font-size:.65em}
+
+#workMat[data-kind="make"] .matRow{touch-action:none;cursor:grab}
+#workMat .slot.toFill{outline:.18em solid #248064;background:#cbf4d8}
+#workMat .slot.toMove{background:#ffe39e;box-shadow:inset 0 0 0 .14em #c78c32}
+#workMat .slot.drop{outline-color:#19684f}

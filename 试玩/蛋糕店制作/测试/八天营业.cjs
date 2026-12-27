@@ -16,7 +16,7 @@ const shape=()=>[shop.day,shop.slot,shop.stage,shop.visits,shop.delivered,order.
     p.on('pageerror',e=>{errors.push(e.message);console.log('脚本异常',e.stack)});
     await p.goto(file.startsWith('http')?file:pathToFileURL(file).href);
     const shot=async n=>{if(shots){await p.waitForTimeout(90);await p.screenshot({path:path.join(shots,n+'.jpg'),quality:89})}};
-    const tap=s=>p.locator(s).first().tap();
+    const tap=require('./看完要求.cjs')(p);
     const act=()=>p.evaluate(action);
     const reload=async()=>{
       const prev=await p.evaluate(()=>JSON.stringify(progressData()));
@@ -28,14 +28,18 @@ const shape=()=>[shop.day,shop.slot,shop.stage,shop.visits,shop.delivered,order.
     await shot('welcome');await tap('#diaryButton');await shot('calendar');await tap('#diaryBack');
     await p.setViewportSize({width:768,height:1024});await shot('welcome-p');
     await tap('#startDay');await shot('first-p');
+    const first=await p.evaluate(()=>order.given);
+    await p.evaluate(()=>{key('9');key('9');confirmMath()});
+    assert.deepEqual(await p.evaluate(()=>[phase,answer,shop.visits]),['calc','',0]);
+    await act();
     await p.setViewportSize({width:1080,height:810});await tap('[data-five="0"]');
     await shot('first');await reload();
     assert.deepEqual(await p.evaluate(()=>counts),[5,0]);
-    await tap('#choose');await tap('[data-mode="missing"]');
+    await tap('#choose');await tap('[data-mode="missing"]');await act();
     await tap('[data-five="1"]');await reload();
     await tap('#name');await tap('#startDay');
     assert.deepEqual(await p.evaluate(()=>[mode,...counts]),['shop',5,0]);
-    await p.evaluate(()=>{edit(0);edit(0);edit(0);edit(1,undefined,null,5);key('9');send()});
+    await p.evaluate(()=>send());
     assert.deepEqual(await p.evaluate(()=>[done,shop.visits,slips.length]),[false,0,0]);
     let stage=await p.evaluate(shape),k=0;
     const seen=new Set(),ending=[];
@@ -67,7 +71,21 @@ const shape=()=>[shop.day,shop.slot,shop.stage,shop.visits,shop.delivered,order.
         }
         await reload()
       }else if(status==='active'&&!done&&!cash){
-        if(day===5&&slot===0){await shot('missing3');await tap('#cat');await shot('missing3-hint');await tap('#try')}
+        if(day===0&&slot===1&&await p.evaluate(()=>phase==='calc'&&!pair)){
+          await tap('[data-term="1"]');await tap('[data-term="0"]');await reload();
+          await tap('[data-k="1"]');await tap('[data-k="0"]');await tap('#checkAnswer');
+          assert.deepEqual(await p.evaluate(()=>[middle,answer,shop.visits]),[10,'',1]);
+          await reload()
+        }
+        if(day===5&&slot===0&&await p.evaluate(()=>phase==='calc'&&!pair)){
+          await tap('[data-pair="12"]');
+          await p.evaluate(()=>{key('5');confirmMath()});
+          assert.deepEqual(await p.evaluate(()=>[middle,answer]),[null,'']);
+          await tap('[data-k="1"]');await tap('[data-k="0"]');await tap('#checkAnswer');await reload();
+          assert.equal(await p.evaluate(()=>middle),10);
+          await p.evaluate(()=>{key('9');key('9');confirmMath()});
+          assert.deepEqual(await p.evaluate(()=>[middle,answer,done]),[10,'',false]);
+          await shot('missing3');await tap('#cat');await shot('missing3-hint');await tap('#try')}
         if((kind==='pickup'||kind==='collect'||kind==='open')&&!seen.has(stamp+'-load')){
           await reload();seen.add(stamp+'-load')
         }
@@ -75,7 +93,7 @@ const shape=()=>[shop.day,shop.slot,shop.stage,shop.visits,shop.delivered,order.
       }else if(cash&&day===6&&slot===1){
         await tap('[data-money="10"]');await tap('#payOut');
         assert(await p.evaluate(()=>tender!==null&&!done));
-        await tap('#undoMoney');await tap('[data-money="5"]');await reload();
+        await tap('#undoMoney');await tap('[data-money="1"]');await reload();
         await shot('cash');await p.setViewportSize({width:810,height:1080});await shot('cash-p');
         await p.setViewportSize({width:1080,height:810});
         await tap('[data-money="1"]');await tap('[data-money="1"]')
@@ -90,11 +108,12 @@ const shape=()=>[shop.day,shop.slot,shop.stage,shop.visits,shop.delivered,order.
         assert.equal(await p.evaluate(()=>guest),before.p.guest)
       }
       if(before.q.amend&&!done&&!panel)assert.deepEqual(await p.evaluate(()=>counts),before.q.given);
-      if(before.q.bill&&!done&&!panel)assert.deepEqual(await p.evaluate(()=>counts),[before.q.given[0],before.q.given[0]+before.q.delta]);
+      if(before.q.bill&&!done&&!panel)assert.deepEqual(await p.evaluate(()=>order.given),[before.q.given[0],before.q.given[0]+before.q.delta]);
       if(stage[1]>0||stage[0]!==day)assert(stage[3]>=visits);
     }
     assert.equal(ending.length,12);assert.equal(ending[7][1],28);
-    assert.equal(ending[7][2],351);assert.equal(ending[7][3],105);
+    const records=await p.evaluate(()=>shop.history.slice(0,8));
+    assert.equal(ending[7][2],records.reduce((n,r)=>n+r.count,0));assert.equal(ending[7][3],records[6].cash+records[7].cash);
     await tap('#diaryButton');
     assert.match(await p.locator('#marketBook').innerText(),/第 2 轮 · 已集 0/);
     await tap('#diaryBack');
@@ -105,8 +124,9 @@ const shape=()=>[shop.day,shop.slot,shop.stage,shop.visits,shop.delivered,order.
     assert.equal(await p.evaluate(()=>localStorage.getItem(OTHER)),null);
     assert.equal(await p.evaluate(()=>JSON.stringify(progressData())),gold);
     await tap('#restartShop');await tap('#confirmShop');await reload();
-    assert.deepEqual(await p.evaluate(()=>[shop.day,shop.visits,shop.history.length,slips.length,order.given,counts]),[0,0,0,0,[8,5],[0,0]]);
-    await tap('#startDay');await tap('[data-five="0"]');
+    assert.deepEqual(await p.evaluate(()=>[shop.day,shop.visits,shop.history.length,slips.length,counts]),[0,0,0,0,[0,0]]);
+    assert.notDeepEqual(await p.evaluate(()=>order.given),first);
+    await tap('#startDay');await act();await tap('[data-five="0"]');
     const half=await p.evaluate(()=>JSON.stringify(progressData()));
     await tap('#name');await family();await tap('#swapShop');await tap('#confirmShop');
     await reload();assert.equal(await p.evaluate(()=>JSON.stringify(progressData())),gold);
