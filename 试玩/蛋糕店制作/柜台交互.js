@@ -11,7 +11,7 @@ const usesBasket=q=>q.kind==='pickup'||q.kind==='collect';
 const desks=new Map();
 let order,counts,answer,middle,pair,sign,choosing,previous,historyStack,phase,done;
 let marked='',seal='',handWrap=false,bySlip=false;
-let tender=null,pending=null,guest=Math.floor(Math.random()*names.length),queue=[],deck=[];
+let tender=null,pending=null,guest=Math.floor(Math.random()*7),queue=[],deck=[];
 function speak(s,fix=false){speech.textContent=s;speech.className=fix?'fix':''}
 function cat(paw=false){$('#cat').innerHTML=pic(paw?'paw':'rest')}
 function clearMark(){hideCoach();all('.guide,.excess,.check').forEach(b=>b.classList.remove('guide','excess','check'))}
@@ -23,7 +23,8 @@ function nextKind(){
 }
 function nextGuest(){
   const allowed=i=>i!==guest&&i!==pending?.guest;
-  if(!queue.some(allowed))queue=Bakery.sample(names.map((_,i)=>i),names.length,Math.random);
+  const size=shop.edition===3?names.length:7;
+  if(!queue.some(allowed))queue=Bakery.sample(names.slice(0,size).map((_,i)=>i),size,Math.random);
   guest=queue.splice(queue.findIndex(allowed),1)[0]
 }
 function advance(){
@@ -50,9 +51,11 @@ function advance(){
   begin(next)
 }
 function currentDesk(){
-  return {guest,queue,deck,order,counts,answer,...(talkIndex>=0?{talkIndex}:{}),middle,pair,phase,historyStack,previous,pending,done,sign,choosing,tender,...(bySlip?{bySlip}:{}),...(seal?{seal}:{}),...(handWrap?{handWrap}:{}),...(order.model&&['model','calc'].includes(phase)?{row:slide?slide.start:rowValue}:{})}
+  if(atFair())return {market:1,w:counter11,talk:talkIndex,money:till11};
+  return {...(till11?{money:till11}:{}),guest,queue,deck,order,counts,answer,...(talkIndex>=0?{talkIndex}:{}),middle,pair,phase,historyStack,previous,pending,done,sign,choosing,tender,...(bySlip?{bySlip}:{}),...(seal?{seal}:{}),...(handWrap?{handWrap}:{}),...(order.model&&['model','calc'].includes(phase)?{row:slide?slide.start:rowValue}:{})}
 }
 function restoreDesk(saved){
+  if(atFair()){startFair(saved);return}
   guest=saved.guest;queue=saved.queue;deck=saved.deck;pending=saved.pending;
   previous=saved.previous;
   begin(saved.order,previous.length>0);
@@ -81,11 +84,12 @@ function restoreDesk(saved){
     sign='';choosing=true
   }
   if(order.model&&saved.row!==undefined)rowValue=saved.row;
+  if(saved.money)till11=saved.money;
   if(saved.done){
     const prior=order.kind==='open'?previous.slice(0,-1):previous;
     finishSale(Bakery.check(order,counts,answer,prior,sign),true);return
   }
-  if(saved.tender)openCash(saved.tender);
+  if(saved.tender)openCash(saved.tender,saved.money);
   else showPhase(phase);
   if(saved.talkIndex!==undefined)showTalk(saved.talkIndex);
 }
@@ -107,6 +111,9 @@ function changeText(){
   return flavor(order.index)+(order.delta>0?'多要 ':'少要 ')+Math.abs(order.delta)+' 个'
 }
 function comparison(q){
+  if(q.sisters)return '妹妹比我多 '+q.delta+' 个';
+  if(q.withGuest!==undefined)return q.inverse?names[guest]+'比'+names[q.withGuest]+(q.delta<0?'多 ':'少 ')+Math.abs(q.delta)+' 个':
+    names[q.withGuest]+'比'+names[guest]+(q.delta>0?'多 ':'少 ')+Math.abs(q.delta)+' 个';
   const i=q.inverse?0:1;
   const diff=q.inverse?-q.delta:q.delta;
   return flavor(i)+'比'+flavor(1-i)+(diff>0?'多 ':'少 ')+Math.abs(diff)+' 个'
@@ -121,19 +128,21 @@ function afterMath(q){
   return q.pay?'cash':'wrap'
 }
 function begin(q=Bakery.make(nextKind()),again=false){
+  resetStall();
   cancelSlide();cancelDrag();clearMark();closeTalk();afterTalk=null;
   order=q;done=false;tender=null;historyStack=[];answer='';sign='';choosing=q.kind==='compare';
-  seal='';handWrap=false;bySlip=false;marked='';middle=q.confirmed?Bakery.sum(q.stock):null;pair=q.confirmed?'01':'';
+  seal='';handWrap=false;bySlip=false;marked='';middle=q.confirmed||q.showOld?Bakery.sum(q.stock):null;pair=q.confirmed||q.showOld?'01':'';
   if(!again)previous=[];
   counts=again?previous.at(-1).slice():Bakery.start(q);
   const joined=again||q.confirmed||q.subtotal;
-  if(!joined||!$('#friend .'+faces[guest]))$('#friend').innerHTML='<div class="arrive">'+pic(faces[guest])+'</div>';
+  if(!joined||!$('#friend .'+faces[guest]))$('#friend').innerHTML='<div class="arrive">'+facePair(guest,q.withGuest)+'</div>';
   $('#friend').setAttribute('aria-label','再看'+names[guest]+'的要求');
   decorate();
   rowValue=q.model?Bakery.reference(q):0;
   showPhase(Bakery.firstPhase(q))
 }
 function showPhase(next){
+  $('#stall').hidden=true;board.classList.remove('pay11');
   clearFlights();cancelSlide();clearMark();clearCopy();totalInput.blur();
   phase=next;board.dataset.phase=next;board.dataset.kind=order.kind;
   board.classList.toggle('three',order.given.length===3);
@@ -172,7 +181,7 @@ function trail(){
   }
   if(q.swap)steps.push(['换口味','later']);
   if(handWrap||phase==='wrap'||seal||(phase==='calc'||phase==='model')&&!q.amend&&(q.bill?!q.pay:afterMath(q)==='wrap'))steps.push(['封盒','wrap']);
-  if(q.pay)steps.push(['找零','cash']);
+  if(q.pay)steps.push([shop.edition===3?'收银':'找零','cash']);
   steps.push([q.kind==='pickup'?'留好':'交货','sold']);
   const now=steps.findIndex(s=>s[1]===phase);
   $('#trail').innerHTML=steps.map(([name],i)=>'<span '+(now===i?'aria-current="step"':'')+' class="'+(i<now||doneHere?'past':'')+'">'+
@@ -186,14 +195,14 @@ function renderOrder(){
   const text=s=>'<span class="ticket">'+s+'</span>';
   if(phase==='sold'){
     title=q.kind==='pickup'?'谢谢，剩下的晚点拿！':seal?stickers[seal].thanks:
-      q.kind==='collect'?'正好拿齐！谢谢你帮我留着。':q.kind==='change'?'现在刚刚好，谢谢你！':q.pay?'零钱收到了，谢谢！':'谢谢小店长！';
+      q.kind==='collect'?'正好拿齐！谢谢你帮我留着。':q.kind==='change'?'现在刚刚好，谢谢你！':q.pay?(shop.edition===3?'收好啦，谢谢你！':'零钱收到了，谢谢！'):'谢谢小店长！';
     line=q.kind==='pickup'?text('取走 '+q.take+' 个 · 留店 '+Bakery.sum(counts)+' 个'):
       q.kind==='collect'?text('两趟共取了 '+q.total+' 个'):portions(counts)
   }else if(phase==='wrap'){
     title=['帮我挑张贴纸吧！','给礼盒贴个好看的吧！','这份礼物要送给好朋友。'][(shop.slot+guest)%3];
     line=portions(counts)
   }else if(phase==='cash'){
-    title=q.kind==='collect'?'两趟一起付，给你 '+q.pay+' 元。':'给你 '+q.pay+' 元。';
+    title=shop.edition===3?(q.withGuest===5?'小羊来付钱！':q.kind==='collect'?'两趟一起付！':'给你！'):q.kind==='collect'?'两趟一起付，给你 '+q.pay+' 元。':'给你 '+q.pay+' 元。';
     line=text((q.kind==='collect'?'两趟共 ':'已装好 ')+q.total+' 个 · 每个 1 元')
   }else switch(q.kind){
     case 'add':
@@ -219,7 +228,7 @@ function renderOrder(){
       line=portions(packed?Bakery.targets(q,answer):q.given);break;
     case 'change':
       title=(q.confirmed&&!packed&&pair==='01'&&phase==='calc'?'等等！':'')+changeText()+'。';
-      line=packed?cake(q.index)+text('新单一共 '+answer+' 个'):text('原单')+portions(q.stock);break;
+      line=packed?cake(q.index)+text('新单一共 '+answer+' 个'):text(q.showOld?'原来 '+Bakery.sum(q.stock)+' 个':'原单')+portions(q.stock);break;
     case 'pickup':
       title='我先拿 '+q.take+' 个，哪种都行。';
       line=text('一共 '+q.total+' 个，剩下的帮我留着。');break;
@@ -254,7 +263,7 @@ function question(){
   }
   switch(q.kind){
     case 'missing':return flavor(q.given.length-1)+'要几个？';
-    case 'compare':return flavor(1)+'要几个？';
+    case 'compare':return (q.sisters?'妹妹':q.withGuest===undefined?flavor(1):names[q.withGuest])+'要几个？';
     case 'change':return '改完后一共几个？';
     case 'pickup':return '店里还要留几个？';
     case 'collect':return '两次一共拿几个？';
@@ -267,7 +276,7 @@ function termsFor(q){
   switch(q.kind){
     case 'missing':return b===null?[item(a,0),item(null,1),item(q.total,null,'总数')]:
       [item(q.total,null,'总数'),item(a,0),item(b,1),item(null,2)];
-    case 'compare':return [item(a,0),item(Math.abs(q.delta),null,'相差'),item(null,1)];
+    case 'compare':return [item(a,0,q.withGuest===undefined?undefined:names[guest]),item(Math.abs(q.delta),null,'相差'),item(null,1,q.sisters?'妹妹':q.withGuest===undefined?undefined:names[q.withGuest])];
     case 'pickup':return [item(q.total,null,'一共'),item(q.take,null,'先取'),item(null,null,'留店')];
     case 'collect':return [item(q.take,null,'上次'),...(Bakery.paths(q).length?
       q.stock.map((n,i)=>item(n,i)):[item(Bakery.sum(q.stock),null,'这次')]),item(null,null,'两次')];
@@ -333,7 +342,7 @@ function renderEquation(){
   const equation=parts=>Bakery.format(parts);
   if(route){
     const small=isFirst()?route.first:Bakery.resolveStep(route,middle);
-    const previousStep=bySlip?'留了 '+middle+' 个':middle===null?'先算':equation(route.first)+' ＝ '+middle+' ✓';
+    const previousStep=q.tenLid&&pair==='12'&&middle===10?lid11(q)+' 10 个':bySlip?'留了 '+middle+' 个':middle===null?'先算':equation(route.first)+' ＝ '+middle+' ✓';
     work.innerHTML='<div class="stepLine"><span>'+previousStep+'</span>'+
       '<b>'+small.map((term,i)=>!isFirst()&&route.second[i]===null?'<span class="carried">'+term+'</span>':equation([term])).join(' ')+' ＝</b><span class="fill"></span></div>'+
       (q.confirmed?'':'<button id="changePair">换算法</button>')
@@ -361,12 +370,24 @@ function renderEquation(){
   const next=afterMath(q);
   $('#checkAnswer').textContent=isFirst()?'记下这一步':q.amend?'确认原单':q.bill?'算总数':q.kind==='change'&&!q.model?'去改'+flavor(q.index)+'盒':
     next==='wrap'?'去封盒':next==='cash'?(q.kind==='collect'?'两趟一起收钱':'装好去收银'):next==='sold'?'交给'+names[guest]:usesBasket(q)?'去取货':'去装盒';
+  if(q.tenLid&&!route){
+    const lid=$('[data-options~="12"]');
+    if(lid){
+      lid.className='tenLid';lid.innerHTML=lid11(q)+'<span>'+q.given[0]+' ＋ '+q.given[1]+'<small>扣上盒盖</small></span>';
+      lid.setAttribute('aria-label','把 '+q.given[0]+' 和 '+q.given[1]+' 合成一盒')
+    }
+  }
   if(q.model)trail();
   speak(calcNote());focusTask();rememberSoon()
 }
 function choosePair(id){
   if(phase!=='calc'||busy()||order.confirmed||id&&!Bakery.paths(order).some(r=>r.id===id))return;
-  hideCoach();marked='';bySlip=false;pair=id;middle=null;answer='';renderEquation()
+  hideCoach();marked='';bySlip=false;pair=id;middle=null;answer='';
+  if(order.tenLid&&id==='12'){
+    middle=10;counterSound('seal');renderEquation();speak('合成一盒有 10 个。还差几个？');
+    animateCue($('.stepLine .tenPack'),[{transform:'scale(1.32)'},{transform:'scale(1)'}],240);return
+  }
+  renderEquation()
 }
 $('#working').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -532,11 +553,12 @@ function finishSale(receipt,resuming=false,tag){
   const steps=writtenSteps(q);
   $('#sum').textContent=steps?steps[0]:receipt.line;
   $('#split').textContent=steps?steps[1]:q.kind==='missing'?Bakery.format(Bakery.expression(q))+' ＝ '+answer:receipt.label;
-  $('#changeLine').textContent=q.pay?'找零 '+q.pay+' − '+q.total+' ＝ '+(q.pay-q.total)+' 元':'';
+  $('#changeLine').textContent=q.pay&&shop.edition===3?cashLine(q):q.pay?'找零 '+q.pay+' − '+q.total+' ＝ '+(q.pay-q.total)+' 元':'';
   const gifts=usesBasket(q)?q.stock.map((v,i)=>v-counts[i]):counts;
   const stamp=q.kind==='pickup'?pending?.ticket.tag:q.tag;
   $('#gifts').classList.toggle('tagged',!!stamp);
   $('#gifts').innerHTML=stamp?claimSummary(q,stamp):gifts.map((n,i)=>n?'<div class="gift" style="'+paint(q.flavors[i])+'"><div class="lid">'+(seal?stickerPic(seal):cake(i))+'</div><span>'+flavor(i)+' '+n+' 个</span></div>':'').join('');
+  if(q.tenLid)$('#gifts').innerHTML='<div class="gift mixedTen">'+lid11(q)+'<span>'+counts[0]+' ＋ '+counts[1]+' ＝ 10 个</span></div><div class="gift"><div class="lid">'+cake(2)+'</div><span>'+flavor(2)+' '+counts[2]+' 个</span></div>';
   speak(q.kind==='pickup'?'还留着 '+Bakery.sum(counts)+' 个，等'+names[guest]+'回来拿。':
     q.kind==='collect'?'两次都拿齐了！':q.kind==='open'?'谢谢！我喜欢这个搭配！':thanks[guest]);
   if(inShop())saleMessage();
@@ -547,15 +569,16 @@ function finishSale(receipt,resuming=false,tag){
 $('#send').onclick=()=>send();
 $('#next').onclick=()=>{if(done&&!busy())advance()};
 $('#another').onclick=()=>{if(done&&order.kind==='open'&&!inShop())begin(order,true)};
-$('#cat').onclick=()=>hint();
+$('#cat').onclick=()=>atFair()||isModernCash()?askHelper():hint();
 window.addEventListener('hashchange',()=>{
-  if(replayHome){markMode();return}
+  if(LAB||replayHome){markMode();return}
   const requested=location.hash.slice(1)||'shop';
   cancelSlide();cancelDrag();if(note.open)note.close();if(shopPanel.open)shopPanel.close();switchMode(requested);
   if(inShop()&&shop.stage!=='active')openShop()
 });
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||busy()||done||e.repeat)return;
+  if(atFair()||isModernCash()){stallKeydown(e);return}
   if(e.key==='Escape'&&!coach.hidden){hideCoach();return}
   if(e.key==='Enter'){
     if(e.target.id==='friend')return;

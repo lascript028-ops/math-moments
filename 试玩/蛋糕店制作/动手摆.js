@@ -7,9 +7,9 @@ function buildRows(){
   const q=order,i=changing()?q.index:0,j=changing()?q.index:1;
   const ref=Bakery.reference(q),amount=Math.abs(q.delta);
   const name=changing()?(q.delta>0?'再添':'拿出'):(q.delta>0?'多':'少');
-  $('#modelTask').innerHTML=changing()?flavor(j)+'盒<b>'+name+' '+amount+' 个</b>':flavor(j)+'比'+flavor(i)+'<b>'+name+' '+amount+' 个</b>';
-  $('#refCaption').innerHTML='<span>'+(changing()?'原来':flavor(i))+'</span><strong>'+ref+' 个</strong>';
-  $('#newCaption').innerHTML='<span>'+(changing()?'现在':flavor(j))+'</span><strong></strong>';
+  $('#modelTask').innerHTML=q.sisters?'妹妹比我<b>多 '+amount+' 个</b>':changing()?flavor(j)+'盒<b>'+name+' '+amount+' 个</b>':flavor(j)+'比'+flavor(i)+'<b>'+name+' '+amount+' 个</b>';
+  $('#refCaption').innerHTML='<span>'+(changing()?'原来':q.sisters?'小鹿':flavor(i))+'</span><strong>'+ref+' 个</strong>';
+  $('#newCaption').innerHTML='<span>'+(changing()?'现在':q.sisters?'妹妹':flavor(j))+'</span><strong></strong>';
   $('.lane.watch').style.cssText=paint(q.flavors[i]);
   $('.lane.play').style.cssText=paint(q.flavors[j]);
   $('#refRack').innerHTML=Array.from({length:10},(_,k)=>'<span class="place'+(k<ref?' full':'')+'">'+(k<ref?cake(i):'')+'</span>').join('');

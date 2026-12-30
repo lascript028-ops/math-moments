@@ -19,9 +19,20 @@ const ShopPlan=(()=>{
     {name:'星光庆典',goal:'粥粥的庆典开场啦！留好订单，收对钱。',note:'留货、改订单、配三盒，最后收银。',gift:'金爪招牌',scene:'星光庆典',list:[
       [0,'pickup',9,7,9],[1,'payAmend',7,8,1,-3],[5,'payMissing',5,8,4],[6,'payBill',7,-2],[0,'payCollect']]}
   ];
+  // 新店的首轮和设计稿逐笔对应。从日历再来，数字沿用原来的换题机制。
+  const story=[
+    [[0,'add',8,5],[1,'add',7,3,6]],
+    [[5,'missing',6,8],[6,'missing',6,9],[0,'swap',13]],
+    [[7,'compare',5,2],[2,'compare',6,-3],[5,'bill',6,3]],
+    [[4,'change',5,8,0,4],[6,'change',9,8,0,-5],[1,'amend',7,6,0,-3]],
+    [[2,'pickup',9,6,8],[0,'missing',9,7],[2,'collect'],[5,'bill',5,2]],
+    [[6,'missing',6,4,6],[3,'missing',8,5,4],[1,'amend',6,8,1,2],[0,'missing',7,6,6]],
+    [[3,'payAdd',3,5],[8,'payAdd',6,9],[5,'payChange',8,6,0,-2],[4,'payBill',6,2]],
+    [[0,'pickup',9,7,9],[1,'payAmend',7,8,1,-3],[6,'payMissing',5,8,4],[7,'payBill',7,-1],[0,'payCollect']]
+  ];
   const special=['露营餐车','池塘晚会','树屋派对','花园市集'];
   function fresh(seed=Math.floor(Math.random()*100000)){
-    return {day:0,slot:0,seed,edition:2,star:0,stage:'opening',log:[],history:[],visits:0,delivered:0,sales:0}
+    return {day:0,slot:0,seed,edition:3,star:0,stage:'opening',log:[],history:[],visits:0,delivered:0,sales:0}
   }
   // 庆典后，按市集轮换数学主题。每次保留一个完整的取货或改单双步骤。
   function market(s){
@@ -89,7 +100,7 @@ const ShopPlan=(()=>{
     return (mixed+(s.round||0)*step)%size
   }
   function vary(s,day){
-    const guests=[0,1,2,3,4,5,6];
+    const guests=s.edition===3?Array.from({length:12},(_,i)=>i):[0,1,2,3,4,5,6];
     // 野餐的两位客人和回来取货的客人要与当天故事相符。
     const fixed=s.day===0?[0,1]:s.day===4?[2]:s.day===7?[0]:[];
     const choices=guests.filter(n=>!fixed.includes(n));
@@ -115,6 +126,17 @@ const ShopPlan=(()=>{
     return {...day,list}
   }
   function today(s){
+    if(Fair.is(s))return Fair.plan(s);
+    if(s.edition===3&&s.day<8){
+      const base={...tasks[s.day],list:story[s.day]};
+      if(s.day===6){base.goal='收好、找钱，看看客人付了多少。';base.note='每个蛋糕 1 元。客人的钱在上面。'}
+      if(s.day===5)base.note='正好十个，可以合成一盒！';
+      if(!s.round)return base;
+      const next=vary(s,base);
+      // 重玩也保留关键人物，不能把妹妹或代付人的对白交给别的客人。
+      next.list.forEach((row,i)=>{row[0]=base.list[i][0]});
+      return next
+    }
     const base=tasks[s.day]||market(s);
     return s.edition===2?vary(s,base):base
   }
@@ -148,7 +170,7 @@ const ShopPlan=(()=>{
       // 第一单包含店长挑的招牌。第二单让刚上架的口味露面。
       const start=s.slot===0?s.star:s.edition===2?pick(s,61+s.slot,cap):(s.seed+s.day+s.slot*2)%cap;
       const options=Array.from({length:cap},(_,i)=>(start+i)%cap);
-      if(s.edition===2){
+      if(s.edition>=2){
         const shift=pick(s,72+s.slot,cap-1);
         options.push(...options.splice(1,shift))
       }
@@ -158,14 +180,36 @@ const ShopPlan=(()=>{
     // 只在新客人进门时启用新操作。旧店正在处理的订单和待取货单保留原来的步骤。
     if(q.kind==='change'||q.kind==='compare'&&s.day===2&&!q.bill)q.model=true;
     if(q.kind==='pickup')q.tagged=true;
-    if(s.edition===2){
+    if(s.edition>=2){
       // 第一次补数直接在十格盒里做。茶会第二单再把同一种关系写成算式。
       if(q.kind==='missing'&&q.given.length===2&&(s.slot===0||s.day===4))q.fillBox=true;
       // 先熟悉正向比较。之后偶尔让客人从已知的那盒说起。
       if(q.kind==='compare'&&(s.day===4||s.day===6||s.day>=7&&pick(s,32,2)===1))q.inverse=true
     }
-    if(paid)q.pay=q.total<10?10:20;
+    if(s.edition===3){
+      if(s.day===2&&s.slot===0)q.sisters=true;
+      if(s.day===2&&s.slot===2)q.withGuest=6;
+      if(s.day===7&&s.slot===3){q.inverse=true;q.withGuest=5}
+      if(s.day===3&&s.slot<2)q.showOld=true;
+      if(s.day===5&&s.slot===0&&a+b===10){
+        q.tenLid=true;
+        if(!s.round)q.flavors=[0,1,3]
+      }
+      if(!s.round&&s.day===5&&s.slot===1)q.flavors=[7,3,0];
+      if(!s.round&&s.day===6&&s.slot===1)q.flavors=[8,3];
+    }
+    if(paid){
+      if(s.edition===3){
+        const amount=q.total+(q.amend?.[1]||0);
+        q.pay=Fair.sum(storyMoney(s,amount))
+      }else q.pay=q.total<10?10:20
+    }
     return {guest,q}
+  }
+  function storyMoney(s,due){
+    if(!s.round)return (s.day===6?[[10],[10,5],[20],[10,5]]:[null,[10,2],[20],[10,5],[10,5]])[s.slot].slice();
+    const diff=(s.day===6?[2,0,3,1]:[0,0,2,1,-1])[s.slot];
+    return Fair.bills(Math.min(20,due+diff))
   }
   function follow(q,ns){
     const flavors=q.flavors.slice(),pay=q.pay?{pay:q.pay}:{};
@@ -174,7 +218,7 @@ const ShopPlan=(()=>{
       const total=q.total+delta;
       return {kind:'change',given:[null,null],stock:ns.slice(),index,delta,flavors,total,confirmed:true,model:true,...pay}
     }
-    if(q.bill)return {kind:'add',given:ns.slice(),flavors,total:q.total,subtotal:true,compared:q.delta,...pay};
+    if(q.bill)return {kind:'add',given:ns.slice(),flavors,total:q.total,subtotal:true,compared:q.delta,...(q.withGuest!==undefined?{withGuest:q.withGuest}:{}),...pay};
     if(q.swap){
       // 从孩子实际装好的两盒出发。两种都要有，不能溢出，也不出只把两个数掉个头的题。
       const options=[];
@@ -189,7 +233,7 @@ const ShopPlan=(()=>{
     }
     return null
   }
-  const last=s=>s.slot+1===today(s).list.length;
+  const last=s=>s.fair?.kind==='single'||s.slot+1===today(s).list.length;
   function record(s,q,guest,ns){
     const amount=q.kind==='pickup'?q.take:q.kind==='collect'?q.total-q.take:q.total;
     const cash=q.pay?q.total:0;
@@ -200,19 +244,22 @@ const ShopPlan=(()=>{
   }
   const totals=s=>s.log.reduce((acc,r)=>({count:acc.count+r.count,cash:acc.cash+r.cash}),{count:0,cash:0});
   function close(s){
-    if(s.stage!=='active'||s.log.length!==today(s).list.length||!last(s))return false;
+    if(s.stage!=='active'||s.log.length!==(s.fair?.kind==='single'?1:today(s).list.length)||!last(s))return false;
     s.history.push({day:s.day,star:s.star,...totals(s)});
     if(s.history.length>16)s.history.splice(8,1);
-    s.stage='closing';return true
+    s.stage='closing';if(Fair.is(s))Fair.mark(s);return true
   }
   function next(s,star){
     if(s.stage!=='closing'||!choices(s).includes(star))return false;
-    s.slot=0;s.day++;s.edition=2;s.star=star;s.log=[];s.stage='opening';return true
+    if(s.fair?.marks.length===16)return false;
+    s.slot=0;s.day++;s.edition=3;s.star=star;s.log=[];s.stage='opening';
+    if(s.day>=8)Fair.begin(s,s.fair?.marks.length||0);
+    return true
   }
   // 前八天的收店记录始终保留，日历里的单日练习没有这些记录。
   function completed(s){
     return (s.day>7||s.day===7&&s.stage==='closing')&&tasks.every((_,i)=>s.history[i]?.day===i)
   }
-  return {tasks,today,fresh,mission,limit,choices,follow,last,record,totals,close,next,completed}
+  return {tasks,today,fresh,storyMoney,mission,limit,choices,follow,last,record,totals,close,next,completed}
 })();
 if(typeof module!=='undefined' && module.exports)module.exports=ShopPlan;

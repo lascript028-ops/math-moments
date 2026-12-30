@@ -74,6 +74,7 @@ button:active:not(:disabled){transform:translateY(.21cqw)}
 @@SCENESTYLE@@
 @@PASSSTYLE@@
 @@GALASTYLE@@
+@@FAIRSTYLE@@
 </style>
 <main>
 <button id="name" aria-label="我的蛋糕店和开店日历" aria-haspopup="dialog">猫咪蛋糕店</button>
@@ -99,6 +100,7 @@ button:active:not(:disabled){transform:translateY(.21cqw)}
   <div id="trail" aria-label="这笔订单的进度"></div>
 </header>
 <div id="counter">
+  <section id="stall" class="paper" hidden aria-label="市集操作台"></section>
   <section id="till" class="paper" aria-label="记订单">
     <div id="sheet">
       <h2 id="question"></h2>
@@ -219,8 +221,9 @@ button:active:not(:disabled){transform:translateY(.21cqw)}
       <div id="startButtons"></div>
     </div>
   </section>
+  <section id="harbour" hidden aria-label="金爪市集"></section>
   <section id="diary" hidden><h2>开店日历</h2>
-    <div id="marketBook" hidden></div>
+    <div id="oldMarks" hidden></div><div id="marketBook" hidden></div>
     <div id="calendar"></div>
     <p id="stats"></p>
     <button class="action" id="diaryBack">回到店里</button>
@@ -249,7 +252,7 @@ button:active:not(:disabled){transform:translateY(.21cqw)}
     </div>
   </section>
   <nav id="shopNav">
-    <button id="diaryButton">开店日历</button>
+    <button id="labEntry" hidden>选关试玩</button><button id="diaryButton">开店日历</button>
     <button id="replayDay" hidden>再玩这天</button>
     <button id="freeButton">自由练习</button>
     <button id="familyButton"><span id="netMark"></span>家庭设置</button>
@@ -260,9 +263,10 @@ button:active:not(:disabled){transform:translateY(.21cqw)}
 <script>
 'use strict';
 const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q)),music=$('#music');
-const state={music:true};let player;
-try{state.music=localStorage.getItem('cake-song')!=='off'}catch{}
-function save(){try{localStorage.setItem('cake-song',state.music?'on':'off')}catch{}}
+const LAB=@@LAB@@;
+const state={music:!LAB};let player;
+if(!LAB)try{state.music=(localStorage.getItem('cake-song-v2')??localStorage.getItem('cake-song'))!=='off'}catch{}
+function save(){if(LAB)return;try{localStorage.setItem('cake-song-v2',state.music?'on':'off')}catch{}}
 function flash(text){speak(text)}
 function musicIcon(){
  music.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M8 18V6L21 3V15"/><ellipse cx="5" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="18" cy="15" rx="3" ry="2.5" fill="currentColor"/>'+(state.music?'':'<path d="M2 2L22 22" stroke="#cb513b" stroke-width="3"/>')+'</svg>';
@@ -300,10 +304,11 @@ const cakes=['straw','blue','choc','mango','matcha','peach','cookie','taro','che
 const tints=['#ffdad2','#dcecff','#f0d5ac','#ffe29d','#d4eab5','#ffe1e4','#e9ded3','#ecdaf9','#ffd6cc'];
 const bands=['#c44a45','#5275aa','#945635','#b76b0b','#538349','#c85d76','#756255','#8054ac','#b13447'];
 const paint=k=>'--band:'+bands[k]+';--tint:'+tints[k];
-const thanks=['谢谢店长！我要带去野餐！','太好啦，生日会可以开始啦！','带到小池塘，和朋友们一起吃！','我要带着蛋糕去露营！','谢谢，今天是奶奶的生日！','草地音乐会有点心啦！','树屋茶会可以开始啦！'];
-const names=['小兔','小熊','小鸭','小狐狸','熊猫','小羊','小松鼠'],faces=['bunny','bear','duck','fox','panda','lamb','squirrel'];
+const thanks=['谢谢店长！我要带去野餐！','太好啦，生日会可以开始啦！','带到小池塘，和朋友们一起吃！','我要带着蛋糕去露营！','谢谢，今天是奶奶的生日！','草地音乐会有点心啦！','树屋茶会可以开始啦！','妹妹一定很开心！','纽扣钱袋收好啦！','一起去露营啦！','船要开啦！','气球飞起来啦！'];
+const names=['小兔','小熊','小鸭','小狐狸','熊猫','小羊','小松鼠','小鹿','小刺猬','小浣熊','小水獭','小象'],faces=['bunny','bear','duck','fox','panda','lamb','squirrel','deer','hedge','raccoon','otter','elephant'];
 </script>
 <script>@@RULES@@</script>
+<script>@@FAIR@@</script>
 <script>@@PLAN@@</script>
 <script>@@PLAY@@</script>
 <script>@@MOVES@@</script>
@@ -321,5 +326,9 @@ const names=['小兔','小熊','小鸭','小狐狸','熊猫','小羊','小松鼠
 <script>@@INSTALL@@</script>
 <script type="application/octet-stream" id="paperData">@@PAPER@@</script>
 <script>@@GALA@@</script>
+<script>@@STORE11@@</script>
+<script>@@CASH11@@</script>
+<script>@@PLAY11@@</script>
+<script>@@MAP11@@</script>
 <script>musicIcon();startGame();</script>
 </html>

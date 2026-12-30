@@ -5,10 +5,11 @@ let reg,offlineLabel='准备中',detail='',updating=false,waiting=null,lastCheck
 function installText(){
   const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   const title='猫咪蛋糕店  v'+gameVersion+'  ·  '+offlineLabel;
-  const tip=isPWA?(standalone?'显示「可离线」后就可以断网玩。更新时请先联网。':'iPad 请用 Safari 分享到主屏幕。添加后，保持联网，从新图标再打开一次。'):'这是单文件版。iPad 可从试玩网站或家庭网址安装。';
-  $('#homeText').textContent=title+'\n'+(detail?(onlinePreview?detail.replaceAll('家庭 Wi-Fi','网络').replaceAll('家庭服务器','试玩网站').replaceAll('家庭版本','试玩版本').replaceAll('打开 Mac 上的家庭服务后',''):detail)+'\n':'')+tip;
+  const available=isPWA&&window.isSecureContext&&!!navigator.serviceWorker;
+  const tip=isPWA&&!available?'进度只保存在这台设备的当前地址。':isPWA?(standalone?'显示「可离线」后就可以断网玩。更新时请先联网。':'iPad 请用 Safari 分享到主屏幕。添加后，保持联网，从新图标再打开一次。'):'这是单文件版。iPad 可从公开网址或家庭网址安装。';
+  $('#homeText').textContent=title+'\n'+(detail?(onlinePreview?detail.replaceAll('家庭 Wi-Fi','网络').replaceAll('家庭服务器','游戏网站').replaceAll('家庭版本','游戏版本').replaceAll('打开 Mac 上的家庭服务后',''):detail)+'\n':'')+tip;
   $('#netMark').textContent=isPWA?offlineLabel:'';
-  $('#checkUpdate').hidden=!isPWA;
+  $('#checkUpdate').hidden=!available;
   $('#checkUpdate').textContent=waiting?'保存并更新':'检查更新'
 }
 function workerMessage(worker,type){
@@ -47,7 +48,7 @@ function observe(worker){
     if(worker.state==='installed'&&navigator.serviceWorker.controller)announce(worker);
     if(worker.state==='activated'){detail='';verifyOffline()}
     if(worker.state==='redundant'&&offlineLabel!=='可离线'){
-      offlineLabel='未备齐';detail='离线资源下载中断，请在家里点检查更新。';installText()
+      offlineLabel='未备齐';detail='离线资源下载中断，请联网后点检查更新。';installText()
     }
   })
 }
@@ -59,7 +60,7 @@ async function checkInstall(manual=false){
   try{
     if(!reg){
       reg=await navigator.serviceWorker.getRegistration('./');
-      if(!reg)reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+      if(!reg||reg.scope!==new URL('./',location.href).href)reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
       reg.addEventListener('updatefound',()=>observe(reg.installing));
       observe(reg.installing);
       navigator.serviceWorker.ready.then(async ready=>{
@@ -73,7 +74,7 @@ async function checkInstall(manual=false){
       if(manual&&!reg.installing&&!reg.waiting){
         detail='已经是当前家庭版本。';await verifyOffline(true)
       }
-    }else if(!navigator.onLine&&manual)detail='当前离线，回到家里再检查更新。'
+    }else if(!navigator.onLine&&manual)detail='当前离线，联网后再检查更新。'
   }catch{
     if(!had&&!(await verifyOffline()))offlineLabel='未备齐';
     if(manual||offlineLabel!=='可离线')detail=had?'暂时连不到家庭服务器，可以继续玩。':'请连上家庭 Wi-Fi，打开 Mac 上的家庭服务后重试。'
@@ -92,7 +93,7 @@ function applyUpdate(){
 function setupInstall(){
   if(!isPWA){offlineLabel='单文件';installText();return}
   if(!navigator.serviceWorker||!window.isSecureContext){
-    offlineLabel='未就绪';detail='安装需要受信任的家庭 HTTPS 网址。';installText();return
+    offlineLabel='未就绪';detail='请使用支持离线安装的 HTTPS 网址。';installText();return
   }
   installText();
   navigator.serviceWorker.addEventListener('controllerchange',()=>{

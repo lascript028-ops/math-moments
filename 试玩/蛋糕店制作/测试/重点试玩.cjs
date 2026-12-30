@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url');
 const file=process.argv[2]||path.join(__dirname,'../../重点订单试玩/index.html');
 const shots=process.argv[3];
-const action=fs.readFileSync(path.join(__dirname,'营业操作.js'),'utf8').split('  const snapshot=')[0]+'})()';
+const action='(()=>{'+fs.readFileSync(path.join(__dirname,'市集/营业操作.js'),'utf8').split('  const snapshot=')[0]+'}playStep11()})()';
 (async()=>{
  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
  const errors=[];
@@ -51,7 +51,7 @@ const action=fs.readFileSync(path.join(__dirname,'营业操作.js'),'utf8').spli
     await tap('#useRow');await stage('calc');
     assert.equal(await p.evaluate(()=>middle),want);
     await shot('用新数量算'+width);await act();await stage('cash');
-    await tap('#countWith');await tap('[data-money="1"]');await shot('接着数'+width);
+    await tap('[data-act="count"]');assert(await p.isVisible('.count11'));await shot('接着数'+width);
     await act();await stage('sold');
     await hit('#next');await p.waitForTimeout(245);await shot('带着贴纸回来'+width);
     await hit('#talkGo');await shot('小兔说上次拿了'+width);await p.waitForTimeout(245);await hit('#talkGo');await stage('calc');
@@ -91,7 +91,11 @@ const action=fs.readFileSync(path.join(__dirname,'营业操作.js'),'utf8').spli
           await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:6});
           assert.match(await p.innerText('.previewPair'),/＋/);await shot('拖两张卡'+width);await p.mouse.up()
         }else for(const n of id)await tap('[data-term="'+n+'"]');
-        await act();await stage('calc');await shot((i===1?'凑好再加':'合好再减')+width)
+        if(i===8&&await p.evaluate(()=>!!order.tenLid)){
+          assert.equal(await p.evaluate(()=>middle),10);
+          assert(await p.isVisible('.stepLine .tenPack'))
+        }else await act();
+        await stage('calc');await shot((i===1?'凑好再加':'合好再减')+width)
       }
       if(i===2){
         await stage('pack');assert(await p.isVisible('.box.fixed'));await shot('补一盒'+width);
@@ -124,8 +128,8 @@ const action=fs.readFileSync(path.join(__dirname,'营业操作.js'),'utf8').spli
         if(i===1)await shot('选贴纸'+width)
       }
       for(let k=0;k<5&&!await p.isVisible('#sold');k++){
-        if(i===10&&await p.isVisible('#cashier')){
-          await tap('#cat');await tap('[data-money="1"]');await shot('数零钱'+width)
+        if(i===10&&await p.isVisible('.register11')){
+          await tap('#cat');await tap('[data-act="count"]');await shot('数零钱'+width)
         }
         await act()
       }
@@ -157,6 +161,7 @@ const action=fs.readFileSync(path.join(__dirname,'营业操作.js'),'utf8').spli
   await tap('#name');await tap('#tryFinish');await tap('#prizeBack');await hit('#shift');
   assert(await p.isVisible('#talkGo'));assert.equal(await p.innerText('#words'),now);
   assert.deepEqual(await p.evaluate(()=>[localStorage.getItem('cake-shop-v1'),localStorage.getItem('cake-song')]),['原店','off']);
+  assert.deepEqual(await p.evaluate(()=>[localStorage.getItem('cake-shop-v2'),localStorage.getItem('cake-song-v2')]),[null,null]);
   console.log('通过 通关预览、满分、刷新不留试玩分数、返回未完成的短营业，原店无变化');
   assert.deepEqual(errors,[])
  }finally{await browser.close()}

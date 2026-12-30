@@ -10,6 +10,7 @@ function stopCues(){
 }
 quiet.addEventListener('change',stopCues);
 function guestLine(q,page){
+  if(atFair())return fairLine(page);
   const line=(words,props,reply)=>({words,props,reply});
   const stress=s=>'<em>'+s+'</em>';
   const unit=n=>stress(n+' 个');
@@ -41,9 +42,15 @@ function guestLine(q,page){
       return line('一共要 '+unit(q.total)+'，两种都想尝！',portion(0)+portion(1),'我来搭配')
     }
     case 'compare':
+      if(q.sisters||q.withGuest!==undefined){
+        const second=q.sisters?'妹妹':names[q.withGuest];
+        if(!page)return line('我带 '+unit(q.given[0])+'。',portion(0,q.given[0]));
+        return line(comparison(q)+'。'+(q.withGuest===5?'小羊来付！':''),quantity(names[guest],q.given[0])+quantity(second,'？'),'我来比一比')
+      }
       if(!page)return line(flavor(0)+'蛋糕，我要 '+unit(q.given[0])+'。',portion(0,q.given[0]));
       return line(comparison(q).replace(/(多|少) [0-9]+ 个/,s=>stress(s))+'。',list(q.given),q.model?'我来比一比':'我来算');
     case 'change':{
+      if(!page&&q.showOld)return line('原来一共 '+unit(Bakery.sum(q.stock))+'。',list(q.stock));
       if(!page)return line(q.confirmed?'刚才我订了 '+unit(Bakery.sum(q.stock))+'。':'我订了这两盒蛋糕。',list(q.stock));
       const i=q.index,verb=q.delta>0?'多要':'少要',n=Math.abs(q.delta);
       const delta='<span class="changeAmount">'+verb+'<b>'+n+'<small> 个</small></b></span>';
@@ -66,10 +73,14 @@ function showTalk(index=Number(hasOriginal(order))){
   stopCues();
   const entering=talkIndex<0;
   talkIndex=index;
-  const q=order,content=guestLine(q,index),pages=Bakery.talkPages(q);
+  const q=order,content=guestLine(q,index),pages=atFair()?fairBase().lines.length:Bakery.talkPages(q);
   const next=index+1<pages;
-  if(entering)$('#guestClose').innerHTML=pic(faces[guest]);
-  $('#speaker').textContent=names[guest];
+  if(entering)$('#guestClose').innerHTML=facePair(guest,atFair()?fairBase().other:q.withGuest);
+  $('#speaker').textContent=names[guest]+((atFair()?fairBase().other:q.withGuest)===undefined?'':'和'+names[atFair()?fairBase().other:q.withGuest]);
+  const paired=atFair()&&fairBase().duet;
+  $('#guestClose').classList.toggle('duetFirst',!!paired&&!index);
+  $('#guestClose').classList.toggle('duetNext',!!paired&&!!index);
+  if(paired)$('#speaker').textContent=names[index?fairBase().other:guest];
   $('#words').innerHTML=content.words.replace(/([，！])/g,'$1|').split('|').filter(Boolean).map(s=>'<span>'+s+'</span>').join('');
   if(!entering){
     animateCue($('#words'),[{opacity:.32,transform:'translateY(.28em)'},{opacity:1,transform:'none'}],230);
@@ -84,7 +95,7 @@ function showTalk(index=Number(hasOriginal(order))){
     if(!$('#labels').hidden)work.pack='挑贴纸';
     else if(!$('#send').disabled)work.pack='回到柜台'
   }
-  talkGo.textContent=next?'接着听':work[phase]||content.reply;
+  talkGo.textContent=next?'接着听':atFair()?content.reply:isModernCash()?'回到收银台':work[phase]||content.reply;
   talkScene.dataset.page=index;
   talkScene.classList.toggle('breakIn',!!(index&&(q.kind==='change'||q.moreBy)));
   talkScene.hidden=false;board.classList.add('speaking');
@@ -96,7 +107,7 @@ function closeTalk(){
 }
 function advanceTalk(){
   if(talkIndex<0||board.querySelector('dialog[open]'))return;
-  if(talkIndex+1<Bakery.talkPages(order)){showTalk(talkIndex+1);return}
+  if(talkIndex+1<(atFair()?fairBase().lines.length:Bakery.talkPages(order))){showTalk(talkIndex+1);return}
   const from=$('#guestClose').getBoundingClientRect();
   closeTalk();afterTalk?.();afterTalk=null;takeCounter(from);rememberSoon()
 }
@@ -141,6 +152,7 @@ function animateCue(el,frames,duration,delay=0){
 }
 function aimAt(){
   switch(phase){
+    case 'market':return null;
     case 'calc':return !coach.hidden?$('#workMat'):choosing?$('#selectSign'):totalInput;
     case 'model':return $('.lane.play');
     case 'pack':{
@@ -157,7 +169,7 @@ function aimAt(){
       return $('#packGoal')
     }
     case 'wrap':return $('#seals');
-    case 'cash':return $('#bank');
+    case 'cash':return isModernCash()?null:$('#bank');
     case 'sold':return $('#stamp')
   }
 }

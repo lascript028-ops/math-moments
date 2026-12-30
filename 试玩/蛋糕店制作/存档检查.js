@@ -5,7 +5,8 @@ function validSave(s,B,P,inside=false){
   const list=(a,n,f)=>Array.isArray(a)&&a.length<=n&&a.every(f);
   const counts=(a,n)=>list(a,n,x=>int(x,0,10))&&a.length===n;
   const text=t=>typeof t==='string'&&t.length<=80&&!/[<>\x00-\x1f]/.test(t);
-  const guest=i=>int(i,0,6);
+  const modern=s?.shop?.edition===3;
+  const guest=i=>int(i,0,modern?11:6);
   const mode=m=>m==='shop'||m==='mix'||B.kinds.includes(m);
   const kind=k=>k==='collect'||B.kinds.includes(k);
   function recipe(q){
@@ -13,7 +14,10 @@ function validSave(s,B,P,inside=false){
     const n=q.flavors.length;
     if(n<2||new Set(q.flavors).size!==n||!list(q.given,n,v=>v===null||int(v,1,10))||q.given.length!==n)return false;
     if(n===3&&!['missing','add'].includes(q.kind))return false;
-    if(q.pay!==undefined&&(![10,20].includes(q.pay)||q.pay<=q.total))return false;
+    if(q.pay!==undefined&&(modern?!int(q.pay,1,20):(![10,20].includes(q.pay)||q.pay<=q.total)))return false;
+    if(q.tenLid!==undefined&&(!modern||q.tenLid!==true||q.kind!=='missing'||n!==3||q.given[0]+q.given[1]!==10))return false;
+    if(q.showOld!==undefined&&(!modern||q.showOld!==true||q.kind!=='change'))return false;
+    if(q.withGuest!==undefined&&(!modern||!guest(q.withGuest)))return false;
     if(['bill','subtotal','swap','swapAgain','confirmed'].some(f=>q[f]!==undefined&&typeof q[f]!=='boolean'))return false;
     if(q.amend&&(!Array.isArray(q.amend)||q.amend.length!==2||!int(q.amend[0],0,1)||!int(q.amend[1],-5,5)||q.kind!=='add'))return false;
     if(q.stock&&!counts(q.stock,n))return false;
@@ -40,7 +44,7 @@ function validSave(s,B,P,inside=false){
   }
   const sticker=v=>v===undefined||['heart','flower','paw','fish','star','leaf'].includes(v);
   function desk(d){
-    if(!d||!recipe(d.order)||!guest(d.guest)||!list(d.queue,7,guest)||!list(d.deck,8,x=>B.kinds.includes(x)))return false;
+    if(!d||!recipe(d.order)||!guest(d.guest)||!list(d.queue,modern?12:7,guest)||!list(d.deck,8,x=>B.kinds.includes(x)))return false;
     const q=d.order,l=q.given.length;
     // v1.0.2 的旧柜台有完整的装盒历史，local.1 另存了前两数的小计。
     const legacy=d.phase===undefined;
@@ -81,7 +85,11 @@ function validSave(s,B,P,inside=false){
     if(d.pending&&(!guest(d.pending.guest)||!int(d.pending.wait,0,2)||!recipe(d.pending.ticket)||d.pending.ticket.kind!=='collect'))return false;
     if(q.tagged&&d.done&&(!d.pending?.ticket?.tag||d.pending.guest!==d.guest||
       d.pending.ticket.take!==q.take||!d.counts.every((v,i)=>v===d.pending.ticket.stock[i]&&q.flavors[i]===d.pending.ticket.flavors[i])))return false;
-    if(d.tender!==null&&(!q.pay||d.done||!list(d.tender,16,i=>[1,2,5,10].includes(i))))return false;
+    if(d.tender!==null&&(!q.pay||d.done||!list(d.tender,modern?32:16,i=>[1,2,5,10].includes(i))))return false;
+    if(modern&&q.pay&&(d.done||d.tender)){
+      const rows=Journey.mainPay(s.shop,q);
+      if(!Journey.tillOK(rows,d.money,d.done)||!d.done&&!Fair.same(d.tender,d.money.coins)||Fair.sum(rows[0].bills)!==q.pay)return false
+    }else if(d.money!=null)return false;
     if(d.bySlip!==undefined&&(d.bySlip!==true||!q.tag||d.pair!=='12'||d.middle!==B.sum(q.stock)))return false;
     if(d.handWrap!==undefined&&(d.handWrap!==true||!['pack','wrap','sold'].includes(d.phase)))return false;
     if((d.phase==='wrap'||d.handWrap||d.seal)&&(q.pay||q.fillBox||q.amend||q.bill||!['add','missing','compare'].includes(q.kind)))return false;
@@ -93,22 +101,30 @@ function validSave(s,B,P,inside=false){
     return true
   }
   try{
-    if(!s||s.version!==1||!mode(s.mode)||!s.desks||!s.desks[s.mode]||!Object.entries(s.desks).every(([k,d])=>mode(k)&&desk(d)))return false;
-    if(!list(s.slips,6,r=>guest(r.guest)&&sticker(r.seal)&&(r.first===undefined||text(r.first))&&[r.title,r.front,r.back,r.caption].every(text)))return false;
+    if(!s||(s.version!==1&&s.version!==2)||!mode(s.mode)||!s.desks||!s.desks[s.mode]||!Object.entries(s.desks).every(([k,d])=>mode(k)&&(k==='shop'&&Fair.is(s.shop)?true:desk(d))))return false;
+    if(!list(s.slips,6,r=>guest(r.guest)&&sticker(r.seal)&&
+      (r.lid===undefined||modern&&Array.isArray(r.lid)&&r.lid.length===3&&r.lid[0]!==r.lid[1]&&int(r.lid[0],0,8)&&int(r.lid[1],0,8)&&int(r.lid[2],1,9))&&(r.first===undefined||text(r.first))&&[r.title,r.front,r.back,r.caption].every(text)))return false;
     const x=s.shop;
-    if(x.edition!==undefined&&x.edition!==2)return false;
+    if(x.edition!==undefined&&x.edition!==2&&!modern)return false;
+    if(x.fair&&!Fair.is(x)||modern&&x.day>=8&&!Fair.is(x)||modern&&s.version!==2)return false;
     if(x.round!==undefined&&!int(x.round))return false;
     if(x.rounds!==undefined&&(!list(x.rounds,8,i=>int(i))||x.rounds.length!==8))return false;
     if(s.replay!==undefined&&(inside||!s.replay||s.replay.mode!=='shop'||!validSave(s.replay,B,P,true)||
-      !int(s.replay.shop.day,0,7)||!x.history.some(h=>h.day===s.replay.shop.day)))return false;
+      !(Fair.is(s.replay.shop)?(x.fair?.marks?.length>s.replay.shop.fair.at):
+        (int(s.replay.shop.day,0,7)&&x.history.some(h=>h.day===s.replay.shop.day)))))return false;
     if(!x||![x.seed,x.day,x.slot,x.visits,x.delivered,x.sales].every(v=>int(v))||!int(x.star,0,P.limit(x)-1))return false;
     if(!['opening','active','closing'].includes(x.stage)||x.slot>=P.today(x).list.length)return false;
-    if(!list(x.log,6,r=>guest(r.guest)&&kind(r.kind)&&int(r.count,1,20)&&int(r.cash,0,20)))return false;
-    if(!list(x.history,16,r=>int(r.day)&&int(r.star,0,8)&&int(r.count,1,120)&&int(r.cash,0,120)))return false;
+    if(!Fair.is(x)&&!list(x.log,6,r=>guest(r.guest)&&kind(r.kind)&&int(r.count,1,20)&&int(r.cash,0,20)))return false;
+    if(!list(x.history,16,r=>int(r.day)&&int(r.star,0,8)&&int(r.count,1,modern?400:120)&&int(r.cash,0,modern?400:120)))return false;
     if(x.exam!==undefined){
       if(inside||!P.completed(x)||!x.exam||!int(x.exam.last,0,100)||!int(x.exam.best,x.exam.last,100))return false
     }
     const h=s.desks.shop;
+    if(Fair.is(x))return Journey.validate(x,h,inside);
+    if(h&&modern&&h.order.pay){
+      const amount=h.order.total+(h.order.amend?.[1]||0);
+      if(h.order.pay!==Fair.sum(P.storyMoney(x,amount)))return false
+    }
     if(!h)return !x.day&&!x.slot&&!x.log.length&&x.stage==='opening';
     if(x.log.length!==x.slot+Number(h.done)||x.stage==='closing'&&(!P.last(x)||!h.done))return false;
     if(x.stage==='opening'&&(h.done||x.slot))return false;

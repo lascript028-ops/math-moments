@@ -1,0 +1,389 @@
+/* 四站的景色装在相册、邀请函和小票里。 */
+.pic:is(.deer,.hedge,.raccoon,.otter,.elephant,.parcel){background-image:url('@@VISITORS@@');background-size:300% 200%;background-repeat:no-repeat}
+.hedge{background-position:50% 0}.raccoon{background-position:100% 0}.otter{background-position:0 100%;clip-path:inset(0 2% 0 0)}.elephant{background-position:50% 100%}.parcel{background-position:100% 100%}
+.friends{display:flex;align-items:end;width:100%;height:100%;filter:drop-shadow(0 .27em .17em #502a1955)}
+.friends .pic{flex:0 0 62%;max-width:62%}.friends .pic+.pic{margin-left:-24%;transform:scale(.97) translateY(2%)}
+#guestClose .friends{width:164%;margin-left:-32%}
+#friend:has(.friends){width:22%;left:1.3%}
+.place11{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:.6em}
+.place11:before,.visiting #talkScene:after{content:'';position:absolute;inset:0;background-image:url('@@PLACES@@');background-size:200% 200%;background-position:var(--scene,0 0)}
+.p0{--scene:0 0}.p1,[data-place="1"]{--scene:100% 0}.p2,[data-place="2"]{--scene:0 100%}.p3,[data-place="3"]{--scene:100% 100%}
+.visiting #talkScene:after{bottom:auto;top:0;height:100cqw;transform:translateY(-25%);pointer-events:none;z-index:-1;mask-image:linear-gradient(#000 53%,transparent 76%);-webkit-mask-image:linear-gradient(#000 53%,transparent 76%)}
+.visiting #guestClose>.pic,.visiting #guestClose .friends{filter:drop-shadow(0 -.13em .18em #fff9d9) drop-shadow(0 .28em .18em #63311a55)}
+#harbour,#marketBook,#oldMarks,#counter #stall{--h:5.35cqw;--mint:#236953;--toast:#8b4f26;--line11:#ddad68;--sun:#ffe7b3;font-size:2cqw;color:#653923;line-height:1.29;text-align:center}
+#harbour{background:radial-gradient(ellipse at 32% 48%,#fffef7,#fff5d8)}
+#shop[data-page=harbour]{width:86cqw}
+#harbour h2,.work11 h2{font-size:1.38em;line-height:1.23;margin:0;font-weight:800;color:#703718}
+#harbour h2{font-size:1.65em}
+#harbour small,#marketBook small{font-size:.82em;display:block}
+.overline11{display:inline-block;letter-spacing:.06em;color:var(--mint);font-size:.95em}
+.ctl11,.go11{display:inline-flex;justify-content:center;flex-wrap:nowrap;align-items:center;min-height:var(--h);font-size:1em;line-height:1.18;padding:.2em .86em;gap:.22em;white-space:nowrap;border:.09em solid var(--line11);background:linear-gradient(#fff6d9,#ffe1a0);color:#79421e;border-radius:.63em;box-shadow:0 .15em #c4894a,inset 0 .12em #fff9;transition:filter .12s}
+.go11:disabled,.ctl11:disabled{opacity:.55}
+.ctl11:not(:disabled):active,.go11:not(:disabled):active{filter:brightness(.95);box-shadow:inset 0 .12em #89512333}
+.ctl11.green11,.go11.green11{background:linear-gradient(#439d80,#1e7460);border-color:#1e634d;box-shadow:0 .16em #144e3e,inset 0 .12em #fff6;color:#fffef0;font-size:1.1em;letter-spacing:.05em}
+.ctl11.red11{background:linear-gradient(#c96f46,#ae512e);color:white;border-color:#9e4827;box-shadow:0 .15em #763313}
+.go11.chosen11,.ctl11[aria-pressed=true]:not(.pick11){background:#ddf4e0;color:#185a45;border-color:#358868;box-shadow:0 .14em #317356,inset 0 0 0 .09em #38926c}
+.paper11,.visit11,.step11,.group11,.award11,.slip11,.photoGoods{display:flex;align-items:center;justify-content:center}
+.paper11{flex-direction:column;padding:1.36em 1.6em 1.55em;gap:.72em;min-width:0}
+.visit11{padding:1.75em 1.6em;gap:1.45em}
+.visit11 .paper11{flex:1;padding:0;gap:.9em}
+.step11{gap:.65em;flex-wrap:wrap;justify-content:center}
+.step11 .green11{font-size:1.12em;min-height:calc(var(--h)*1.12);padding-inline:1.45em}
+.swapStar11 .pic{width:2em}
+.group11{gap:.4em}.group11>span{width:4.3em;height:4.3em;background:#ffedc3;border:.12em solid #e5bb78;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.icon11{display:block;width:100%}.group11 .come11{background:#e6f4db;border-color:#529674}
+.served11:after{position:absolute;bottom:-.15em;right:0;content:'✓';border-radius:50%;background:#257558;color:white;padding:.08em .28em}
+.award11{font-size:1.16em;color:#a14321}.award11:empty{display:none}
+.exam11{background:transparent;box-shadow:none;border:0;color:#975221;font-size:.9em;min-height:2.4em}.exam11 .sealArt{width:1.7em}
+.photo11,.miniPrint{position:relative;padding:.44em;background:white;box-shadow:0 .23em .55em #5725023d;transform:rotate(-3deg);border-radius:.56em;max-width:100%;width:14.8em;flex-shrink:0}
+.photo11>b,.miniPrint>b{display:block;font-size:.96em;padding:.43em .24em .16em;color:#6a3922}
+.photoGoods{position:absolute;top:5.4em;left:0;width:100%;filter:drop-shadow(0 .18em .12em #552a214d)}
+.photoGoods>:is(.pic,.sealArt,.flag11,.parcel11){width:7.1em}.photoGoods>.icon11{width:8em}
+.stamp11{position:absolute;right:-.32em;top:-.45em;border:.14em double #ad4a26;border-radius:50%;padding:.17em;line-height:1.08;text-align:center;width:1.93em;aspect-ratio:1;display:grid;place-items:center;font-size:1.85em;background:#fff4d2;box-shadow:inset 0 0 0 .08em white,0 .1em .14em #7c422f66;transform:rotate(8deg)}
+.round1{border-color:#217654}.round2{border-color:#9f4e8e}.round3{border-color:#96572a;background:#384883}
+.visit11 .stamp11{animation:stampIn11 .36s ease-out}
+@keyframes stampIn11{0%{transform:scale(1.75) rotate(20deg);opacity:0}72%{transform:scale(.9)}}
+.cards11,.rounds11{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:.72em}
+.cards11{margin:.25em 0}.cards11 .card11,.rounds11 .go11{flex-direction:column;padding:.4em .15em;gap:.27em;min-width:0}
+.rounds11 .go11{min-height:calc(var(--h)*1.06)}
+.cards11 .card11{position:relative;padding:.34em .34em .65em;background:#fffbec}
+.card11 .place11{margin-bottom:.12em}.card11 small,.rounds11 small{color:#835831}.card11 .pic{width:5.8em}
+#marketBook,#oldMarks{margin:.65em 0;padding:.9em 1.2em;border-radius:.8em;background:#ffedc9}
+#marketBook .rounds11{margin:.65em 0 1em}
+#marketBook .stamp11{font-size:1.36em}#marketBook .card11:disabled{filter:grayscale(.85)}
+#oldMarks summary{cursor:pointer;color:#875129}
+.slips11{display:grid;width:100%;text-align:left;font-size:.9em;gap:.28em}.slip11{padding:.35em .6em;gap:.6em;background:#fffef4;border-bottom:.1em dashed #d0ab75}
+.slip11 .pic{width:3em}.slip11 div{flex:1}.slip11 b{color:#21725c}
+.oldSlip11{padding:.4em .72em;background:#ffedc9;border-radius:.4em;color:#693c2b}
+#shopNav button{min-height:44px}
+@media(max-aspect-ratio:1/1){
+  #shop[data-page=harbour]{width:94cqw}
+  #harbour,#marketBook,#oldMarks{font-size:2.57cqw;--h:7.1cqw}
+  .visit11{padding:1.45em 1.1em;gap:1em}.visit11 .photo11{width:12.5em}.visit11 .photoGoods{top:4em}
+  .visit11 .group11>span{width:3.6em;height:3.6em}
+  .visiting #talkScene:after{transform:translateY(-8%)}
+}
+@media(orientation:portrait) and (max-width:600px){
+  #harbour,#marketBook,#oldMarks{font-size:3.65cqw;--h:11.8cqw}
+  .step11{gap:.55em}.step11 .go11{padding-inline:.74em}
+  .paper11{padding:1em .75em}.visit11{flex-direction:column;padding:1em}
+  .visit11 .photo11{width:10em}.visit11 .photoGoods{top:2em}
+  .cards11,.rounds11{grid-template-columns:repeat(2,1fr);gap:.58em}
+  .days11{grid-template-columns:repeat(4,1fr)}.days11 .card11{font-size:.68em}
+  .card11 .place11{width:8em;max-width:100%}.days11 .card11 .pic{width:4.7em}
+}
+@media(prefers-reduced-motion:reduce){.visit11 .stamp11{animation:none}}
+/* 柜台上的工具随订单翻页。主线的旧钱盘只给原样接续的旧订单使用。 */
+:is(.visiting,.pay11) #counter>section:not(#stall){display:none!important}
+#counter #stall{width:90%;grid-template-columns:100%;--h:5.25cqw;--m:1cqw;--rule:1px dashed #d6a55a;overflow:hidden;line-height:1.2}
+#counter #stall.stage-math{grid-template-columns:61% 39%}
+#counter #stall.register11{grid-template-columns:49% 51%}
+#stall>*{min-width:0;min-height:0}
+#stall :where(.pad11,.mathSide,.giftDesk,.labelDesk,.pairDesk,.matDesk,.sent11,.traySide,.billSide,.askSide,.board11,.takeBoard){display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;min-width:0;min-height:0}
+:is(.visiting,.pay11) #cat[aria-expanded=true]:after{content:"再帮帮我"}
+.visiting #buyer{font-size:2.12cqw;max-width:99%;text-wrap:balance}
+.visiting #buyer b{flex-shrink:0}
+.visiting #req{font-size:2.03cqw;gap:.56em}
+.visiting #req .orderNumber{flex-direction:column;background:#ffedbf;font-size:.96em;padding:.28em .7em;border:.08em solid #edc887;min-width:5em;border-radius:.76em}
+.visiting #req .orderNumber b{color:#5e321e;font-size:1.48em}
+.visiting #req small{font-size:.66em}
+.visiting #req .sealArt,.visiting #req .flag11{width:3.1em}
+#trail .hold11{display:inline-flex;align-items:center;color:#733c29;background:#ffe4af;gap:.15em;padding:.1em .35em}
+.hold11 .sealArt{width:1.8em}
+#props .per11,.visiting #req .per11{font-size:.86em;color:#286456}
+#props>.flag11{width:4.2em}
+.parcel11{display:inline-flex;align-items:center;justify-content:center;position:relative;width:3.6em}
+.parcel11>.pic{width:100%}
+.parcel11.goldBox>.pic{filter:hue-rotate(28deg) saturate(1.34)}
+.parcel11>.sealArt,#req .parcel11>.sealArt{position:absolute;right:12%;bottom:11%;width:48%}
+.mathSide{gap:.44em;padding:.88em 1em}
+.pad11{padding:1em 1.3em;gap:.5em;width:100%;background:#fff0ce;border-left:var(--rule)}
+.digitRow{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);width:100%;gap:.42em .48em;flex:1;min-height:0}
+.digitRow .ctl11{padding:0;font-size:1.32em;min-height:0;background:#fffdf3;box-shadow:0 .1em #d2a163}
+.digitRow .ctl11.alt11{font-size:.95em;background:#ffe2bf}
+.pad11>.green11{width:100%;min-height:calc(var(--h)*1.13)}
+.problem11,.actions11,.smallDemo,.clerk11,.workTitle,.workFoot,.lineSteps,.lineHead,.strip11,.transferRow,.handful,.loose11,.boxDisplay,.matArea,.fairSold,.handResult,.reserved11,.giftLook,.parcelChoices,.labels11,.cachedGoods,.cachedGoods span,.giftTerms,.notes11,.customerPay,.price11,.bank11,.tray11,.twoBills,.trayTop,.cashGoal{display:flex;align-items:center;justify-content:center}
+.problem11{font-size:1.78em;color:#693820;gap:.35em;white-space:nowrap}
+.problem11.long11{font-size:1.24em;white-space:normal}
+.entry11{display:inline-block;min-width:2.45em;line-height:1.64;background:#ddf3df;box-shadow:inset 0 .06em .15em #4a64363b;border-radius:.43em;color:#185b47;letter-spacing:.018em}
+.actions11{gap:.5em}.flagButton .flag11{width:1.68em}.flagButton{padding-inline:.4em}
+.completed11,.count11{color:#1c684e;letter-spacing:.025em}
+.story11{font-size:.94em;line-height:1.38;max-width:96%;text-wrap:balance}
+.whisper11{line-height:1.25;font-size:.95em;color:#29604c;text-wrap:balance;max-width:100%}
+.whisper11.ouch{color:#a13b24}
+.nudge11{outline:.2em dashed #be4f26;outline-offset:.02em}
+.hover11,.strip11 .hover11{outline:.16em solid #208666;outline-offset:-.09em;background:#d2f4cf!important}
+.strip11 .hover11>*{opacity:1!important}
+#stall :is([data-row],.coin11,.label11){touch-action:none}
+.giftDesk,.labelDesk{padding:.9em 1.6em;gap:.35em}
+.parcelChoices{width:100%;gap:2.1em}
+.giftChoice{position:relative;width:40%;display:grid;grid-template-columns:40% 60%;grid-template-rows:auto auto auto;gap:.15em .36em;background:linear-gradient(#ffedd8,#fff5dd);padding:1em}
+.giftChoice .parcel11{grid-row:1/3;width:100%}.giftChoice .giftTerms{grid-column:1/-1;font-size:1.28em;gap:1em;margin-top:.34em}
+.giftTerms strong{background:#a44727;color:#fff9e5;padding:.28em .68em;border-radius:.34em}
+.giftLook{display:grid;grid-template-columns:repeat(4,1fr);gap:.03em;background:#fffdf6;padding:.2em;border-radius:.37em}
+.giftChoice:first-child .giftLook{grid-template-columns:repeat(3,1fr);padding-inline:1em}
+.cachedGoods{background:#fff0c6;border:.12em dashed #d99d5d;gap:1.2em;border-radius:.8em;padding:.46em 1em;min-height:3em}
+.cachedGoods span{gap:.3em;font-size:1.2em}.cachedGoods .pic{width:2.6em}.labels11{gap:1.44em}
+.label11{flex-direction:column;width:7.4em;padding:.4em}.label11 .sealArt{width:4.5em}
+.fairSold{padding:1em;gap:2.2em}
+.miniPrint{width:14.4em;flex-shrink:0}.miniPrint .place11{aspect-ratio:1.18}
+.ticketMedal{position:absolute;right:-1.08em;bottom:1.7em;background:#fff9ed;border-radius:50%;height:5.3em;width:5.3em;padding:.31em;box-shadow:0 .18em .35em #612a2166;transform:rotate(8deg)}
+.ticketMedal>:is(.flag11,.sealArt,.parcel11){width:100%}
+.sent11{flex:1;height:100%;font-size:1.04em}
+.sent11>strong{font-size:1.32em}.sent11>.green11{padding-inline:2.2em}
+.sentStamp{font-size:1.28em;color:#af492b;border:.14em double;border-radius:.49em;padding:.22em .76em;transform:rotate(-6deg);background:#fff1d6}
+.reserved11{gap:.22em}.reserved11 .pic{width:2.74em}.handResult{font-size:.76em}
+.bill11{display:inline-flex;align-items:baseline;justify-content:center;line-height:1;color:#234f3c;background:#cbe9c4;padding:.45em .32em;box-shadow:inset 0 0 0 .11em #ffffff90,inset 0 0 0 .16em currentColor;border:.1em solid;border-radius:.32em;gap:.07em;min-width:2.75em}
+.bill11 b{font-size:1.13em}.bill11 small{font-size:.66em}.bill11.yuan2{color:#285478;background:#c4e3fc}.bill11.yuan5{color:#70418b;background:#e6d4fa}.bill11.yuan10{color:#73431e;background:#f8d38e}.bill11.yuan20{color:#91331a;background:#ffd1b2}.bill11.yuan50{color:#80345c;background:#ffcdda}
+.traySide,.billSide,.askSide{padding:.6em 1em;gap:.25em}.traySide,.askSide{border-left:var(--rule);background:#fff2cf}
+.clerk11{gap:.7em}.clerk11 .ctl11{min-width:6em}
+.clerk11 .green11{min-width:8em}
+.price11{font-size:1.26em;gap:.32em;white-space:nowrap}
+.price11 b{font-size:1.57em;color:#a4431e}
+.price11 small,.given11{font-size:.73em;border-radius:.46em;padding:.26em .48em;background:#fbe39a}
+.customerPay{flex-wrap:wrap;gap:.34em .57em;max-width:100%;position:relative}
+.customerPay>.pic{width:3.06em}.notes11{gap:.17em}.customerPay:has(.notes11 .bill11:nth-child(3)) .notes11{flex-basis:100%}
+.twoBills{gap:.4em;font-size:.88em}.twoBills span{background:#f4e6c8;padding:.29em .54em;border-radius:.47em}
+.twoBills .dueNow{background:#ceefce;color:#14583f}.twoBills .accounted{color:#347255}
+.trayTop{justify-content:space-between;width:100%}.trayTop b{color:#23664d}
+.bare11{border:none;box-shadow:none;background:transparent;color:#26725a;padding-inline:.32em;font-size:.92em}
+.tray11,.bank11{width:100%;gap:.46em}.bank11{gap:.34em}
+.tray11{min-height:5.8em;border-radius:.86em;box-shadow:inset 0 .19em .22em #60351435;background:#f7d995;color:#895129;flex-wrap:wrap;padding:.32em .5em;gap:.26em}
+.coin11{box-shadow:none;background:transparent;border:none;padding:0 .08em;min-width:calc(var(--h)*.96);position:relative}
+.coin11 .bill11{font-size:1.19em;box-shadow:inset 0 0 0 .11em #ffffff90,inset 0 0 0 .16em currentColor,0 .12em currentColor}
+.bank11:has(:nth-child(6)) .coin11 .bill11,.tray11:has(:nth-child(5)) .coin11 .bill11{font-size:1em}
+.coin11 em{position:absolute;right:-.25em;bottom:-.2em;padding:.16em .34em;border-radius:.55em;font-style:normal;color:white;background:#8a4124;font-size:.79em}
+.askSide .pad11{background:none;border:0;padding:0 .25em .35em;flex:1;gap:.42em}
+.cashGoal{font-size:1.16em;gap:.25em}.compactPad .digitRow{gap:.34em}
+.register11 .tinyGift .parcel11{width:2.8em}
+/* 一排十格整体可滑。盒中两排各五个，移到哪一格就在那一格停下。 */
+.pairDesk,.matDesk{padding:.55em 1.1em .62em;gap:.36em}
+.workTitle,.workFoot,.lineHead{width:100%;gap:.5em}
+.workTitle,.workFoot{min-height:var(--h);position:relative;flex-shrink:0}
+.workTitle h2{font-size:1.27em}.workTitle button{position:absolute;right:0}
+.workFoot{justify-content:space-between}.workFoot .whisper11{flex:1}
+.pairLine{background:linear-gradient(104deg,var(--tint,#ffefc9),#fffef3);border-radius:.84em;width:100%;padding:.3em .72em .47em;border:.09em solid color-mix(in srgb,var(--band,#d4ac71) 63%,#fff3d7)}
+.lineHead{justify-content:space-between;padding:0 .38em .22em}.lineHead b{font-size:1.13em;color:#246951}
+.lineSteps{gap:.44em}.lineSteps small{font-size:.82em}.lineSteps .strip11{flex:1;justify-content:space-evenly}
+.strip11{gap:.14em;max-width:100%;flex:1;min-width:0;justify-content:flex-start}
+.strip11 .pick11{flex:1 1 0%;padding:0;min-width:0;min-height:0;width:100%;height:var(--h);max-width:calc(var(--h)*1.32);border:.08em solid #d9ae71;border-radius:.47em;box-shadow:inset 0 .1em .16em #96542034;background:#f9e2b8}
+.pick11>.pic{width:94%;max-width:var(--h);max-height:var(--h);display:block;margin:auto}
+.pick11.empty11:not(.lit11)>*{opacity:.32}.pick11.lit11{background:#e5f8d8;border-color:#348760;box-shadow:0 .09em .16em #32846f55}
+.strip11 .pick11.lit11:nth-child(5){margin-right:.1em}
+.minus11,.plus11{width:var(--h);height:var(--h);padding:0;flex-shrink:0;font-size:1.25em}
+.carryDesk .strip11{justify-content:center}
+.tenPack{background:#ffe8a9;border:.11em solid #ad6736;border-radius:.36em;box-shadow:inset 0 .08em #fffdf3,0 .12em #bd7d47;display:grid;grid-template-columns:repeat(5,1fr);width:4em;flex-shrink:0;padding:.08em .05em .17em;position:relative;overflow:hidden;flex-basis:auto}
+.tenPack:after{position:absolute;content:'';inset:0;border-radius:inherit;background:linear-gradient(140deg,transparent 15%,#ffffff55 16% 28%,transparent 29%)}
+.tenPack .pic{width:100%}.pick11 .tenPack{width:100%;border-width:.07em;border-radius:.22em;padding:.03em 0 .12em}
+.handful{gap:.34em;flex-wrap:wrap;max-width:100%}.loose11{align-items:center;flex-wrap:wrap}.loose11>.pic{width:1.56em}
+.smallDemo{gap:.6em;font-size:.8em}.smallDemo .handful{max-width:45%}
+.matArea{width:100%;min-height:0;flex:1;align-items:stretch;gap:.63em}
+.board11,.takeBoard{background:#fff3cd;box-shadow:inset 0 .12em .35em #7c472923;border-radius:.74em;flex:1;padding:.45em .55em;gap:.25em}
+.board11{width:33%;flex:none;background:#e7f4d9}
+.boxDisplay{width:100%;flex-wrap:wrap;gap:.23em;max-height:100%;min-height:0;overflow:hidden;flex:1;align-content:center}
+.boxDisplay .tenPack{width:4.1em}.boxDisplay .loose11{flex-basis:100%}.boxDisplay .loose11 .pic{width:1.58em}
+.boxDisplay>.bill11{font-size:.94em}.boxDisplay .loose11 .bill11{font-size:.6em}
+.trayCaption,.takeBoard>strong{font-size:1.05em;color:#266a55}
+.transferRow{width:100%;gap:.27em}
+.transferRow>span{display:none}
+.transferRow .strip11{gap:0}
+.transferRow .strip11 .pick11{max-width:calc(var(--h)*1.3)}
+.useMoney .strip11 .bill11{font-size:.69em}
+@media(max-aspect-ratio:1/1){
+  #counter #stall{font-size:2.78cqw;--h:7.24cqw;width:93%;--m:1.44cqw}
+  #counter #stall.stage-math,#counter #stall.register11{grid-template-columns:100%;grid-template-rows:43% 57%}
+  #counter #stall.register11{grid-template-rows:45% 55%}
+  .pad11,.traySide,.askSide{border:none;border-top:var(--rule)}
+  .pad11{padding:.94em 2.4em}.mathSide{padding:.66em .7em;gap:.25em}
+  .askSide .pad11{padding-inline:3em}
+  .clerk11 .ctl11{font-size:1em}
+  .customerPay:has(.notes11 .bill11:nth-child(3)) .notes11{flex-basis:auto}
+  .traySide,.askSide,.billSide{gap:.23em;padding:.59em 1.28em}
+  .customerPay>.pic{width:2.6em}
+  .bank11:has(:nth-child(6)) .coin11 .bill11,.tray11:has(:nth-child(5)) .coin11 .bill11{font-size:1.12em}
+  .matArea{flex-direction:column;align-items:stretch}.board11{width:100%;flex:1}
+  .boxDisplay{flex:1}.boxDisplay .tenPack{width:4.36em}.boxDisplay .loose11{flex-basis:auto}
+  .pairLine{padding:.91em .44em}.lineHead{margin-bottom:.68em}
+  .lineSteps{gap:.23em}.strip11{gap:.08em}
+  .strip11 .pick11{height:calc(var(--h)*1.2)}
+  .giftChoice{display:flex;flex-direction:column;gap:.32em;width:46%;padding:.82em .68em}
+  .parcelChoices{gap:1em}.giftChoice .parcel11{width:7em}
+  .giftLook{width:9em}.giftTerms{font-size:1.13em!important}
+  .fairSold{flex-direction:column;gap:.52em}.miniPrint{width:14em}
+  .miniPrint .place11{aspect-ratio:1.37}.sent11{width:100%}
+  .handResult{font-size:.87em}
+  .whisper11{font-size:.91em}
+}
+@media(orientation:portrait) and (max-width:600px){
+  #counter #stall{width:97%;font-size:3.59cqw;--h:10.8cqw}
+  .visiting #buyer{font-size:3.48cqw;white-space:normal}
+  .visiting #trail{font-size:2.87cqw}
+  .visiting #req{font-size:3.55cqw}
+  #friend:has(.friends){left:31.3%;width:17.5%}
+  .pad11{padding:.65em 1.25em}.mathSide{gap:.35em}
+  .actions11{gap:.29em}.actions11 .ctl11{padding-inline:.5em}
+  .problem11{font-size:1.57em}.problem11.long11{font-size:1.11em}
+  .work11 h2{font-size:1.25em}
+  .pairDesk,.matDesk{padding:.7em .6em}
+  .lineSteps .strip11{gap:0}.pairLine{padding-inline:.28em}
+  .lineSteps .pick11,.transferRow .pick11{border-radius:.37em}
+  .lineSteps small{font-size:.68em}.lineSteps .minus11,.lineSteps .plus11{width:2em}
+  .price11{font-size:1.2em}
+  .traySide,.billSide,.askSide{padding:.43em .8em;gap:.13em}
+  .askSide .pad11{padding-inline:1em}
+  .whisper11{font-size:.95em}
+  .miniPrint{width:12em}.ticketMedal{height:4em;width:4em}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #counter #stall{width:96%;--h:5.36cqw}
+  #shopNav button{min-height:5.6cqw}
+}
+@media(orientation:landscape) and (min-width:900px) and (min-height:600px){
+  #counter #stall{--h:max(48px,5.25cqw)}
+  .transferRow .strip11 .pick11,.pick11,.minus11,.plus11,.ctl11,.go11{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){.ctl11,.go11{transition:none}}
+/* 第一个十个装沿用原来的两种口味。 */
+#pairs button.tenLid{display:flex;align-items:center;gap:.26em;color:#215e4b;background:#e0f5d7;border-color:#4c966f;box-shadow:0 .22cqw #286649;font-size:calc(1.79 * var(--u));line-height:1.12;padding:0 .38em}
+.tenLid small{display:block;font-size:.84em;letter-spacing:.03em}
+.lidTen11{width:4.35em}
+.tenLid .lidTen11{width:4.55em}
+.stepLine>span:has(.lidTen11){display:flex;align-items:center;gap:.28em;white-space:nowrap}
+.mixedTen .lidTen11{width:8.7em;font-size:1.01em}
+.receipt .lidTen11{margin:auto;font-size:1.09em}
+#nextTip .letter11{display:inline-flex;align-items:center;gap:.42em;justify-content:center;color:#215e4b;background:#fff8d9;border-radius:1.8em;padding-right:.82em;border:.1em dashed #c38538}
+.letter11 .pic{width:2.65em}.letter11 .flag11{width:1.48em}
+/* 钱袋和篮签与付款人一起移动。 */
+.payer11{width:3.3em;height:3.3em}.payer11 .pic{width:100%}
+.received11{display:flex;align-items:center;justify-content:center;gap:.39em;touch-action:none}
+.switchBill11{font-size:.98em}.clerk11 .buddy11{min-width:0;background:#fff5ce;padding-inline:.43em}
+.clerk11:has(.buddy11){gap:.32em}.clerk11:has(.buddy11) .ctl11{min-width:0;padding-inline:.67em}
+.billSide:has(.twoBills) .price11{font-size:1.14em}
+@media(max-aspect-ratio:1/1){
+ .payer11{width:2.55em;height:2.55em}
+ .billSide:has(.twoBills) .price11{font-size:1em}
+ .twoBills{font-size:.84em}.switchBill11{min-height:max(2.35em,48px)}
+}
+/* 两张团体票可以靠拢看，也可以分别留在原队旗下面。 */
+.teams11,.team11,.packed11,.team11>span:first-child,.extra11{display:flex;align-items:center;justify-content:center}
+.teams11{width:100%;height:100%;flex-direction:column;gap:.64em;min-height:0}
+.team11{flex-direction:column;width:96%;min-height:0;flex:1;padding:.2em .4em;white-space:normal;touch-action:none;--color:#e0613e;background:#fffbea;border-color:var(--color);box-shadow:0 .12em var(--color)}
+.team11[data-v="1"]{--color:#6892b5}
+.team11>span:first-child{font-size:.86em;gap:.28em}
+.team11 .flag11,.team11>span:first-child .pic{width:1.9em}
+.team11 .handful{font-size:.85em;gap:.17em}
+.team11 .tenPack{width:3.05em}
+.team11 .loose11>.pic{width:1.35em}
+.touching11{gap:0}.touching11 .team11:first-child{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.touching11 .team11:nth-child(2){border-top-left-radius:0;border-top-right-radius:0}
+.touching11 .handful{flex-direction:row;width:100%;justify-content:flex-start}
+.touching11 .handful .loose11{flex-basis:auto}
+.packed11{width:100%;flex-wrap:wrap;gap:.13em}.packed11:empty{display:none}
+.boxDisplay .packed11 .tenPack{width:19.05%;max-width:4.15em}
+.boxDisplay .loose11:has(:nth-child(10)){display:grid;grid-template-columns:repeat(10,1fr);width:99%}
+.boxDisplay .loose11:has(:nth-child(10))>.pic{width:100%}
+.boxDisplay .loose11:has(:nth-child(10))>.bill11{font-size:.42em}
+.extra11{gap:.25em}.extra11 .ctl11{font-size:.91em}
+.takeBoard:has(.extra11) .strip11 .pick11{height:var(--h)}
+.visiting .board11 .actions11 .ctl11{padding-inline:.63em}
+@media(max-aspect-ratio:1/1){
+  .team11{flex-direction:row;justify-content:space-evenly}
+  .team11 .handful{width:65%;font-size:1em}
+  .boxDisplay .packed11{width:70%;flex-basis:70%}
+  .boxDisplay .loose11:has(:nth-child(10)){width:62%}
+  .boxDisplay .loose11:has(:nth-child(10))>.bill11{font-size:.51em}
+}
+@media(min-width:601px){
+  .received11,.payer11{min-height:48px;min-width:48px}
+}
+@media(orientation:landscape) and (min-width:900px) and (max-height:677px){
+  #counter #stall{width:94%}
+  .matDesk{padding-inline:.75em}
+  .board11{width:31%}
+}
+@media(max-aspect-ratio:1/1) and (min-width:601px){
+  .boxDisplay:has(.loose11>:nth-child(10)){display:grid;grid-template-columns:43% 54%;gap:3%}
+  .boxDisplay:has(.loose11>:nth-child(10)) .packed11,.boxDisplay .loose11:has(:nth-child(10)){width:100%}
+  .boxDisplay:has(.loose11>:nth-child(10)) .packed11 .tenPack{width:30%}
+  .boxDisplay .loose11:has(:nth-child(10))>.pic{max-width:1.62em}
+  .boxDisplay:has(.loose11>:nth-child(10)) small{grid-column:1/-1}
+}
+@media(orientation:portrait) and (max-width:600px){
+  .switchBill11{min-height:10cqw}
+  .visiting #cat[aria-expanded=true]:after,.pay11 #cat[aria-expanded=true]:after{content:'?'}
+}
+@media(max-aspect-ratio:1/1) and (min-width:601px){
+  .pairDesk{padding-inline:.74em}
+  .lineSteps .strip11{gap:.035em}
+}
+.photoGoods .tenPack{width:6.3em}
+.photoGoods:has(>:nth-child(3))>*{width:4.7em}
+.buddy11 .pic{width:1.65em}.workFoot .buddy11,.mathSide .buddy11{background:#feefd5;color:#215e4c}
+.stage-mat .takeBoard .nudge11>*{opacity:1!important}
+.duetFirst .friends>.pic:last-child,.duetNext .friends>.pic:first-child{transform-origin:bottom center;transform:scale(.84);filter:saturate(.82)}
+.duetNext .friends>.pic:last-child{transform:scale(1.04)}
+/* 日历和四站纪念册，在横放的平板上同时展开。 */
+@media(min-aspect-ratio:1/1){
+ #shop[data-page=diary]:has(#marketBook:not([hidden])){width:94cqw}
+ #diary:has(#marketBook:not([hidden])){padding:1.5cqw 1.9cqw 2cqw;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);column-gap:2cqw;align-items:center}
+ #diary:has(#marketBook:not([hidden]))>*{grid-column:2}
+ #diary:has(#marketBook:not([hidden])) #marketBook{grid-column:1;grid-row:1/5;margin:0;font-size:1.76cqw;padding:.86em;align-self:stretch;display:flex;flex-direction:column;justify-content:space-evenly}
+ #diary:has(#marketBook:not([hidden])) #oldMarks{grid-row:5;grid-column:1/-1;margin:.75em 0 0;padding:.45em;font-size:1.67cqw}
+ #diary #marketBook .cards11{grid-template-columns:1fr 1fr;gap:1em .96em}
+ #diary #marketBook .card11{display:grid;grid-template-columns:1fr 1fr;gap:.35em;padding:.35em .54em .35em .36em}
+ #diary #marketBook .card11 .place11{grid-row:1/3;width:100%;margin:0}
+ #diary #marketBook .card11 .stamp11{font-size:1.04em;right:-.42em;top:-.81em}
+ #diary #marketBook .card11 b{align-self:end}
+ #diary #marketBook .card11 small{align-self:start}
+ #diary #marketBook .rounds11{gap:.4em;margin:.74em 0 .97em}
+ #diary:has(#marketBook:not([hidden])) .pageDay{font-size:1.76cqw;gap:.45em;padding:.5em .55em}
+ #diary:has(#marketBook:not([hidden])) .pageDay strong{line-height:2em;width:2em}
+ #diary:has(#marketBook:not([hidden])) .pageDay b{font-size:.79em}
+ #diary:has(#marketBook:not([hidden])) #stats{font-size:1.64cqw}
+ #diary:has(#marketBook:not([hidden])) #diaryBack{width:18em;max-width:80%;justify-self:center}
+}
+
+/* 从一桌挪到另一桌。整个托盘都是落点，每行五个，蛋糕始终与上面的个数相符。 */
+.tables11 .workTitle .countBoth11{position:absolute;left:0;font-size:1.04em;color:#25644f;background:#e7f4df;border-radius:1.4em;padding:.26em .58em}
+.tablePair11{display:grid;grid-template-columns:minmax(0,1fr) 4.3em minmax(0,1fr);width:100%;flex:1;min-height:0;grid-template-rows:minmax(0,1fr);padding:.12em 0 .26em}
+.serving11{--cloth:#ffedcf;--mark:#a35224;--edge:#db994c;display:flex;align-items:stretch;flex-direction:column;min-width:0;min-height:0;padding:.28em .46em .42em;border-radius:1em;background:linear-gradient(var(--cloth),#fff9e9);border:.11em solid var(--edge);box-shadow:0 .14em var(--edge),inset 0 0 0 .14em #fffaf299;color:var(--mark);touch-action:none}
+.serving11:last-child{--cloth:#d8f2df;--mark:#18624c;--edge:#57a28a}
+.serving11[aria-disabled=true]{cursor:default}
+.tableName11{display:flex;align-items:center;justify-content:center;gap:.7em;font-size:1.06em;line-height:1.34;padding-bottom:.16em}
+.tableName11 b{font-size:1.19em;font-variant-numeric:tabular-nums}
+.tableSurface11{flex:1;min-height:0;display:grid;place-items:center;container-type:size;border-radius:.64em;box-shadow:inset 0 .09em .26em #76412726;background:#fffdf3;padding:.12em}
+.tableCakes11{display:grid;grid-template-columns:repeat(5,min(19.6cqw,calc(121cqh / var(--cakeRows))));grid-template-rows:repeat(var(--cakeRows),calc(100cqh / var(--cakeRows)));place-items:center}
+.tableCakes11>.pic{width:min(19.1cqw,calc(96cqh / var(--cakeRows)))}
+.between11{color:#397662;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.24em;letter-spacing:.02em}
+.between11 svg{width:2.3em}
+.between11 b{font-size:1.05em}
+.serving11.sending11 .pic:last-child{opacity:.17}
+.serving11.hover11 .tableSurface11{background:#e9f9d9}
+@media(max-aspect-ratio:1/1){
+  .tablePair11{flex:0 1 18.75em;grid-template-columns:minmax(0,1fr) 3.25em minmax(0,1fr)}
+  .tables11 .tableSurface11{padding:.25em .11em}
+  .tables11 .tableName11{padding:.25em 0 .39em}
+  .tableCakes11{grid-template-rows:repeat(var(--cakeRows),min(22cqw,calc(100cqh / var(--cakeRows))))}
+}
+@media(orientation:portrait) and (max-width:600px){
+  .tablePair11{grid-template-columns:minmax(0,1fr) 2.65em minmax(0,1fr)}
+  .tables11 .workTitle h2{font-size:1.08em}
+  .tables11 .workTitle .countBoth11{font-size:.88em;padding-inline:.49em}
+  .tables11 .workTitle button{padding-inline:.64em}
+  .tables11 .workFoot button{padding-inline:.6em}
+  .tableName11{gap:.38em}
+  .between11 b{font-size:.84em}
+  .serving11{padding-inline:.24em}
+}
+
+/* 订单、心算和动手时，十个装都保留同一张换算签。 */
+#props>.tenKey11,#req>.tenKey11{display:flex;align-items:center;justify-content:center;flex-direction:column;white-space:nowrap;gap:.18em;color:#134f42;background:#e0f2d7;border:.1em solid #529276;border-radius:.78em;box-shadow:inset 0 0 0 .12em #fffa,0 .11em #559271;padding:.18em .56em}
+#props>.tenKey11{height:auto;min-width:0;font-size:1.1em}
+#props .tenKey11 .tenPack,#req .tenKey11 .tenPack{width:4.3em}
+#props .tenKey11 .pic,#req .tenKey11 .pic{width:100%;height:auto}
+#props .tenKey11 strong,#req .tenKey11 strong{font-size:1.12em;line-height:1.12;letter-spacing:.015em}
+.boxUnit11{font-weight:bold;color:#155e4b;border-radius:.29em;background:#e0f2d7;padding:.06em .2em;box-shadow:inset 0 -.08em #61a081}
+@media(orientation:portrait) and (max-width:600px){
+  #props>.tenKey11,#req>.tenKey11{font-size:.9em;padding-inline:.32em}
+  .visiting #req:has(.tenKey11) .orderNumber,.visiting #req:has(.orderNumber:nth-child(3)) .orderNumber{padding-inline:.36em}
+}

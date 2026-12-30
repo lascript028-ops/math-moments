@@ -22,12 +22,13 @@ function keepSlip(q,ns,bill){
   if(q.kind==='pickup')return;
   const steps=writtenSteps(q);
   let link=Bakery.related(q,ns);
-  if(q.pay)link={caption:'找给客人的零钱（元）',line:q.pay+' − '+q.total+' ＝ '+(q.pay-q.total)};
+  if(q.pay&&shop.edition===3)link={caption:'这一笔怎样收钱',line:cashLine(q)};
+  else if(q.pay)link={caption:'找给客人的零钱（元）',line:q.pay+' − '+q.total+' ＝ '+(q.pay-q.total)};
   else if(q.compared)link={caption:'两种相差几个',line:Math.max(...ns)+' − '+Math.min(...ns)+' ＝ '+Math.abs(q.compared)};
   else if(steps&&q.given.length===3)link={caption:'三盒合起来',line:bill.line};
   const kind=q.kind==='collect'?'pickup':q.compared?'compare':q.kind;
   slips.unshift({
-    guest,...(seal||q.tag?{seal:seal||q.tag}:{}),...(steps?{first:steps[0]}:{}),
+    guest,...(q.tenLid?{lid:[...q.flavors.slice(0,2),q.given[0]]}:{}),...(seal||q.tag?{seal:seal||q.tag}:{}),...(steps?{first:steps[0]}:{}),
     front:steps?steps[1]:bill.line,back:link.line,caption:link.caption,title:Bakery.menu[kind][0]
   });
   if(slips.length>6)slips.pop()
@@ -50,6 +51,11 @@ $('#receipts').onclick=e=>{
   b.setAttribute('aria-pressed',fold);
   b.querySelector('.ticketHead span').textContent=fold?slip.caption:names[slip.guest]+' · '+slip.title;
   b.querySelector('.calculation').textContent=fold?slip.back:slip.front;
+  if(fold&&slip.lid){
+    const [a,b,n]=slip.lid;
+    const calc=e.target.closest('[data-slip]').querySelector('.calculation');
+    calc.innerHTML=lid11({flavors:[a,b],given:[n]})+n+' ＋ '+(10-n)+' ＝ 10'
+  }
   b.animate?.([{transform:'scaleX(.89)'},{transform:'scaleX(1)'}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:185})
 };
 const examples={add:'8 ＋ 5 ＋ 3 ＝ ?',missing:'8 ＋ ? ＝ 13',open:'□ ＋ □ ＝ 15',
@@ -70,7 +76,7 @@ function showBook(archive){
 $('#ordersTab').onclick=()=>showBook(false);
 $('#receiptsTab').onclick=()=>showBook(true);
 $('#choose').onclick=()=>{
-  if(replayHome){openShop();return}
+  if(LAB||replayHome){openShop();return}
   $('#returnShop').textContent=inShop()?'我的店':'继续开店';
   cancelSlide();cancelDrag();
   all('[data-mode]').forEach(b=>{

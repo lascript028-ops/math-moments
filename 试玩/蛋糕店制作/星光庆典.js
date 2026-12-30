@@ -32,6 +32,7 @@ function awardOnFront(final){
 }
 function showPrize(submitted=false){
   if(!canEnter())return;
+  navigateStore('front');
   const exam=latestExam(),perfect=exam?.best===100,review=!directFinish();
   shopPanel.dataset.page=review?'prize':'front';
   setPrizeEntry(false);
@@ -56,7 +57,7 @@ function showPrize(submitted=false){
   $('#examText').textContent=perfect?'「完美通关」称号是你的啦！':exam?'错题再试试，满分就能完美通关！':'考到 100 分，就能完美通关！';
   $('#enterScore').textContent=perfect?'再交一次':exam?'交新分数':'交分数';
   $('#enterScore').classList.toggle('action',!perfect);
-  if(!review)$('#nextTip').textContent='选个招牌，去「'+ShopPlan.today({...shop,day:8}).name+'」';
+  if(!review)marketLetter11();
   $('#examAlert').hidden=demoEnding||storageOK&&!interrupted;
   $('#examAlert').textContent=interrupted?'另一页有新进度。请在那一页提交。':'还没存好，请到家庭设置导出进度。';
   shopPanel.scrollTop=0;

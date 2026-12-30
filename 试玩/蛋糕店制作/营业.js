@@ -1,7 +1,7 @@
 'use strict';
 const shopPanel=$('#shop');
 let shop=ShopPlan.fresh();
-const dayLabel=()=>shop.day<8?'第 '+(shop.day+1)+' 天':'市集 '+(shop.day-7);
+const dayLabel=()=>Fair.is(shop)?('第 '+(1+(shop.fair.at>>2))+' 轮'):shop.day<8?'第 '+(shop.day+1)+' 天':'市集 '+(shop.day-7);
 function markMode(){
   try{history.replaceState(null,'','#'+mode)}catch{}
 }
@@ -10,7 +10,7 @@ function decorate(){
   board.classList.toggle('career',home);
   board.classList.toggle('gold',home&&shop.day>=8);
   board.classList.toggle('ribbonBox',home&&shop.day>=2);
-  $('#choose').textContent=replayHome?'回原店':'订单簿';
+  $('#choose').textContent=LAB?'选关':replayHome?'回原店':'订单簿';
   const tag=$('#name');
   tag.innerHTML=home?'<strong>'+(replayHome?'再玩':dayLabel())+'</strong><span>'+ShopPlan.today(shop).name+'</span>':'我的小店';
   tag.setAttribute('aria-label',(home?dayLabel()+'，'+ShopPlan.today(shop).name+'，':'')+'查看我的小店');
@@ -28,6 +28,7 @@ function progress(){
   tag.append(box)
 }
 function startVisit(){
+  if(atFair()){startFair(firstDesk(shop));return}
   const {q,guest:g}=ShopPlan.mission(shop,pending);
   guest=g;
   if(q.kind==='collect')pending=null;
@@ -48,7 +49,8 @@ function saleMessage(){
   if(!usesBasket(order))speak(stories[shop.day]?.[shop.slot]||'谢谢店长！'+plan.scene+'的点心有啦！');
   if(order.swapAgain)speak(order.more!==undefined?flavor(order.more)+'多了'+(order.moreBy?' '+order.moreBy+' 个':'')+'，总数还是 '+order.total+' 个！':'两种搭配一样多！我就要这一份。');
   if(order.fillBox)speak('正好 '+order.total+' 个！谢谢你帮我配齐。');
-  if(order.pay&&!order.swapAgain){
+  if(order.pay&&shop.edition===3)speak('收好 '+order.total+' 元。谢谢你！');
+  else if(order.pay&&!order.swapAgain){
     speak(order.kind==='collect'?'两趟共 '+order.total+' 元，一次付清！':
       order.kind==='change'?'按新单收了 '+order.total+' 元。':order.compared?'两盒一起，收了 '+order.total+' 元。':
       order.kind==='missing'?'三种口味齐啦，钱也找对了！':'收好 '+order.total+' 元，零钱给客人。')
@@ -60,6 +62,7 @@ function saleMessage(){
 function nextVisit(){
   if(!done||shopPanel.open||note.open)return;
   if(ShopPlan.last(shop)){
+    if(LAB){labEnd();return}
     const closed=ShopPlan.close(shop);
     openShop();
     if(closed&&directFinish())counterSound('seal')
@@ -69,12 +72,14 @@ function nextVisit(){
   rememberSoon()
 }
 function navigateStore(id){
-  for(const key of ['front','diary','family'])$('#'+key).hidden=key!==id;
+  for(const key of ['front','diary','family','harbour'])$('#'+key).hidden=key!==id;
   $('#shopNav').hidden=id!=='front';
   shopPanel.dataset.page=id;
   shopPanel.scrollTop=0
 }
 function showFront(){
+  if(LAB){labPicker();return}
+  if(Fair.is(shop)){fairFront();return}
   navigateStore('front');
   const p=ShopPlan.today(shop),closed=shop.stage==='closing',final=closed&&shop.day===7;
   const paused=shop.stage==='active';
@@ -90,7 +95,7 @@ function showFront(){
     (shop.day<6?flavours[shop.day+3]+'上架 · ':'')+'获得'+p.gift+'</span></span>':
     p.list.map(([g],i)=>'<span class="'+(i<shop.log.length?'ready':i===shop.slot?'arriving':'')+'" aria-label="'+names[g]+(i<shop.log.length?'已招待':'')+'">'+pic(faces[g])+'</span>').join('');
   const end=final?'选个招牌，去第一站「'+next.name+'」！':
-    shop.day>=8?((shop.day-7)%4===0?'四枚集齐！下一轮去':'下一站 · ')+next.name+'，选个招牌吧。':
+    shop.day>=8?'新旅程 · 去露营餐车！选个招牌吧。':
     '明天 · '+next.name+'，选个招牌吧。';
   $('#nextTip').textContent=closed?end:paused?'已接待 '+shop.log.length+' / '+p.list.length+' 次'+(pending?' · '+names[pending.guest]+'还有蛋糕在店里':' · '+flavours[shop.star]+'是招牌'):p.note;
   const start=$('#startButtons');
@@ -113,30 +118,23 @@ function showFront(){
       '<button class="action" id="startDay">'+(paused?'继续玩':'开始练习')+'</button>')+
       '<button id="leaveDay">回原店</button>'
   }
+  if(closed&&shop.day>=8&&!replayHome)marketLetter11();
   awardOnFront(final);
   $('#startDay')?.focus({preventScroll:true})
 }
 function openShop(){
-  cancelSlide();cancelDrag();clearMark();totalInput.blur();
+  cancel11();cancelSlide();cancelDrag();clearMark();totalInput.blur();
   if(note.open)note.close();
   if(!shopPanel.open)shopPanel.showModal();
   showFront()
 }
 function showCalendar(){
+  if(LAB){labPicker();return}
   navigateStore('diary');
   const book=$('#marketBook');
   book.hidden=shop.day<8&&!(shop.day===7&&shop.stage==='closing');
-  if(!book.hidden){
-    const start=8+4*Math.floor(Math.max(0,shop.day-8)/4);
-    const stamps=Math.max(0,shop.day-start+Number(shop.stage==='closing'));
-    book.innerHTML='市集第 '+(1+(start-8)/4)+' 轮 · 已集 '+stamps+' / 4 枚印章'+
-      '<div class="stops">'+Array.from({length:4},(_,i)=>{
-        const name=ShopPlan.today({...shop,day:start+i}).name;
-        const current=i===stamps;
-        const label=i<stamps?'✓ 已集章':current?(shop.stage==='active'?'营业中':'下一站'):'第 '+(i+1)+' 站';
-        return '<div class="stop '+(i<stamps?'stamped':current?'current':'')+'">'+name+'<small>'+label+'</small></div>'
-      }).join('')+'</div>'
-  }
+  if(!book.hidden)renderMarketBook();
+  else $('#oldMarks').hidden=true;
   $('#calendar').innerHTML=ShopPlan.tasks.map((t,i)=>{
     const row=shop.history.find(r=>r.day===i);
     const tag=row?'button':'div';
@@ -158,6 +156,7 @@ $('#freeButton').onclick=()=>{
   shopPanel.close();$('#choose').click()
 };
 $('#startButtons').onclick=e=>{
+  if(LAB)return;
   const b=e.target.closest('button');
   if(!b)return;
   if(b.id==='leaveDay'){leaveReplay();return}
@@ -175,6 +174,8 @@ $('#startButtons').onclick=e=>{
   markMode();shopPanel.close();rememberSoon()
 };
 shopPanel.addEventListener('cancel',e=>{
+  if(LAB){e.preventDefault();if(shop.stage==='active'&&!done)shopPanel.close();else labPicker();return}
+  if(shopPanel.dataset.page==='harbour'){e.preventDefault();if(inShop()&&shop.stage==='active')shopPanel.close();else showFront();return}
   if(shopPanel.dataset.page==='score'){e.preventDefault();backToPrize();return}
   if(shopPanel.dataset.page==='prize'){e.preventDefault();leavePrize();return}
   if(shopPanel.dataset.page!=='front'){e.preventDefault();showFront();return}
@@ -184,7 +185,8 @@ note.addEventListener('close',()=>{
   if(!shopPanel.open&&!note.open&&inShop()&&shop.stage!=='active')openShop()
 });
 // 小店里每个蛋糕 1 元。选 1、2、5、10 元的零钱，各种正确组合都收。
-function openCash(coins){
+function openCash(coins,money){
+  if(inShop()&&shop.edition===3){openNewCash(money);return}
   tender=coins;cancelDrag();clearMark();totalInput.blur();
   showPhase('cash');
   $('#due').innerHTML='<span><small>收到</small>'+order.pay+'</span> − <span><small>应收</small>'+order.total+'</span> ＝ <span><small>找回</small>?</span>';
